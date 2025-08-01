@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "竞拍订单",
+  "usingComponents": {
+    "actions": "/page_user/components/Actions"
+  }
+}

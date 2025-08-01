@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "",
+  "usingComponents": {
+    "head": "/pages/user/index/components/Head",
+    "order-goods": "/pages/user/index/components/OrderGoods",
+    "auction-orders": "/pages/user/index/components/AuctionOrders",
+    "bottom-block": "/pages/user/index/components/BottomBlock"
+  }
+}

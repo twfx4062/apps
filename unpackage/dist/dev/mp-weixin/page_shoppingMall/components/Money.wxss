@@ -1,0 +1,23 @@
+
+.money_bottom.data-v-e4c36f74 {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: space-between;
+	margin-top: 20rpx;
+	margin-bottom: 40rpx;
+}
+.money_image.data-v-e4c36f74 {
+	width: 267rpx;
+	height: 199rpx;
+	border-radius: 20rpx;
+}
+.money.data-v-e4c36f74 {
+	width: 329rpx;
+	height: 399rpx;
+	background: #FFFFFF;
+	border-radius: 12rpx;
+	padding: 0 32rpx;
+	border: 2rpx solid #F7F7F7;
+}
+

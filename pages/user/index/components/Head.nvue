@@ -1,0 +1,208 @@
+<template>
+	<view class="">
+		<!-- <view class="head">
+			<view style="margin-right: 10rpx;">竞拍编号 </view>
+			<view class="">NO.169083</view>
+		</view> -->
+		<view class="setLogin" v-if="!isShow">
+			<u-button type="" text="登录" customStyle="width:200rpx;height:80rpx;" @click="navLogin"></u-button>
+		</view>
+		<view class="head_top" v-if="isShow" @click="tiaozhuan()">
+			<image class="imgs" :src="userInfo.avatar" mode=""></image>
+			<view class="head_right">
+				<view style="font-size: 34rpx;font-weight: 600;">
+					<view class="open">
+						<view>{{userInfo.nick_name}}</view>
+						<image style="width: 32rpx;height: 29rpx;margin-left: 16rpx;" src="/static/user/个人中心-19_03.png" mode=""></image>
+					</view>
+					
+				</view>
+				<view style="font-size: 20rpx;">{{userInfo.mobile}}</view>
+				<!-- <view style="margin-top: 30rpx;font-size: 30rpx;" @click="integral"> -->
+				<view style="font-size: 30rpx;" >
+					<span>竞拍编号 </span>
+					<span style="margin-left: 17rpx;color: #b99953;">{{userInfo.user_no}}</span>
+					<!-- <span style="font-weight: 400;font-size: 19rpx;margin-left: 12rpx;">分</span> -->
+					<image 
+					@click="ClaimCoupons"
+					style="width: 140rpx;height: 42rpx;position: relative;top: 10rpx;left: 20rpx;" 
+					src="/static/user/20230621171430.png" />
+				</view>
+			</view>
+		</view>
+		<view class="head_bottom" style="display: none;">
+			<view class="head_block" @click="setCoupon"  style="display: none;">
+				<view style="font-weight: 600;">{{userInfo.coupon_num}}</view>
+				<view style="font-size: 22rpx;color:#a3a3a2;">优惠券</view>
+			</view>
+			<view class="head_block" @click="margin">
+				<view style="font-weight: 600;">{{userInfo.earnest_balance}}</view>
+				<view style="font-size: 22rpx;color:#a3a3a2;">保证金</view>
+			</view>
+			<view class="line"></view>
+			<view class="head_block" @click="interest">
+				<view style="font-weight: 600;">{{userInfo.collect_num}}</view>
+				<view style="font-size: 22rpx;color:#a3a3a2;">已收藏</view>
+			</view>
+			<view class="line"></view>
+			<view class="head_block" @click="footprint">
+				<view style="font-weight: 600;">{{userInfo.foot_num}}</view>
+				<view style="font-size: 22rpx;color:#a3a3a2;">足迹</view>
+			</view>
+		</view>
+	</view>
+</template>
+
+<script>
+	// import {userInfo} from '../../../../api/user.js'
+	// import {
+	// 	loginMpWxMobile,
+	// 	loginMpWx
+	// } from '../../../../api/login.js'
+	export default {
+		props:{
+			userInfo:Object,
+			isShow:Boolean
+		},
+		data() {
+			return {
+			 
+			}
+		},
+		onLoad() {
+			
+		},
+		methods: {
+			// 优惠券
+			setCoupon(){
+				uni.navigateTo({
+					url:'/page_coupon/coupon/coupon'
+				})
+			},
+			// 领取优惠券
+			ClaimCoupons(){
+				uni.navigateTo({
+					url:'/page_discount/discount/discount'
+				})
+			},
+			navLogin(){
+			console.log("navLogin-----")
+				uni.navigateTo({
+					url:'/page_login/login/login'
+				})
+			},
+			tiaozhuan(){
+				//  添加用户名称 头像
+				uni.navigateTo({
+					url: '/pages/user/index/xg'
+				})
+			},
+			integral() {
+				uni.navigateTo({
+					url: '/page_integral/integral/integral'
+				})
+			},
+			// 跳转到足迹
+			footprint() {
+				uni.navigateTo({
+					url: '/page_user/footprint/footprint'
+				})
+			},
+			// 收藏
+			interest() {
+				uni.navigateTo({
+					url: '/page_user/interest/interest'
+				})
+			},
+			// 保证金
+			margin() {
+				uni.navigateTo({
+					url: '/page_user/margin/margin'
+				})
+			}
+		}
+	}
+</script>
+
+<style scoped>
+	.open {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+	}
+
+	.login {
+		width: 200rpx;
+		height: 60rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		border: 1rpx solid #000;
+		border-radius: 10rpx;
+
+	}
+
+	.line {
+		width: 2rpx;
+		height: 45rpx;
+		background-color: #555555;
+	}
+
+	.head_block {
+		width: 155rpx;
+		height: 85rpx;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		align-items: center;
+	}
+
+	.head_bottom {
+		width: 100%;
+		height: 200rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.head_right {
+		flex: 1;
+		height: 135rpx;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		margin-left: 36rpx;
+		margin-top: 35rpx;
+	}
+	.setLogin{
+		width: 100%;
+		height: 175rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+	}
+	.head_top {
+		width: 100%;
+		height: 175rpx;
+		display: flex;
+		flex-direction: row;
+	}
+
+	.imgs {
+		width: 135rpx;
+		height: 177rpx;
+		border-radius: 10rpx;
+	}
+
+	.head {
+		width: 100%;
+		height: 100rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		font-size: 25rpx;
+	}
+</style>

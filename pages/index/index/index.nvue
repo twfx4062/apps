@@ -1,0 +1,426 @@
+
+<template>
+	<view style="overflow: hidden;padding-bottom:20vh;">
+		<image class="top_img" src="../../../static/index/index_2.png" ></image>
+		<HeadSearch 
+		:menuTop="menuTop" 
+		:menuHeight="menuHeight"
+		:style="{position: 'absolute',top:menuTop+'px',left: 0,width:'100vw'}"
+		:bannerlist = bannerlist
+		
+		/>
+		<view class="block1" style="display: none;">
+			<view class="piece" v-for="(item,index) in catelist" :key="index" >
+				<image class="image_s" :src="item.imgUrl" @click="performance(item.category_id,item.text)"/> 
+				<view style="font-size: 25rpx;">{{item.text}}</view>
+			</view>
+		</view>
+		
+
+		
+		
+		<XSection style="padding: 0 34rpx;" topTitle="拍卖专场" bottomTitle="精选藏品 拍的放心" browseTitle="浏览全部" @Category="LS_Auction"
+		 @ModeChange="A_ModeChanged"/>
+		
+		<view class="auctions" :class="{AutsList:isAusList}">
+			<view class="VW" v-for="(item,index) in findgoodslist" :key="index">
+				<Auction 
+					:goods_name='item.goods_name'
+					:selling_point='item.selling_point'
+					:goods_image = "item.goods_image"
+					:goods_price_min = "item.goods_price_min"
+					:goods_id = "item.goods_id"
+					:serviceList = "item.serviceList"
+				/>
+			</view>
+		</view>
+		
+		
+		
+		
+		
+		<XSection style="padding: 0 34rpx;" topTitle="发现好货" bottomTitle="精选好物 买的放心" browseTitle="浏览全部" @Category="Discovering"
+		 @ModeChange="V_ModeChanged"/>
+		
+		<view class="products" :class="{PtsList:isPtsList}">
+			<view class="VW" v-for="(item,index) in findgoodslist" :key="index">
+				<Products 
+					:goods_name='item.goods_name'
+					:selling_point='item.selling_point'
+					:goods_image = "item.goods_image"
+					:goods_price_min = "item.goods_price_min"
+					:goods_id = "item.goods_id"
+					:serviceList = "item.serviceList"
+				/>
+			</view>
+		</view>
+		
+		<view class="content" style="display: none;">
+			<Section topTitle="近期热拍" bottomTitle="热拍好物 雅玩珍品" browseTitle="浏览全部" @Category="RecentHotShots"/>
+			
+			<view v-for="(item,index) in hotgoodslist" :key="index">
+				<Commodity
+					:goods_id="item.goods_id"
+					:goods_name="item.goods_name"
+					:selling_point="item.selling_point"
+					:goods_price_min="item.goods_price_min"
+					:goods_image_arr="item.goods_image_arr"
+					:remaining_time = "item.remaining_time"
+					@CommodityClick="CommodityClick(item.goods_id)"
+				/>
+			</view>
+			<view style="margin-bottom: 20rpx;"></view>
+		</view>
+		<!-- <u-loading-page :loading="loading" font-size="14" icon-size="40" image="/static/index/icon.png" loading-text="加载中..."></u-loading-page> -->
+		
+		<view class="ContX09623">
+			</view>
+			
+			<view>
+				<button type="default" @click="StGoto('/pages/shoppingMall/index/index')">-x-商城-x-</button>
+				<button type="default" @click="goto('/pages/auction/index/index')">-x-拍卖-x-</button>
+				<navigator url="pages/shoppingMall/index/index"><button type="default">--商城--</button></navigator>
+				<navigator url="/pages_auction/index"><button type="default">--拍卖--</button></navigator>
+				<a href="/pages/shoppingMall/index/index">商城</a>
+			</view>
+	</view>
+</template>
+
+<script>
+	import {getDoods} from '../../../api/index.js'
+	import {dateConversion,DifferenceDaysandHours} from '../../../utils/common.js'
+	import Commodity from './components/Commodity'
+	import Money from './components/Money'
+	import Section from '../../../components/Section'
+	import XSection from '../../../components/XSection'
+	import Performance from './components/Performance'
+	import HeadSearch from './components/HeadSearch'
+	import Products from './components/Products'
+	import Auction from './components/Auction'
+	export default {
+		components: {
+			Commodity,
+			Money,
+			Section,
+			XSection,
+			Performance,
+			HeadSearch,
+			Products,
+			Auction
+		},
+		data() {
+			return {
+				statusBarHeight: uni.getStorageSync('menuInfo').statusBarHeight,
+				//状态栏高度----用来给自定义导航条页面的顶部导航条设计padding-top使用：目的留出系统的状态栏区域
+				menuWidth: uni.getStorageSync('menuInfo').menuWidth,
+				//右侧的胶囊宽度--用来给自定义导航条页面的左侧胶囊设置使用
+				menuHeight: uni.getStorageSync('menuInfo').menuHeight,
+				//右侧的胶囊高度--用来给自定义导航条页面的左侧胶囊设置使用
+				menuBorderRadius: uni.getStorageSync('menuInfo').menuBorderRadius,
+				//一半的圆角--用来给自定义导航条页面的左侧胶囊设置使用
+				menuRight: uni.getStorageSync('menuInfo').menuRight,
+				//右侧的胶囊距离右侧屏幕距离--用来给自定义导航条页面的左侧胶囊设置使用
+				menuTop: uni.getStorageSync('menuInfo').menuTop,
+				//右侧的胶囊顶部距离屏幕顶部的距离--用来给自定义导航条页面的左侧胶囊设置使用
+				contentTop: uni.getStorageSync('menuInfo').contentTop,
+				//内容区距离页面最上方的高度--用来给自定义导航条页面的内容区定位距离使用
+				statusBarHeight: uni.getStorageSync('menuInfo').statusBarHeight,
+				//状态栏的高度（可以设置为顶部导航条的padding-top）
+				scrollTop: 0,
+				// loading:true,
+				bannerlist:[],//轮播图
+				catelist:[],//分类
+				findgoodslist:[],//发现好物
+				hotgoodslist:[],///近期热卖
+				auctionperformance:{},//拍卖专场
+				uccs:"uccs",
+				isuset200:false,
+				isPtsList:false,
+				isAusList:false,
+			}
+		},
+		that:this,
+		onLoad() {
+			if(this.menuHeight<20) this.menuHeight = 20
+			this.goodList()
+			// let timestamp1 = 1621234567890; // 第一个时间戳，单位为毫秒
+			// let timestamp2 = 1622345678901; // 第二个时间戳，单位为毫秒 
+			// console.log('时间转换',dateConversion(1684307721*1000))
+			// console.log(DifferenceDaysandHours(timestamp1,timestamp2))
+			// collections().then(res=>{
+			// 	console.log('res:',res)
+			// })
+			//console.log('>>>data.res:',this.data)
+		},
+		onShow() {
+
+
+		},
+		
+		methods: {
+			goto(url) {
+				//console.log("----------goto: " + url )
+				uni.navigateTo({
+					url:url
+				})
+			},
+			StGoto(url)
+			{
+				uni.switchTab({
+					url:url
+				})
+			},
+			// pages/auction/index/RecentHotShots
+			RecentHotShots(){
+				console.log('repai')
+				uni.navigateTo({
+					url:'/page_auction/RecentHotShots/RecentHotShots'
+				})
+			},
+			performance(id,title){
+				uni.navigateTo({
+					//url:'/page_auction/auctionZone/auctionZone?id='+id+'&title='+title
+					url:'/page_auction/auctionZone/auctionXzone'
+				})
+			},
+			Discovering (){
+				uni.switchTab({
+					url:'/pages/shoppingMall/index/index'
+				})
+			},
+			LS_Auction (){
+				//console.log("==========navigateTo=========")
+				uni.navigateTo({
+					//url:'/page_auction/auctionZone/auctionZone?id=10001&title=玉石'
+					url:'/page_auction/auctionZone/auctionXzone'
+				})
+			},
+			
+			special(){
+				uni.navigateTo({
+					url:'/page_auction/auctionSpecial/auctionSpecial?id='+this.auctionperformance.meet_id
+				})
+			},
+			CommodityClick(id){
+				uni.navigateTo({
+					url:'/page_auction/auctionList/auctionList?id='+id
+				})
+			},
+			// 获取首页数据
+			goodList(){
+				getDoods().then(res=>{
+					let list = res.data.data
+					//console.log('data:',list)
+					this.bannerlist=list.bannerlist
+					this.catelist=list.catelist
+					this.findgoodslist=list.findgoodslist
+					this.hotgoodslist=list.hotgoodslist
+					this.auctionperformance=list.auction_performance
+				})
+			},
+			/**
+			 * 选择类别
+			 */
+			category() {
+				console.log('qwe')
+			},
+			/**
+			 * 热门拍卖
+			 */
+			PopularAuctions() {
+
+			},
+			/**
+			 * 点击轮播图
+			 */
+			Swiper_click() {
+
+			},
+			A_ModeChanged()
+			{
+				
+				this.$data.isAusList = !this.$data.isAusList
+				
+				
+			},
+			V_ModeChanged()
+			{
+				//console.log("V_ModeChanged-----")
+				
+				//console.log("XXXXX  ---00000000   FXHH_RightBtn_Tap",this.$data.uccs)
+				this.$data.uccs = "Abcdefg"
+				this.$data.isPtsList = !this.$data.isPtsList
+				
+				
+				
+				//console.log("XXXXX  ---   FXHH_RightBtn_Tap",this.$data.uccs)
+			},
+			FXHH_RightBtn_Tap()
+			{
+				//const page = await program.currentPage()
+				
+			
+			}
+		},
+		onShareAppMessage(res) {
+		    return {
+		      title: '传世通',
+		      path: '/pages/index/index/index' //后面是路径上要传递的参数
+		    }
+		  }
+		 
+	}
+</script>
+<style scoped>
+	.HotBeat {
+		width: 100%;
+		height: 100rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		bottom: 10rpx;
+	}
+
+	.products {
+		padding: 18rpx 32rpx;
+		padding-top: 0;
+		display: grid;
+		justify-content: space-between;
+		grid-template-columns: repeat(auto-fill, 329rpx);
+		grid-gap: 10px;
+		margin-bottom: 2em;
+	}
+	.auctions {
+		padding: 18rpx 32rpx;
+		padding-top: 0;
+		display: grid;
+		justify-content: space-between;
+		grid-template-columns: repeat(auto-fill, 329rpx);
+		grid-gap: 10px;
+		margin-bottom: 2em;
+	}
+
+	
+
+	.content {
+		padding-left: 32rpx;
+		padding-right: 32rpx;
+		margin-bottom: 26rpx;
+	}
+
+	.top_img {
+		width: 100%;
+		height: 438rpx;
+		margin-bottom: 82rpx;
+	}
+
+	.block1 {
+		display: grid;
+		justify-content: space-between;
+		grid-template-columns: repeat(auto-fill, 100rpx);
+		grid-gap: 10px;
+		margin-top: 82rpx;
+		padding: 0 34rpx;
+		margin-bottom: 60rpx;
+	}
+
+	.piece {
+		width: 100rpx;
+		height: 150rpx;
+		margin-top: 5px;
+		display: flex;
+		align-items: center;
+		justify-content: space-evenly;
+		/* background-color: aqua; */
+	}
+
+	.image_s {
+		width: 96rpx;
+		height: 96rpx;
+		border-radius: 50%;
+	}
+
+	,
+	.bar {
+		width: 100%;
+		font-size: 31rpx;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		position: relative;
+		bottom: 80rpx;
+		color: #fff;
+
+	}
+	.wrap {
+		padding: 0 34rpx;
+		position: relative;
+		bottom: 220rpx;
+	}
+	.topTitle{
+	    font-weight: 500;
+	    font-size: 32px;
+	}
+	.bottomTitle{
+	    color: #5C5D5C;
+	    font-size: 19px;
+	}
+	.rigrps{
+		position: absolute;right:34rpx;bottom: 0;
+	}
+	.riglsbtn
+	{
+		width: 1.5em;
+		height: 1.5em;
+		margin-right: 1em;
+	}
+	
+	.PtsList/* 列表显示 */
+	{
+		display: block;
+	}
+	.PtsList .content
+	{
+		width: 100%;
+		white-space: nowrap;
+		flex-direction: row;
+	}
+	.PtsList .content .image_sty
+	{
+		border-top-left-radius: 13rpx;
+		border-top-right-radius: 0;
+		border-bottom-left-radius: 13rpx;
+	}
+	.AutsList/* 列表显示 */
+	{
+		display: block;
+	}
+	.AutsList .content
+	{
+		width: 100%;
+		white-space: nowrap;
+		flex-direction: row;
+	}
+	.AutsList .content .image_sty
+	{
+		border-top-left-radius: 13rpx;
+		border-top-right-radius: 0;
+		border-bottom-left-radius: 13rpx;
+	}	
+	
+	
+	
+	
+	.products .VW
+	{
+		display: inline-block;
+		width: 100%;
+	}
+	
+	.PtsGrid/* 格子显示 */
+	{
+		
+	}
+
+</style>

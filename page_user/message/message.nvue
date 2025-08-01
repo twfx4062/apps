@@ -1,0 +1,207 @@
+<template>
+	<view>
+		<!-- <view class="me_head">
+			 <u--input
+			    placeholder="请输入内容"
+			    border="surround"
+				shape="circle"
+			    v-model="value"
+			    @change="change"
+				prefixIcon="search"
+				prefixIconStyle="font-size: 22px;color: #909399"
+				customStyle="width: 550rpx;height: 56rpx;"
+				placeholderStyle="font-size:25rpx;"
+				fontSize="25rpx"
+			  ></u--input>
+			  <view class="me_right">
+				  <view>筛选</view>
+				  <view style="color: #F01F1F;">删除</view>
+			  </view>
+		</view> -->
+	<!-- 	<view class="me_Promotion">
+			<view class="me_whole" v-for="(item,index) in indexList" :key="index">
+				<view class="me_lok">
+					<image style="width: 86rpx;height: 86rpx;border-radius: 50%;" src="/static/index/R-C.jpg" />
+					<view class="me_lok_right">
+						<view class="me_flex">
+							<view style="font-size: 28rpx;">优惠促销</view>
+							<view style="font-size: 22rpx;color: #BBBBBB;">14:14</view>
+						</view>
+						<view class="me_flex">
+							<u--text size="23rpx" color="#8B8B8B" :lines="1" text="优惠促销优惠促销"></u--text>
+							<view class="round"></view>
+						</view>
+					</view>
+				</view>
+				<view class="line" v-if="indexList.length-1 !== index"></view>
+			</view>
+		</view> -->
+		
+		<view class="me_Promotion">
+			<!-- <view class="circumference">
+				<image style="width: 25rpx;height: 25rpx;" src="/static/orders/tishi.png" />
+				<view style="font-size: 22rpx;color: #7D7D7D;margin-left: 13rpx;">2周前的消息</view>
+			</view> -->
+			<view class="me_whole" v-for="(item,index) in dataList" :key="index">
+				<view class="me_lok" @click="navClick(item.link_url)">
+					<image style="width: 86rpx;height: 86rpx;border-radius: 50%;" 
+					:src="item.image" />
+					<view class="me_lok_right">
+						<view class="me_flex">
+							<view style="font-size: 28rpx;">{{item.title}}</view>
+							<view style="font-size: 22rpx;color: #BBBBBB;">{{item.add_time}}</view>
+						</view>
+						<view class="me_flex">
+							<u--text size="23rpx" color="#8B8B8B" :lines="1" :text="item.content"></u--text>
+							<view ></view>
+						</view>
+					</view>
+				</view>
+				<view class="line" v-if="indexList.length-1 !== index"></view>
+			</view>
+		</view>
+			
+	</view>
+</template>
+
+<script>
+	import {msgList} from '../../api/user.js'
+	export default {
+		data(){
+			return{
+				value:'',
+				indexList:['1','2'],
+				dataList:[],
+				page:1,
+				totals:0
+			}
+		},
+		onLoad() {
+			this.getMessage()
+		},
+		onReachBottom(){
+			if(this.dataList.length !==this.totals){
+				this.page++
+				this.getMessage()
+			}
+		},
+		methods:{
+			getMessage(){
+				
+				if(false)
+				{
+					this.dataList = [{"content":"您好","add_time":"2025-5-6 23:52:21","link_url":"http://116.198.230.56:8025/imgs/avt.jpg","title":"关夺杰","image":"http://116.198.230.56:8025/imgs/01.jpg"},{"content":"您好基本","add_time":"2025-5-6 23:52:21","link_url":"http://116.198.230.56:8025/imgs/avt.jpg","title":"借宿","image":"http://116.198.230.56:8025/imgs/01.jpg"}]
+					return;
+				}
+				
+				let data={
+					page:this.page
+				}
+				msgList(data).then(res=>{
+					if(this.totals === 0){
+						const {data,total} = res.data.data.list
+						this.dataList = data
+						this.totals = total
+					}else{
+						const {data,total} = res.data.data.list
+						this.dataList = [...this.dataList,data]
+						this.totals = total
+					}
+					
+				})
+			},
+			change(){
+				
+			},
+			navClick(e){
+				if(e){
+					uni.navigateTo({
+						url:e
+					})
+				}
+			}
+		}
+	}
+</script>
+
+<style scoped>
+	.circumference{
+		width: 100%;
+		height: 25rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		margin-bottom: 30rpx;
+	}
+	.me_whole{
+		display: flex;
+		flex-direction: column;
+	}
+	.line{
+		width: 90%;
+		height: 1rpx;
+		background-color: #f6f6f6;
+		margin-left: 15%;
+		
+	}
+	.round{
+		width: 16rpx;
+		height: 16rpx;
+		background: #F1302F;
+		border-radius: 50%;
+	}
+	.me_flex{
+		width: 100%;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+	}
+	.me_lok_right{
+		flex: 1;
+		height: 80rpx;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		margin-left: 20rpx;
+	}
+	.me_lok{
+		width: 690rpx;
+		height: 123rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+	}
+	.me_Promotion{
+		width: 96%;
+		margin-left: 2%;
+		background-color: #ffffff;
+		border-radius: 30rpx;
+		display: flex;
+		flex-direction: column;
+		padding: 26rpx;
+		margin-bottom: 20rpx;
+		
+	}
+	.me_right{
+		width: 124rpx;
+		height: 56rpx;
+		font-size: 24rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		margin-left: 25rpx;
+		
+	}
+.me_head{
+	width: 100%;
+	height: 120rpx;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 30rpx;
+}
+</style>

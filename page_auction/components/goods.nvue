@@ -1,0 +1,65 @@
+<template>
+	<view class="content">
+		<!-- <image class="image_sty" src="../../../../static/index/R-C.jpg" mode="" /> -->
+		<view class="content_t">
+			<view class="content_t_title">上面没找到图片</view>
+			<view class="content_t_introduce">
+				<view style="color: #6D6D6D;">估价</view>
+				<view class="money">5000.00</view>
+			</view>
+		</view>
+	</view>
+</template>
+
+<script>
+	export default {
+
+	}
+</script>
+
+<style scoped>
+	.money{
+		margin-left: 10rpx;
+		color: #B00000;
+		font-weight: 600;
+	}
+	.content_t_introduce {
+		display: flex;
+		flex-direction: row;
+		font-size:25rpx;
+		/* color: #6D6D6D; */
+		margin-top: 12rpx;
+	}
+
+	.content_t_title {
+		margin-top: 70rpx;
+		width: 100%;
+		font-size: 24rpx;
+		font-weight: 600;
+		word-break: break-all;
+		overflow: hidden;
+		display: -webkit-box;
+		-webkit-line-clamp: 1;
+		-webkit-box-orient: vertical;
+	}
+
+	.content_t {
+		padding: 26rpx 47rpx;
+	}
+
+	.image_sty {
+		width: 335rpx;
+		height: 264rpx;
+		border-top-left-radius: 15rpx;
+		border-top-right-radius: 15rpx;
+	}
+
+	.content {
+		width: 335rpx;
+		height: 473rpx;
+		background: #FFFFFF;
+		border-radius: 15rpx;
+		display: flex;
+		flex-direction: column;
+	}
+</style>

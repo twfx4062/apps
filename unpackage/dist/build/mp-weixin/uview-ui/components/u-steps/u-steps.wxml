@@ -1,0 +1,1 @@
+<view class="{{['u-steps','data-v-ff550286','u-steps--'+direction]}}"><slot></slot></view>

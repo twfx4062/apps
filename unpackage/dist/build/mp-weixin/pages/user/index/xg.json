@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "edit-user-modal": "/pages/user/index/components/xghc-editUserModal/new_file"
+  }
+}

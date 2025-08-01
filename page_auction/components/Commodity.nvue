@@ -1,0 +1,174 @@
+<template>
+	<view class="card">
+		<view class="header">
+			<view class="header_left">
+				<u--text bold="true"  :lines="1" :text="goodsName" />
+				<view class="header_left_date">2022-11-21 10:45</view>
+			</view>
+			
+			<view>
+				<u-button
+				type="primary" 
+				:plain="true" 
+				shape="circle" 
+				size="mini" 
+				text="立即查看"
+				color="#B93736"
+				@click="application"
+				></u-button>
+			</view>
+			
+		</view>
+		<view class="ima_s">
+			<image class="img_one" :src="goodsImages[0].preview_url" mode="" />
+			<view style="display: flex;justify-content: space-between;margin-left: 8rpx;">
+				<image class="img-tow" :src="goodsImages[1].preview_url" mode="" />
+				<image class="img_three" :src="goodsImages[2].preview_url" mode="" />
+			</view>
+		</view>
+		<view class="buttom_title">
+			<view class="buttom_title_jianding">
+				<view style="color: #B93736;">已鉴定</view>
+				<view style="color: #B0B0B0;margin-left: 12rpx;">剩余1天22小时</view>
+			</view>
+			<view class="buttom_title_salary">
+				<view style="font-size: 20rpx;color: #B0B0B0;margin-bottom: 5rpx;">当前价</view>
+				<!-- <view class="current"> -->
+					<!-- <span>¥</span> -->
+					<!-- <span style="margin-left: 5rpx;">1000</span> -->
+					<u--text  bold="true" color="#9F3536"  mode="price" :text="goodsPriceMin"></u--text>
+				<!-- </view> -->
+			</view>
+		</view>
+	</view>
+</template>
+
+<script>
+	export default {
+		props:{
+			goodsName:String,
+			goodsPriceMin:String,
+			goodsImages:Array,
+		},
+		data() {
+			return {
+				
+			}
+		},
+		methods:{
+			// 报名
+			application(){
+				  this.$emit('CommodityClick');
+				console.log('报名')
+			}
+		}
+	}
+</script>
+
+<style scoped>
+	
+	.current {
+		/* color: #B93736; */
+		/* font-weight: 600; */
+		/* margin-left: 5rpx; */
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+	}
+
+	.buttom_title_salary {
+		display: flex;
+		flex-direction: row;
+		align-items: flex-end;
+	}
+
+	.buttom_title_jianding {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		font-size: 23rpx;
+	}
+
+	.buttom_title {
+		width: 100%;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		margin-top: 31rpx;
+	}
+
+	.img_three {
+		width: 237rpx;
+		height: 154rpx;
+		margin-top: 8rpx;
+		border-bottom-right-radius: 15rpx;
+	}
+
+	.img-tow {
+		width: 237rpx;
+		height: 154rpx;
+		border-top-right-radius: 15rpx;
+	}
+
+	.img_one {
+		width: 410rpx;
+		height: 318rpx;
+		border-top-left-radius: 15rpx;
+		border-bottom-left-radius: 15rpx;
+	}
+
+	.ima_s {
+		width: 100%;
+		display: flex;
+		flex-direction: row;
+		justify-content: space-between;
+	}
+
+	.card {
+		width: 100%;
+		height: 531rpx;
+		background-color: #fff;
+		border-radius: 15rpx;
+		padding: 18rpx;
+		margin-bottom: 20rpx;
+	}
+
+	.header {
+		width: 100%;
+		height: 56rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		margin-top: 15rpx;
+		margin-bottom: 33rpx;
+	}
+
+	.header_left {
+		height: 60rpx;
+		display: flex;
+		justify-content: space-evenly;
+		flex: 1;
+	}
+
+	.but {
+		width: 135rpx;
+		height: 48rpx;
+		border: 3rpx solid #B93736;
+		border-radius: 24rpx;
+		font-size: 23rpx;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		color: #B93736;
+	}
+	.header_left_date {
+		width: 100%;
+		height: 17rpx;
+		font-size: 22rpx;
+		font-family: SourceHanSansCN;
+		font-weight: 400;
+		color: #8B8B8B;
+	}
+</style>

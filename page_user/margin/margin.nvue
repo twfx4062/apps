@@ -1,0 +1,241 @@
+<template>
+	<view>
+		<view style="background-color: #ffffff;">
+			<BackgroundImage :balance="earnest_balance"/>
+		</view>
+		<!-- <view class="ma_nlock"> -->
+			<!-- <view class="ma_money">
+				<image style="width: 62rpx;height: 62rpx;" src="/static/index/c_1.png" />
+				<view style="margin-left: 26rpx;" @click="Recharge">
+					<view style="font-size: 25rpx;">充值</view>
+					<view style="font-size: 20rpx;color: #828282;">保证金充值</view>
+				</view>
+			</view>
+			<view class="ma_money_right">
+				<image style="width: 62rpx;height: 62rpx;" src="/static/index/c_1.png" />
+				<view style="margin-left: 26rpx;">
+					<view style="font-size: 25rpx;">提现</view>
+					<view style="font-size: 20rpx;color: #828282;">快速到账</view>
+				</view>
+			</view> -->
+		<!-- </view> -->
+		<view class="trisection_block">
+			<view class="trisection" @click="wholeClick('1')">
+				<view :class="whole==='1'? 'ma_nb':'no_ma_nb'">
+					<view>全部</view>
+				</view>
+			</view>
+			<view class="line"></view>
+			<view class="trisection" @click="wholeClick('2')">
+				<view :class="whole==='2'? 'ma_nb':'no_ma_nb'">
+					<view>收入</view>
+				</view>
+			</view>
+			<view class="line"></view>
+			<view class="trisection" @click="wholeClick('3')">
+				<view :class="whole==='3'? 'ma_nb':'no_ma_nb'">
+					<view>提现</view>
+				</view>
+			</view>
+		</view>
+		<view class="content">
+			<view class="Reflection_Record" v-for="(item,index) in list" :key="index">
+				<view class="Record_top">
+					<view class="Record_time">
+						<view class="open">
+							<view style="font-size: 24rpx;color: #A2A1A2;">申请时间</view>
+							<view style="font-size: 24rpx;color: #A2A1A2;margin-left: 20rpx;">{{item.create_time}}</view>
+						</view>
+						<view class="open">
+							<view style="font-size: 28rpx;">{{item.type_name}}</view>
+							<view style="font-size: 28rpx;color: #D70F1E;margin-left: 26rpx;">{{item.pay_price_str}}</view>
+						</view>
+					</view>
+					<!-- <image style="width: 34rpx;height: 34rpx;" src="/static/index/c_1.png" /> -->
+				</view>
+				<view class="lines" v-if="list.length -1 !== index"></view>
+			</view>
+		</view>
+	</view>
+</template>
+
+<script>
+	import BackgroundImage from '../components/BackgroundImage'
+	import {earnestList} from '../../api/user.js'
+	export default {
+		components: {
+			BackgroundImage
+		},
+		data() {
+			return {
+				whole:'1',
+				list:['1','2','3'],
+				earnest_balance:"0"
+			}
+		},
+		onLoad() {
+			this.getData()
+		},
+		methods:{
+			getData(){
+				earnestList().then(res=>{
+					
+					if(false)
+					{
+						this.list = [{"create_time":"2025-2-3 12:52:32","pay_price_str":"500.00","type_name":"充值"},
+						{"create_time":"2025-2-3 12:52:32","pay_price_str":"500.00","type_name":"收入"},
+						{"create_time":"2025-2-3 12:52:32","pay_price_str":"500.00","type_name":"提现"}]
+						
+						this.earnest_balance = "100"
+						return;
+					}
+					
+					
+					console.log('保证金余额:',res.data.data.earnest_balance)
+					this.earnest_balance = res.data.data.earnest_balance
+					const {total,data} = res.data.data.list
+					this.list = data
+				})
+			},
+			wholeClick(index){
+				this.whole = index
+				if(index === '1'){
+					earnestList().then(res=>{
+						const {total,data} = res.data.data.list
+						this.list = data
+					})
+				}else if(index === '2'){
+					let data={
+						type:1
+					}
+					earnestList(data).then(res=>{
+						const {total,data} = res.data.data.list
+						this.list = data
+					})
+				}else if(index === '3'){
+					let data={
+						type:2
+					}
+					earnestList(data).then(res=>{
+						const {total,data} = res.data.data.list
+						this.list = data
+					})
+				}
+			},
+			// 充值
+			Recharge(){
+				uni.navigateTo({
+					url:'/pages/user/index/recharge'
+				})
+			}
+		}
+	}
+</script>
+
+<style scoped>
+	.content{
+		width: 100%;
+		padding: 0 40rpx;
+	}
+	.open{
+		width: 100%;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+	}
+	.Record_time{
+		flex: 1;
+		height: 75rpx;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+	}
+	.Record_top{
+		width: 678rpx;
+		height: 165rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+	}
+	.Reflection_Record{
+		width: 678rpx;
+		height: 169rpx;
+		display: flex;
+		flex-direction: column;
+		
+	}
+	
+	.lines{
+		width: 680rpx;
+		height: 2rpx;
+		/* background: #EAEAEA; */
+		background-color: #EAEAEA;
+	}
+	.trisection_block{
+		width: 100%;
+		height: 91rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		background-color: #ffffff;
+		margin-top: 20rpx;
+	}
+	.trisection{
+		width: 33%;
+		height: 100%;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+	}
+	.ma_nb{
+		width: 60rpx;
+		height: 48rpx;
+		border: 4rpx solid #ffffff;
+		border-bottom-color: #FF5049;
+		font-size: 26rpx;
+		text-align: center;
+		color: #FF5049;
+	}
+	.no_ma_nb{
+		width: 60rpx;
+		height: 48rpx;
+		border: 4rpx solid #ffffff;
+		font-size: 26rpx;
+		text-align: center;
+	}
+	
+	.line{
+		width: 1rpx;
+		height: 17rpx;
+		background: #EAEAEA;
+		border: 1px solid #F8F8F8;
+	}
+	.ma_nlock {
+		width: 100%;
+		height: 130rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		background-color: #ffffff;
+	}
+
+	.ma_money_right {
+		width: 30%;
+		height: 100%;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		margin-left: 60rpx;
+	}
+
+	.ma_money {
+		width: 50%;
+		height: 100%;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+	}
+</style>

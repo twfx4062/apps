@@ -1,0 +1,65 @@
+<template>
+	<view>
+		<view style="padding: 0 30rpx;">
+			<AuctionCollection :DataList="obj"/>
+			<view style="height: 40rpx;"></view>
+			<view v-for="(item,index) in list" :key="index">
+				<Commodity :item="item"/>
+			</view>
+			
+		</view>
+		
+	</view>
+</template>
+
+<script>
+	import AuctionCollection from '../components/AuctionCollection'
+	import Commodity from '../components/Commodity_Shots'
+	import {goodsIndexHotAuctionlist} from '../../api/commodity.js'
+	export default {
+		components:{
+			AuctionCollection,
+			Commodity
+		},
+		data(){
+			return{
+				page:1,
+				totals:0,
+				list:[],
+				obj:{}
+			}
+		},
+		onLoad() {
+			this.getData()
+		},
+		onReachBottom(){
+			if(this.list.length !== this.totals){
+				this.page++
+				this.getData()
+			}
+		},
+		methods:{
+			getData(){
+				let data={
+					page:this.page,
+				}
+				goodsIndexHotAuctionlist(data).then(res=>{
+					this.obj = res.data.data.meet
+					if(this.totals === 0){
+						const {data,total} = res.data.data.list
+						this.list = data
+						this.totals = total
+					}else{
+						const {data,total} = res.data.data.list
+						this.list = [...this.list,...data]
+						this.totals = total
+					}
+				})
+			}
+		}
+	}
+</script>
+
+<style scoped>
+
+</style>

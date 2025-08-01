@@ -1,0 +1,207 @@
+<template>
+	<view>
+		<view class="re_top">
+			<view class="open">
+				<image style="width: 65rpx;height: 64rpx;border-radius: 64rpx;" src="/static/user/agriculture.png" />
+				<view style="font-size: 30rpx;margin-left: 36rpx;">中国农业银行储蓄卡(1178)</view>
+			</view>
+			<image @click="BankSelection" style="width: 16rpx;height: 25rpx;" src="/static/orders/right.png" />
+		</view>
+		<view class="wi_center">
+			<view class="center_top">转出金额</view>
+			<view class="center_buttom">
+				<view class="open">
+					<view style="font-size: 57rpx;font-family: SourceHanSansCN;font-weight: 500;">￥</view>
+					<u--input placeholder="可转出360.00元" border="none" v-model="value"
+						customStyle="width:440rpx;height:38rpx;margin-left:39rpx;"
+						placeholderStyle="font-size:35rpx;letter-spacing: 3rpx;" fontSize="35rpx"></u--input>
+				</view>
+
+				<view style="font-size: 24rpx;color: #0128A0;">全部转出</view>
+			</view>
+		</view>
+		<view class="wi_buttom">
+			<view class="buttom_top">
+				<view style="font-size: 32rpx;">转出方式</view>
+				<view style="font-size: 24rpx;color: #0128A0;">转出规则</view>
+			</view>
+			<view class="line"></view>
+			<view class="bottom_center">
+				<view style="width:50rpx;">
+					<u-checkbox-group v-model="checked">
+						<u-checkbox shape="circle"></u-checkbox>
+					</u-checkbox-group>
+				</view>
+				<view class="conter_left">
+					<view style="font-size: 32rpx;">快速到账</view>
+					<view style="font-size: 21rpx;color: #A1A1A1;margin-top: 18rpx;">
+						预计2小时内到账，当日款苏到账限额4万元（含四万元），当日已使用0.00元，不享受当天收益</view>
+				</view>
+			</view>
+			<view class="line"></view>
+			<view class="bottom_center">
+				<!-- <image style="width:40rpx;height: 40rpx;" src="/static/index/f_1.png" /> -->
+				<view style="width:50rpx;">
+					<u-checkbox-group v-model="pchecked" @change="groupChange">
+						<u-checkbox 
+						shape="circle" 
+						v-for="(item,index) in checkboxList2" 
+						:key="index" 
+						:checked="item.checked"
+						@change="wwwww"
+						></u-checkbox>
+					</u-checkbox-group>
+				</view>
+
+				<view class="conter_left">
+					<view style="font-size: 32rpx;">普通到账</view>
+					<view style="font-size: 21rpx;color: #A1A1A1;margin-top: 18rpx;">
+						预计24小时内到账，当日款苏到账限额4万元（含四万元），当日已使用0.00元，不享受当a天收益</view>
+				</view>
+			</view>
+		</view>
+		<view class="re_but">
+			<u-button @click="onsave" customStyle="width:686rpx;height: 92rpx;" shape="circle"
+				type="error">下一步</u-button>
+		</view>
+	</view>
+</template>
+
+<script>
+	export default {
+		data() {
+			return {
+				kchecked: [],
+				pchecked: [],
+				checkboxList1: [{
+					id: 1,
+					name: '快速到账',
+					disabled: false,
+					checked: false
+				}],
+				checkboxList2: [{
+					id: 1,
+					name: '普通到账',
+					disabled: false,
+					checked: true
+				}]
+			}
+		},
+		methods: {
+			wwwww(e){
+				console.log('eeee:',e)
+			},
+			// 选择银行
+			BankSelection() {
+
+			},
+			groupChange(e) {
+				console.log('e:', e)
+			},
+			onsave() {
+
+			}
+
+		}
+	}
+</script>
+
+<style scoped>
+	.re_but {
+		width: 100%;
+		height: 100rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		margin-top: 105rpx;
+	}
+
+	.conter_left {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		height: 100rpx;
+		margin-left: 36rpx;
+
+	}
+
+	.bottom_center {
+		width: 100%;
+		height: 166rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.line {
+		width: 690rpx;
+		height: 2rpx;
+		background-color: #999999;
+	}
+
+	.buttom_top {
+		width: 100%;
+		height: 96rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.wi_buttom {
+		width: 750rpx;
+		height: 442rpx;
+		background: #FFFFFF;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		margin-top: 25rpx;
+		padding: 0 30rpx;
+	}
+
+	.center_buttom {
+		height: 110rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0 30rpx;
+	}
+
+	.center_top {
+		width: 100%;
+		height: 100rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+	}
+
+	.wi_center {
+		width: 750rpx;
+		height: 241rpx;
+		background: #FFFFFF;
+		display: flex;
+		flex-direction: column;
+		/* justify-content: space-between; */
+		padding: 0 29rpx;
+		margin-top: 20rpx;
+	}
+
+	.open {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+	}
+
+	.re_top {
+		width: 750rpx;
+		height: 145rpx;
+		background: #FFFFFF;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		padding: 0 38rpx;
+	}
+</style>

@@ -1,0 +1,86 @@
+<template>
+	<view class="orders_conter">
+		
+		<view class="orders_h" @click="AuctionOrders">
+			<Section topTitle="商城订单"  browseTitle="全部" />
+		</view>
+		<view class="orders_b">
+			<view class="orders_b_s" @click="isStatus('delivery')">
+				<image style="width: 81rpx;height: 81rpx;border-radius: 50%;" src="/static/user/个人中心_03.png" mode=""></image>
+				<view style="font-size: 24rpx;">待发货</view>
+			</view>
+			<view class="orders_b_s" @click="isStatus('payment')">
+				<image style="width: 81rpx;height: 81rpx;border-radius: 50%;" src="/static/user/个人中心_05.png" mode=""></image>
+				<view style="font-size: 24rpx;">待付款</view>
+			</view>
+			<view class="orders_b_s" @click="isStatus('received')">
+				<image style="width: 81rpx;height: 81rpx;border-radius: 50%;" src="/static/user/个人中心_07.png" mode=""></image>
+				<view style="font-size: 24rpx;">已发货</view>
+			</view>
+			<view class="orders_b_s" @click="isStatus('comment')">
+				<image style="width: 81rpx;height: 81rpx;border-radius: 50%;" src="/static/user/个人中心_09.png" mode=""></image>
+				<view style="font-size: 24rpx;">已付款</view>
+			</view>
+		</view>
+	</view>
+</template>
+
+<script>
+	import Section from './Section'
+	export default {
+		components:{
+			Section
+		},
+		data(){
+			return{
+				
+			}
+		},
+		methods:{
+			// 点击状态
+			isStatus(item){
+				uni.navigateTo({
+					url:'/page_orders/mallOrders/mallOrders?type='+item
+				})
+			},
+			// 全部
+			AuctionOrders(){
+				uni.navigateTo({
+					url:'/page_orders/mallOrders/mallOrders'
+				})
+			}
+		}
+	}
+</script>
+
+<style scoped>
+.orders_conter{
+	width: 100%;
+	height: 273rpx;
+	background: #FFFFFF;
+	border-radius: 20rpx;
+}
+.orders_h{
+	width: 640rpx;
+	height: 81rpx;
+	margin: 0 25rpx;
+	
+}
+.orders_b{
+	width: 620rpx;
+	height: 200rpx;
+	margin: 0 30rpx;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: space-between;
+}
+.orders_b_s{
+	height: 125rpx;
+	width: 85rpx;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: space-between;
+}
+</style>

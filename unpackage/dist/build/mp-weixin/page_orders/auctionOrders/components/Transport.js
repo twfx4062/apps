@@ -1,0 +1,10 @@
+(global["webpackJsonp"]=global["webpackJsonp"]||[]).push([["page_orders/auctionOrders/components/Transport"],{"0376":function(n,t,e){"use strict";e.d(t,"b",(function(){return i})),e.d(t,"c",(function(){return u})),e.d(t,"a",(function(){return o}));var o={"u-Text":function(){return Promise.all([e.e("common/vendor"),e.e("uview-ui/components/u--text/u--text")]).then(e.bind(null,"e399"))},uModal:function(){return Promise.all([e.e("common/vendor"),e.e("uview-ui/components/u-modal/u-modal")]).then(e.bind(null,"feb1"))}},i=function(){var n=this.$createElement;this._self._c},u=[]},3912:function(n,t,e){"use strict";var o=e("65d4"),i=e.n(o);i.a},"4c2d":function(n,t,e){"use strict";(function(n){Object.defineProperty(t,"__esModule",{value:!0}),t.default=void 0;var o=e("2dd3"),i={props:{item:Object},data:function(){return{show:!1}},methods:{ConfirmReceipt:function(n){var t=this,e={orderId:n};(0,o.orderReceipt)(e).then((function(n){t.$emit("ConfirmReceipt")}))},getLogistics:function(t){n.navigateTo({url:"/page_orders/logistics/logistics?id="+t})},getInvoice:function(){this.show=!0},confirm:function(){this.show=!1}}};t.default=i}).call(this,e("df3c")["default"])},"65d4":function(n,t,e){},"6a7b":function(n,t,e){"use strict";e.r(t);var o=e("4c2d"),i=e.n(o);for(var u in o)["default"].indexOf(u)<0&&function(n){e.d(t,n,(function(){return o[n]}))}(u);t["default"]=i.a},"9d89":function(n,t,e){"use strict";e.r(t);var o=e("0376"),i=e("6a7b");for(var u in i)["default"].indexOf(u)<0&&function(n){e.d(t,n,(function(){return i[n]}))}(u);e("3912");var r=e("828b"),c=Object(r["a"])(i["default"],o["b"],o["c"],!1,null,"498f0607",null,!1,o["a"],void 0);t["default"]=c.exports}}]);
+;(global["webpackJsonp"] = global["webpackJsonp"] || []).push([
+    'page_orders/auctionOrders/components/Transport-create-component',
+    {
+        'page_orders/auctionOrders/components/Transport-create-component':(function(module, exports, __webpack_require__){
+            __webpack_require__('df3c')['createComponent'](__webpack_require__("9d89"))
+        })
+    },
+    [['page_orders/auctionOrders/components/Transport-create-component']]
+]);

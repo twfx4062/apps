@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "保证金",
+  "usingComponents": {
+    "background-image": "/page_user/components/BackgroundImage"
+  }
+}

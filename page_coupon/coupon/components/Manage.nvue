@@ -1,0 +1,167 @@
+<template>
+	<view>
+		<u-checkbox-group
+			v-model="checkboxValue1"
+			 placement="column"
+			@change="checkboxChange"
+		>
+			<view class="manage" v-for="(item,index) in arr1" :key="index">
+				<u-checkbox 
+					size="35rpx"
+					shape="circle" 
+					activeColor="red" 
+					:name="item.id" 
+					:checked="item.disabled"
+					style="margin-right: 57rpx;"
+				/>
+				<view class="manage_list_content">
+					<view class="vertical">
+						<view class="ver_model">10</view>
+						<view style="font-size: 17rpx;">满100可用</view>
+					</view>
+					<view class="vertical" style="margin-right: 200rpx;">
+						<view class="open">
+							<view class="ver_border">减免券</view>
+							<view style="font-size: 23rpx;margin-left: 5rpx;">限品类(不分商品可用)</view>
+						</view>
+						<view style="font-size: 22rpx;">本单限一张2022.10.30到期</view>
+					</view>
+					<!-- <image class="sou_img" src="/static/index/R-C.jpg" > -->
+				</view>
+			</view>
+		</u-checkbox-group>
+	</view>
+</template>
+
+<script>
+	export default {
+		data(){
+			return{
+				checkboxValue1:[],
+				arr1:[
+					{id:1,title:'优惠券1'},
+					{id:2,title:'优惠券2'},
+				],
+			}
+		},
+		methods:{
+			checkboxChange(e){
+				console.log('e:',e)
+			},
+		}
+	}
+</script>
+
+<style scoped>
+.manage_list_content{
+		margin-left: 20rpx;
+		width: 94%;
+		height: 163rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0 20rpx;
+		background-color: #ffffff;
+		border-radius: 10rpx;
+	}
+	.manage{
+		width: 100%;
+		height: 163rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		padding: 30rpx;
+		margin-bottom: 10rpx;
+	}
+	.sou_img{
+		width: 60rpx;
+		height: 60rpx;
+		position: absolute;
+		right: 0rpx;
+		top: 0rpx;
+	}
+	.ver_model{
+		font-size: 39rpx;
+		font-weight: 600;
+		width: 100%;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+	}
+	.ver_border{
+		background-color: #ff0000;
+		color: #ffffff;
+		font-size: 21rpx;
+		width: 80rpx;
+		height: 30rpx;
+		border-radius: 5rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+	}
+	.open{
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+	}
+	.vertical{
+		height: 81rpx;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+	}
+	.list_content{
+		width: 100%;
+		height: 100rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0 20rpx;
+		background-color: #ffffff;
+		border-radius: 10rpx;
+		margin-bottom: 10rpx;
+	}
+	.cou_list{
+		width: 100%;
+		padding: 30rpx;
+		display: flex;
+		flex-direction: column;
+	}
+	.cou_top_block{
+		width: 100rpx;
+		height: 100%;
+		border: 1rpx solid #ffffff;
+		border-bottom-color:#ff0000;
+		font-size: 20rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		color: #F31142;
+	}
+	.no_cou_top_block{
+		width: 100rpx;
+		height: 100%;
+		border: 1rpx solid #ffffff;
+		font-size: 20rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+	}
+	.cou_top{
+		width: 100%;
+		height: 80rpx;
+		display: flex;
+		flex-direction: row;
+		justify-content: space-between;
+		padding: 0 35rpx;
+		background-color: #ffffff;
+		/* margin-bottom: 25rpx; */
+	}
+</style>

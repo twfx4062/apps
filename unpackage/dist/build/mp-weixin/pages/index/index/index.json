@@ -1,0 +1,14 @@
+{
+  "navigationBarTitleText": "uni-app",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "commodity": "/pages/index/index/components/Commodity",
+    "money": "/pages/index/index/components/Money",
+    "section": "/components/Section",
+    "x-section": "/components/XSection",
+    "performance": "/pages/index/index/components/Performance",
+    "head-search": "/pages/index/index/components/HeadSearch",
+    "products": "/pages/index/index/components/Products",
+    "auction": "/pages/index/index/components/Auction"
+  }
+}

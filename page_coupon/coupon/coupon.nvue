@@ -1,0 +1,159 @@
+<template>
+	<view>
+		<!-- 头部 -->
+		<view class="cou_top">
+			<view 
+				v-for="(item,index) in list" 
+				:key="index"
+				@click="onIndex(index,item.type)"
+				:class="index===indexID?'cou_top_block':'no_cou_top_block'" 
+			>
+				{{item.title}} {{item.sum?item.sum:''}}
+			</view>
+		</view>
+		<view style="height: 10rpx;"></view>
+		<view class="cou_list">
+			<!-- 待使用 -->
+			<TobeUsed v-if="dataType==='isUsable'" :dataList="dataList"/>
+			<!-- 已使用 -->
+			<Used v-if="dataType==='isUse'" :dataList="dataList"/>
+			<!-- 已过期 -->
+			<Expired v-if="dataType==='isExpire'" :dataList="dataList"/>
+			<!-- 管理 -->
+			<!-- <Manage v-if="indexID===3"/> -->
+		</view>
+	</view>
+</template>
+
+<script>
+	import TobeUsed from './components/TobeUsed'
+	import Used from './components/Used'
+	import Expired from './components/Expired'
+	import Manage from './components/Manage'
+	import {myCouponList} from '../../api/coupon.js'
+	export default {
+		components:{
+			TobeUsed,
+			Used,
+			Expired,
+			Manage
+		},
+		data(){
+			return{
+				indexID:0,
+				list:[
+					{id:1,title:'待使用',sum:1,type:'isUsable'},
+					{id:2,title:'已使用',sum:1,type:'isUse'},
+					{id:3,title:'已过期',sum:1,type:'isExpire'},
+					// {id:4,title:'管理'},
+				],
+				dataType:'isUsable',
+				page:1,
+				totals:0,
+				dataList:[]
+				
+			}
+		},
+		onLoad() {
+			this.getData()
+		},
+		onReachBottom(){
+			if(this.dataList.length !== this.totals){
+				this.page++
+				this.getData()
+			}
+		},
+		methods:{
+			// 获取列表
+			getData(){
+				let data={
+					page:this.page,
+					dataType:this.dataType
+				}
+				myCouponList(data).then(res=>{
+					if( !res || !res.data ) return;
+					
+					console.log(res.data)
+					if( !res.data.data || !res.data.data.list )
+					{
+						if( true )
+						{
+							this.dataList = [{"id":"1","dataType":"isUsable","sum":"30","title":"优惠券01","info":{"one":"1","two":"2","three":"3","four":"4","coupon_type":"ct"}},{"id":"2","dataType":"isUse","sum":"30","title":"优惠券02","info":{"one":"1","two":"2","three":"3","four":"4","coupon_type":"ct"}},{"id":"3","dataType":"isExpire","sum":"30","title":"优惠券03","info":{"one":"1","two":"2","three":"3","four":"4","coupon_type":"ct"}}]
+							this.totals = this.dataList.length;
+							return;
+						}
+						
+						return;
+					}
+					
+					
+					this.list[0].sum = res.data.data.list.one_num
+					this.list[1].sum  = res.data.data.list.two_num
+					this.list[2].sum  = res.data.data.list.three_num
+					
+					if(this.totals === 0){
+						const {total,data} = res.data.data.list
+						this.dataList = data
+						this.totals = total
+					}else{
+						const {total,data} = res.data.data.list
+						this.dataList = [...this.dataList,...data]
+						this.totals = total
+					}
+					
+				})
+			},
+			onIndex(index,type){
+				this.dataList = []
+				this.page = 1
+				this.totals = 0
+				this.indexID = index
+				this.dataType = type
+				this.getData()
+			}
+		}
+	}
+</script>
+
+<style scoped>
+	
+	.cou_list{
+		width: 100%;
+		/* padding: 30rpx; */
+		
+		display: flex;
+		flex-direction: column;
+	}
+	.cou_top_block{
+		width: 126rpx;
+		height: 100%;
+		border: 4rpx solid #ffffff;
+		border-bottom-color:#ff0000;
+		font-size: 28rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		color: #F31142;
+	}
+	.no_cou_top_block{
+		width: 126rpx;
+		height: 100%;
+		border: 1rpx solid #ffffff;
+		font-size: 28rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+	}
+	.cou_top{
+		width: 100%;
+		height: 80rpx;
+		display: flex;
+		flex-direction: row;
+		justify-content: space-between;
+		padding: 0 35rpx;
+		background-color: #ffffff;
+		/* margin-bottom: 25rpx; */
+	}
+</style>

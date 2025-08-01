@@ -1,0 +1,53 @@
+
+view,
+label,
+swiper-item,
+scroll-view {
+  display:flex;
+  flex-direction:column;
+  flex-shrink: 0;
+  flex-grow: 0;
+  flex-basis: auto;
+  align-items: stretch;
+  align-content: flex-start;
+}
+view,
+image,
+input,
+scroll-view,
+swiper,
+swiper-item,
+text,
+textarea,
+video {
+  position: relative;
+  border: 0px solid #000000;
+  box-sizing: border-box;
+}
+swiper-item {
+  position: absolute;
+}
+button {
+  margin: 0;
+}
+
+
+.log_button.data-v-6f681bff{
+	width: 100%;
+	height: 100rpx;
+	padding: 0 40rpx;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	margin-top: 70rpx;
+}
+.open.data-v-6f681bff{
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+}
+.steps.data-v-6f681bff{
+	margin-top: 60rpx;
+	padding:  0 40rpx;
+}
+

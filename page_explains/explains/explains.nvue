@@ -1,0 +1,52 @@
+<template>
+	<view style="background-color: #ffffff;">
+		<view style="padding: 0rpx 30rpx;">
+			<view v-for="(item,index) in list" :key="index" style="margin-top: 30rpx;">
+				<view style="font-size: 30rpx;font-weight: 600;">{{item.title}}</view>
+				<view 
+				v-for="(t,i) in item.detail" 
+				:key="i"
+				style="font-size: 20rpx;color: #8F9183;margin-top: 15rpx;"
+				>
+					{{i}}. {{t}}
+				</view>
+			</view>
+		</view>
+	</view>
+	
+</template>
+
+<script>
+	export default {
+		data(){
+			return{
+				list:[
+					{
+						title:'参与拍卖雨竞拍',
+						detail:['点击出价','竞拍成功','等待发货']
+					},
+					{
+						title:'什么是保证金',
+						detail:['保证金','违约','处理']
+					},
+					{
+						title:'商品是否支持鉴定',
+						detail:['保证金','违约','处理']
+					},
+					{
+						title:'如何保证欠款安全',
+						detail:['保证金','违约','处理']
+					},
+					{
+						title:'收到的货不满意，可以退货吗？',
+						detail:['保证金','违约','处理']
+					}
+				]
+			}
+		}
+	}
+</script>
+
+<style scoped>
+
+</style>

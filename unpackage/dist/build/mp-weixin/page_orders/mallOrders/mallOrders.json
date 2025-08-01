@@ -1,0 +1,12 @@
+{
+  "navigationBarTitleText": "商城订单",
+  "usingComponents": {
+    "u--input": "/uview-ui/components/u--input/u--input",
+    "u-empty": "/uview-ui/components/u-empty/u-empty",
+    "order-goods": "/page_orders/mallOrders/components/OrderGoods",
+    "waiting-shipment": "/page_orders/mallOrders/components/WaitingShipment",
+    "transport": "/page_orders/mallOrders/components/Transport",
+    "cancel-capture": "/page_orders/mallOrders/components/CancelCapture",
+    "complete": "/page_orders/mallOrders/components/Complete"
+  }
+}

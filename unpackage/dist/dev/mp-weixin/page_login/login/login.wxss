@@ -1,0 +1,41 @@
+
+.content_block.data-v-00b9667b{
+	width: 100%;
+	height: 500rpx;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: center;
+}
+.open.data-v-00b9667b{
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+}
+.open_detail.data-v-00b9667b{
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: center;
+}
+page.data-v-00b9667b {
+	background-color: #FFFFFF;
+}
+.but.data-v-00b9667b{
+	width: 660rpx;
+	height: 95rpx;
+	align-items: center;
+	line-height: 95rpx;
+	font-size: 34rpx;
+	background-color: #0EBA0E;
+	color: #FFFFFF;
+}
+.content.data-v-00b9667b {
+	width: 100%;
+	height: 200rpx;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: space-between;
+}
+

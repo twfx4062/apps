@@ -1,0 +1,147 @@
+<template>
+	<view>
+		<view class="bid_block" v-for="(item,index) in list" :key="index" @click="navClick(item)">
+			<image style="width: 68rpx;height: 68rpx;border-radius: 10rpx;" :src="item.goods_image" mode=""></image>
+			<view class="bid_block_b">
+				<view class="bid_block_a">
+					<u--text size="22rpx" :lines="1" :text="item.goods_name"></u--text>
+					<!-- <view style="font-size: 22rpx;width: 200px;overflow: hidden;white-space: nowrap;text-overflow: ellipsis;">{{item.goods_name}}</view> -->
+					<view style="font-size: 18rpx;">{{item.create_time}}</view>
+				</view>
+				<view style="font-size: 32rpx;">RMB {{item.auction_price}}</view>
+			</view>
+			<view class="bid_block_c">
+				<view v-if="item.auction_log_status==='成交'"  class="cj">成交</view>
+				<view v-if="item.auction_log_status==='出局'" class="cju">出局</view>
+				<view v-if="item.auction_log_status==='领先'" class="lx">领先</view>
+			</view>
+			
+		</view>
+	</view>
+</template>
+
+<script>
+	import {auctionMyList} from '../../api/user.js'
+	export default {
+		data(){
+			return{
+				list:[],
+				page:1,
+				totals:'',//总条数
+			}
+		},
+		onLoad() {
+			
+			if(false)
+			{
+				this.list=[{"goods_image":"http://116.198.230.56:8025/imgs/01.jpg","goods_name":"羊脂白玉龙钮瓶","goods_price":"23","create_time":"2023-1-5","auction_price":"52","auction_log_status":"成交"},{"goods_image":"http://116.198.230.56:8025/imgs/01.jpg","goods_name":"羊脂白玉龙钮瓶","goods_price":"23","create_time":"2023-5-3","auction_price":"52","auction_log_status":"出局"},{"goods_image":"http://116.198.230.56:8025/imgs/01.jpg","goods_name":"羊脂白玉龙钮瓶","goods_price":"23","create_time":"2023-7-29","auction_price":"52","auction_log_status":"领先"}]
+				return;
+			}
+			
+			this.getData()
+		},
+		onReachBottom(){
+			if(this.list.length !== this.totals){
+				this.page++
+				this.getData()
+			}
+		},
+		methods:{
+			// 获取数据
+			getData(){
+				let data={
+					page:this.page
+				}
+				auctionMyList(data).then(res=>{
+					if(this.totals===0){
+						const {total,data} = res.data.data.list
+						this.list=data
+						this.totals = total
+					}else{
+						const {total,data} = res.data.data.list
+						this.list=[...this.list,...data]
+						this.totals = total
+					}
+					
+				})
+			},
+			// 跳转
+			navClick(item){
+				uni.navigateTo({
+					url:'/pages/auction/auctionList/auctionList?id='+item.goods_id
+				})
+			}
+		}
+	}
+</script>
+
+<style scoped>
+	.lx{
+		width: 77rpx;
+		height: 34rpx;
+		border-top-right-radius: 17rpx;
+		border-bottom-right-radius: 17rpx;
+		border-top-left-radius: 17rpx;
+		font-size: 22rpx;
+		line-height: 24rpx;
+		text-align: center;
+		border:1rpx solid #A20008;
+		color: #ffffff;
+		background-color: #A20008;
+	}
+	.cju{
+		width: 77rpx;
+		height: 34rpx;
+		border-top-right-radius: 17rpx;
+		border-bottom-right-radius: 17rpx;
+		border-top-left-radius: 17rpx;
+		font-size: 22rpx;
+		line-height: 24rpx;
+		text-align: center;
+		border:1rpx solid #878787;
+		color: #878787;
+	}
+	.cj{
+		width: 77rpx;
+		height: 34rpx;
+		border-top-right-radius: 17rpx;
+		border-bottom-right-radius: 17rpx;
+		border-top-left-radius: 17rpx;
+		font-size: 22rpx;
+		line-height: 24rpx;
+		text-align: center;
+		border:1rpx solid #C2913D;
+		color: #C2913D;
+	}
+	.bid_block_c{
+		flex: 1;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: flex-end;
+	}
+	.bid_block_b{
+		width: 418rpx;
+		height: 70rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		margin-left: 30rpx;
+	}
+	.bid_block_a{
+		width: 300rpx;
+		height: 60rpx;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+	}
+.bid_block{
+	width: 684rpx;
+	margin: 0 33rpx;
+	height: 112rpx;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+}
+</style>

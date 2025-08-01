@@ -1,0 +1,116 @@
+<template>
+	<view class="HotBeat">
+		<view>
+			<view v-if="topTitle" class="topTitle">{{topTitle}}</view>
+			<view v-if="bottomTitle" class="bottomTitle">{{bottomTitle}}</view>
+		</view>
+		<view>
+			<view class="beat">
+				<span class="browseTitle" style="display: none;">{{browseTitle}}</span>
+				<image class="riglsbtn" :src="riglsbtn_src" style="" @click="FXHH_RightBtn_Tap"/> 
+				<image class="srcIma" src="/static/-ty-/right_arrow.png"  @click="category"/>
+			</view>
+		</view>
+	</view>
+</template>
+
+<script>
+	export default {
+		name:"XSection",
+		props: {
+			topTitle: {
+				type: String,
+				default: ''
+			},
+			bottomTitle: {
+				type: String,
+				default: ''
+			},
+			browseTitle: {
+				type: String,
+				default: ''
+			},
+		},
+		data() {
+			return {
+				pl_sw_mode:0,
+				riglsbtn_src:"/static/-ty-/X-list.png"
+			};
+		},
+		methods: {
+			category(){
+				this.$emit('Category');
+			},
+			FXHH_RightBtn_Tap()
+			{
+				console.log(this)
+				console.log("pl_sw_mode:   " + this._data.pl_sw_mode)
+				this._data.pl_sw_mode ++
+				if(this._data.pl_sw_mode>1)
+				{
+					this._data.pl_sw_mode = 0;
+				}
+				
+				if(this._data.pl_sw_mode == 0 )
+				{
+					this._data.riglsbtn_src = "/static/-ty-/X-list.png"
+				}else{
+					this._data.riglsbtn_src = "/static/-ty-/X-grid.png"
+				}
+				console.log("XXXXXXXXXXXFXHH_RightBtn_Tap000   "+ this._data.pl_sw_mode)
+				this.$emit("ModeChange",this._data.pl_sw_mode)
+			}
+		}
+		
+	}
+</script>
+
+
+
+<style scoped>
+	.beat {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+	}
+
+	.srcIma {
+		width: 20rpx;
+		height: 20rpx;
+		margin-left: 5rpx;
+	}
+
+	.browseTitle {
+		font-size: 25rpx;
+		color: #9B9B9B;
+	}
+
+	.bottomTitle {
+		color: #5C5D5C;
+		font-size: 23rpx;
+	}
+
+	.topTitle {
+		font-weight: 500;
+		font-size: 37rpx;
+	}
+
+	.HotBeat {
+		width: 100%;
+		height: 100rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		bottom: 10rpx;
+	}
+	.rigrps{
+		position: absolute;right:34rpx;bottom: 0;
+	}
+	.riglsbtn
+	{
+		width: 1.5em;
+		height: 1.5em;
+		margin-right: 1em;
+	}
+</style>

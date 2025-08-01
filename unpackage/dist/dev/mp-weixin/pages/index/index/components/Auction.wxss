@@ -1,0 +1,135 @@
+
+view,
+label,
+swiper-item,
+scroll-view {
+  display:flex;
+  flex-direction:column;
+  flex-shrink: 0;
+  flex-grow: 0;
+  flex-basis: auto;
+  align-items: stretch;
+  align-content: flex-start;
+}
+view,
+image,
+input,
+scroll-view,
+swiper,
+swiper-item,
+text,
+textarea,
+video {
+  position: relative;
+  border: 0px solid #000000;
+  box-sizing: border-box;
+}
+swiper-item {
+  position: absolute;
+}
+button {
+  margin: 0;
+}
+
+
+.Affiliation {
+			border: 2rpx solid #D79C9C;
+			padding: 6rpx;
+			font-size: 18rpx;
+			color: #D79C9C;
+			border-radius: 5rpx;
+			margin-right: 9rpx;
+}
+.content_t_Affiliation {
+			display: flex;
+			flex-direction: row;
+			align-items: center;
+			margin-top: 23rpx;
+}
+.content_t_money {
+			font-size: 26rpx;
+			font-weight: 600;
+			color: #B00000;
+			margin-top: 22rpx;
+}
+.content_t_introduce {
+			font-size: 20rpx;
+			color: #6D6D6D;
+			margin-top: 12rpx;
+}
+.content_t_title {
+			width: 100%;
+			font-size: 24rpx;
+			font-weight: 600;
+			word-break: break-all;
+			overflow: hidden;
+			display: -webkit-box;
+			-webkit-line-clamp: 2;
+			-webkit-box-orient: vertical;
+			white-space: normal;
+}
+.content_t {
+			padding: 18rpx;
+}
+.image_sty {
+			    position: relative;
+			width: 335rpx;
+			height: 264rpx;
+			border-top-left-radius: 15rpx;
+			border-top-right-radius: 15rpx;
+}
+.content {
+			width: 335rpx;
+			height: 473rpx;
+			background: #FFFFFF;
+			border-radius: 15rpx;
+			display: flex;
+			flex-direction: column;
+}
+.AutsList .V
+	{
+		display: inline-block;
+		width: 50%;
+}
+.AutsList .imgt
+	{
+}
+.AutsList .image_sty
+	{
+		    border-top-left-radius: 13px;
+		    border-bottom-left-radius: 13px;
+		    border-top-right-radius: 0;
+			
+			width: 45vw;
+			    height: 35vw;
+}
+.ansign{
+    position: absolute;
+    width: 100%;
+    background: #fffa;
+    top: 0;
+    left: 0;
+}
+.ansign>._span{
+		display: inline-block;
+}
+.ansign>.sg{
+width: 3em;
+    background: #b90000;
+    position: absolute;
+    padding: 0.25em 0.5em;
+    border-top-right-radius: 1em;
+    border-bottom-right-radius: 1em;
+    color: #fff;
+}
+.ansign>.txt{
+display: inline-block;
+    padding: 0.25em 0.5em;
+    margin-left: 4em;
+    text-align: center;
+	
+	white-space: nowrap;
+	    margin-right: 0.3em;
+	    overflow: hidden;
+}
+

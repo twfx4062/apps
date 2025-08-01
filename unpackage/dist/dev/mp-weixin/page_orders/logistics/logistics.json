@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "物流信息",
+  "usingComponents": {
+    "u-steps": "/uview-ui/components/u-steps/u-steps",
+    "u-steps-item": "/uview-ui/components/u-steps-item/u-steps-item",
+    "u--text": "/uview-ui/components/u--text/u--text"
+  }
+}

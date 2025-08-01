@@ -1,0 +1,49 @@
+<template>
+	<view class="money">
+		<view class="money_title">
+			<u--text bold="true" :lines="1" text="古铜金钱豹"></u--text>
+		</view>
+		<image class="money_image" src="/static/index/R-C.jpg" />
+		<view class="money_bottom">
+			<u--text  bold="true" color="#9F3536"  mode="price" text="5000"></u--text>
+		</view>
+	</view>
+</template>
+
+<script>
+	export default {
+		data() {
+			return {
+
+			}
+		}
+	}
+</script>
+
+<style scoped>
+	.money_title{
+		width: 100%;
+		height: 100rpx;
+		line-height: 100rpx;
+	}
+	.money_bottom {
+		width: 100%;
+		font-size: 31rpx;
+		margin-top: 27rpx;
+		font-weight: 600;
+	}
+
+	.money_image {
+		width: 267rpx;
+		height: 199rpx;
+		border-radius: 20rpx;
+	}
+
+	.money {
+		width: 329rpx;
+		height: 399rpx;
+		background: #FFFFFF;
+		border-radius: 12rpx;
+		padding: 0 32rpx;
+	}
+</style>

@@ -1,0 +1,156 @@
+<template>
+	<view style="background-color: #ffffff;height: 100vh;">
+		<view class="ad_block" v-for="(item,index) in list" :key="index">
+			<view class="ad_left" @click="Left_Tap(item.address_id)">
+				<view class="open">
+					<view class="head_ad" style="background-color:#f94607 ;margin-left: 8rpx;" v-if="item.is_default===1">默认</view>
+					<view class="head_ad" style="background-color:#497ef1 ;margin-left: 8rpx;" v-if="item.mark_name">{{item.mark_name}}</view>
+					<view style="font-size: 23rpx;color: #707070;margin-left: 10rpx;">{{item.region.province}}{{item.region.city}}{{item.region.region}}</view>
+				</view>
+				<view style="font-size: 32rpx;color: #101010;font-weight: 600;">{{item.detail}}</view>
+				<view class="open">
+					<view style="font-size: 26rpx;color:#616161 ;">{{item.name}}</view>
+					<view style="font-size: 27rpx;color:#616161 ;margin-left: 13rpx;">{{item.phone}}</view>
+				</view>
+			</view>
+			<image @click="editAddress(item.address_id)" style="width: 40rpx;height: 40rpx;" src="/static/address/25_03.png" />
+		</view>
+		<view style="height: 177rpx;;"></view>
+		<view class="ad_bottom">
+			<!-- <u-button  
+				shape="circle" 
+				icon="weixin-fill" 
+				customStyle="width:325rpx;height:71rpx;font_size:25rpx;" 
+				@click="ImportAddress"
+			>
+				微信导入
+			</u-button> -->
+			<u-button 
+			shape="circle" 
+			customStyle="width:325rpx;height:71rpx;font_size:25rpx;background-color:#fa3319 ;color:#ffffff"
+			@click="newAddress"
+			>新增收获地址</u-button>
+		</view>
+	</view>
+</template>
+
+<script>
+	import {
+		addressList,
+		setDefault} from '../../api/address.js'
+	export default {
+		data(){
+			return{
+				//list:['1','2','3'],
+				list:[],
+				mode:''// 打开模式
+			}
+		},
+		onLoad(opt) {////{mode: "chose"}
+			console.log("onLoad  opt..   ",opt )
+			if( opt )
+			{
+				this.mode = opt.mode||""
+			}
+				if(false)
+				{
+					this.list = [{"is_default":"1","mark_name":"公园东","detail":"九州东路","name":"家","phone":"18600003333","address_id":"address_id","region":{"province":"山东","city":"济南","region":"经十路"}},{"is_default":"0","mark_name":"公司","detail":"九州东路","name":"公司8899","phone":"18600003333","address_id":"address_id","region":{"province":"北京","city":"朝阳区","region":"高碑店"}}]
+					return;
+				}
+			this.get_addressList()
+		},
+		onShow() {
+			if(false)
+			{
+				this.list = [{"is_default":"1","mark_name":"公园东","detail":"九州东路","name":"家","phone":"18600003333","address_id":"address_id","region":{"province":"山东","city":"济南","region":"经十路"}},{"is_default":"0","mark_name":"公司","detail":"九州东路","name":"公司8899","phone":"18600003333","address_id":"address_id","region":{"province":"北京","city":"朝阳区","region":"高碑店"}}]
+				return;
+			}
+			this.get_addressList()
+		},
+		methods:{
+			ImportAddress(){
+			
+				
+			
+			},
+			get_addressList(){
+				addressList().then(res=>{
+					console.log("addressList" ,res)
+					this.list = res.data.data.list||[]
+				})
+			},
+			newAddress(){
+				uni.navigateTo({
+					url:'/page_address/newAddress/newAddress'
+				})
+			},
+			editAddress(id){
+				console.log("editAddress---------  " + id )
+				uni.navigateTo({
+					url:'/page_address/editAddress/editAddress?id='+id
+				})
+			},
+			Left_Tap(id)
+			{
+				console.log("Left_Tap  " + id )
+				if( this.mode )
+				{
+					setDefault(id)
+					
+					uni.setStorage({
+						key:'temp_address',
+						data:id
+					})
+					uni.navigateBack();
+				}
+			}
+		}
+	}
+</script>
+
+<style scoped>
+	.ad_bottom{
+		width: 100%;
+		height: 177rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-around;
+		position: fixed;
+		bottom: 0;
+		background-color: #ffffff;
+		
+	}
+	.head_ad{
+    width: auto;
+    height: 15px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+	}
+	.open{
+		width: 100%;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		color: #ffffff;
+	}
+	.ad_left{
+		flex: 1;
+		height: 120rpx;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+	}
+.ad_block{
+	width: 100%;
+	height: 187rpx;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 28rpx;
+}
+</style>

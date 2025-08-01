@@ -1,0 +1,326 @@
+
+.auc_p_ct
+	{
+}
+	/* 拍卖中  拍卖结束  即将拍卖*/
+.auct-info-line
+	{
+		padding: 0.8em 0;
+}
+.auc_nf_left
+	{
+    display: block;
+    font-size: 0.85em;
+    background: #eee;
+    border-radius: 1em;
+}
+	/* 拍卖中*/
+.auc_nf_ing{
+		display: inline-block;
+		background: #f73c27;
+		padding: 0.35em 0.5em;
+		border-radius: 3px;
+		border-top-right-radius: 0;
+		color: #fff;
+		z-index: 1;
+}
+.auc_nf_ing>.sjao{
+		position: absolute;display: inline-block;
+		height: 100%;
+		width: 10rpx;background: linear-gradient(105deg, deeppink, deeppink 50%, transparent 50%, transparent 100%);
+		top: 0;
+		right: -10rpx;
+		border-top-right-radius: 5rpx;
+}
+.auc_nf_right
+	{
+position: absolute;
+    right: 0.5em;
+    top: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75em;
+}
+.auc_x_num{
+		display: inline-block;
+		padding-left: 0.5em;
+}
+	/* 拍卖中*/
+.auc_nf_end{
+		display: inline-block;
+		background: #9b9b9b;
+		padding: 0.35em 0.5em;
+		border-radius: 3px;
+		border-top-right-radius: 0;
+		color: #fff;
+		z-index: 1;
+}
+.auc_nf_end>.sjao{
+		position: absolute;display: inline-block;
+		height: 100%;
+		width: 10rpx;background: linear-gradient(105deg, #9b9b9b, #9b9b9b 50%, transparent 50%, transparent 100%);
+		top: 0;
+		right: -10rpx;
+		border-top-right-radius: 5rpx;
+}
+	/* 即将开拍*/
+.auc_nf_will{
+		display: inline-block;
+		background: #ffa800;
+		padding: 0.35em 0.5em;
+		border-radius: 3px;
+		border-top-right-radius: 0;
+		color: #fff;
+		z-index: 1;
+}
+.auc_nf_will>.sjao{
+		position: absolute;display: inline-block;
+		height: 100%;
+		width: 10rpx;background: linear-gradient(105deg, #ffa800, #ffa800 50%, transparent 50%, transparent 100%);
+		top: 0;
+		right: -10rpx;
+		border-top-right-radius: 5rpx;
+}
+.auc_p_ct .price
+	{
+		display: block;
+		font-weight: bold;
+}
+.auc_p_ct .price>.red
+	{
+		display: inline-block;
+		color: #df4249;
+		padding-left: 0.3em;
+}
+
+
+.auc_p_ct
+		{
+}
+		/* 拍卖中  拍卖结束  即将拍卖*/
+.auct-info-line
+		{
+			padding: 0.8em 0;
+}
+.auc_nf_left
+		{
+	    display: block;
+	    font-size: 0.85em;
+	    background: #eee;
+	    border-radius: 1em;
+}
+		/* 拍卖中*/
+.auc_nf_ing{
+			display: inline-block;
+			background: #f73c27;
+			padding: 0.35em 0.5em;
+			border-radius: 3px;
+			border-top-right-radius: 0;
+			color: #fff;
+			z-index: 1;
+}
+.auc_nf_ing>.sjao{
+			position: absolute;display: inline-block;
+			height: 100%;
+			width: 10rpx;background: linear-gradient(105deg, deeppink, deeppink 50%, transparent 50%, transparent 100%);
+			top: 0;
+			right: -10rpx;
+			border-top-right-radius: 5rpx;
+}
+.auc_nf_right
+		{
+	position: absolute;
+	    right: 0.5em;
+	    top: 0;
+	    height: 100%;
+	    display: flex;
+	    flex-direction: row;
+	    align-items: center;
+	    justify-content: center;
+	    font-size: 0.75em;
+}
+.auc_x_num{
+			display: inline-block;
+			padding-left: 0.5em;
+}
+		/* 拍卖中*/
+.auc_nf_end{
+			display: inline-block;
+			background: #9b9b9b;
+			padding: 0.35em 0.5em;
+			border-radius: 3px;
+			border-top-right-radius: 0;
+			color: #fff;
+			z-index: 1;
+}
+.auc_nf_end>.sjao{
+			position: absolute;display: inline-block;
+			height: 100%;
+			width: 10rpx;background: linear-gradient(105deg, #9b9b9b, #9b9b9b 50%, transparent 50%, transparent 100%);
+			top: 0;
+			right: -10rpx;
+			border-top-right-radius: 5rpx;
+}
+		/* 即将开拍*/
+.auc_nf_will{
+			display: inline-block;
+			background: #ffa800;
+			padding: 0.35em 0.5em;
+			border-radius: 3px;
+			border-top-right-radius: 0;
+			color: #fff;
+			z-index: 1;
+}
+.auc_nf_will>.sjao{
+			position: absolute;display: inline-block;
+			height: 100%;
+			width: 10rpx;background: linear-gradient(105deg, #ffa800, #ffa800 50%, transparent 50%, transparent 100%);
+			top: 0;
+			right: -10rpx;
+			border-top-right-radius: 5rpx;
+}
+.auc_p_ct .price
+		{
+			display: block;
+			font-weight: bold;
+}
+.auc_p_ct .price>.red
+		{
+			display: inline-block;
+			color: #df4249;
+			padding-left: 0.3em;
+}
+.auctions
+	{
+}
+.auctions .imgt
+	{
+}
+.auctions .image_sty
+	{
+}
+.Affiliation {
+			border: 2rpx solid #D79C9C;
+			padding: 6rpx;
+			font-size: 18rpx;
+			color: #D79C9C;
+			border-radius: 5rpx;
+			margin-right: 9rpx;
+}
+.content_t_Affiliation {
+			display: flex;
+			flex-direction: row;
+			align-items: center;
+			margin-top: 23rpx;
+}
+.content_t_money {
+			font-size: 26rpx;
+			font-weight: 600;
+			color: #B00000;
+			margin-top: 22rpx;
+}
+.content_t_introduce {
+			font-size: 20rpx;
+			color: #6D6D6D;
+			margin-top: 12rpx;
+}
+.content_t>.lot
+		{
+			font-weight: bold;
+}
+.content_t_title {
+			width: 100%;
+			font-size: 24rpx;
+			font-weight: 600;
+			word-break: break-all;
+			overflow: hidden;
+			display: -webkit-box;
+			-webkit-line-clamp: 2;
+			-webkit-box-orient: vertical;
+			white-space: normal;
+			padding: 0.3em 0;
+}
+.content_t {
+			/* padding: 18rpx; */
+			padding-left: 18rpx;
+}
+.image_sty {
+			    position: relative;
+			width: 100%;
+			height: 264rpx;
+			border-top-left-radius: 15rpx;
+			border-top-right-radius: 15rpx;
+			border-radius: 0;
+}
+.content {
+			width: 335rpx;
+			height: 473rpx;
+			background: #FFFFFF;
+			border-radius: 15rpx;
+			display: flex;
+			flex-direction: column;
+			    /* border: 1px solid #aaa; */
+}
+.AutsList .content
+		{
+			width: 100%;
+			white-space: nowrap;
+			flex-direction: row;
+}
+.AutsList .V
+	{
+		display: inline-block;
+		width: 50%;
+}
+.AutsList .imgt
+	{
+		width: 35%;
+}
+.AutsList .image_sty
+	{
+		    border-top-left-radius: 13px;
+		    border-bottom-left-radius: 13px;
+		    border-top-right-radius: 0;
+			
+			width: 33vw;
+			    height: 35vw;
+}
+.AutsList .content_t
+	{
+		width: 65%;
+}
+.ansign{
+    position: absolute;
+    width: 100%;
+    background: #fffa;
+    top: 0;
+    left: 0;
+}
+.ansign>._span{
+		display: inline-block;
+}
+.ansign>.sg{
+width: 3em;
+    background: #b90000;
+    position: absolute;
+    padding: 0.25em 0.5em;
+    border-top-right-radius: 1em;
+    border-bottom-right-radius: 1em;
+    color: #fff;
+}
+.ansign>.txt{
+display: inline-block;
+    padding: 0.25em 0.5em;
+    margin-left: 4em;
+    text-align: center;
+}
+.auctions 
+		{
+}
+.auctions >.VW
+		{
+}
+

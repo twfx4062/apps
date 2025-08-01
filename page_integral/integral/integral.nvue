@@ -1,0 +1,177 @@
+<template>
+	<view>
+		<view class="int_top">
+			<image style="width: 688rpx;height: 376rpx;" src="/static/integral/jifen.png" />
+			<view class="ver_one">
+				<view class="open">
+					<view style="font-size: 82rpx;color: #F2950E;font-weight: 600;">900</view>
+					<view style="font-size: 24rpx;color: #ffffff;margin-left: 13rpx;margin-top: 30rpx;">积分</view>
+				</view>
+			</view>
+			<view class="ver_tow">
+				<view class="tow_jf">
+					<view class="shu">
+						<view style="font-size: 20rpx;">
+							<view class="open">
+								<view style="color: #A5A5A5;font-size: 25rpx;">当前可用积分</view>
+								<image style="width: 30rpx;height: 30rpx;margin-left: 10rpx;" src="/static/index/GOU.png" mode=""></image>
+							</view>
+							
+						</view>
+						<view style="font-size: 25rpx;color: #ffffff;">991分</view>
+					</view>
+					<view class="shu">
+						<view style="color: #A5A5A5;font-size: 25rpx;">1000积分可用</view>
+						<view class="open">
+							<view style="font-size: 30rpx;color: #ffffff;">积分兑换</view>
+							<image style="width: 20rpx;height: 20rpx;margin-left: 5rpx;" src="/static/orders/right.png" mode=""></image>
+						</view>
+					</view>
+				</view>
+			</view>
+			<view class="ver-left">传世通</view>
+		</view>
+		<view class="int_botttom">
+			<view>
+				<view class="open">
+					<view class="vertical"></view>
+					<view style="margin-left: 16rpx;font-size: 30rpx;color: #666666;">积分获取记录</view>
+				</view>
+				<view>
+					<view class="int_inticta">
+						<image style="width: 36rpx;height: 31rpx;" src="/static/integral/18_07.png" />
+						<view class="inticta_block">
+							<view style="font-size: 30rpx;font-weight: 600;">购物得积分</view>
+							<view style="font-size: 26rpx;color: #F2950E;">+300积分</view>
+						</view>
+					</view>
+					<view class="int_inticta">
+						<image style="width: 36rpx;height: 31rpx;" src="/static/integral/18_07.png" />
+						<view class="inticta_block">
+							<view style="font-size: 30rpx;font-weight: 600;">浏览商品</view>
+							<view style="font-size: 26rpx;color: #F2950E;">+300积分</view>
+						</view>
+					</view>
+				</view>
+			</view>
+			<view style="margin-top: 80rpx;">
+				<view class="open">
+					<view class="vertical"></view>
+					<view style="margin-left: 16rpx;font-size: 30rpx;color: #666666;">积分消费记录</view>
+				</view>
+				<view>
+					<view class="int_inticta">
+						<image style="width: 36rpx;height: 31rpx;" src="/static/integral/18_07.png" />
+						<view class="inticta_block">
+							<view style="font-size: 30rpx;">积分兑换1000减20优惠券</view>
+							<view style="font-size: 26rpx;color: #F2950E;">+300积分</view>
+						</view>
+					</view>
+					<view class="int_inticta">
+						<image style="width: 36rpx;height: 31rpx;" src="/static/integral/18_07.png" />
+						<view class="inticta_block">
+							<view style="font-size: 30rpx;">满500积分兑换50优惠券</view>
+							<view style="font-size: 26rpx;color: #F2950E;">+300积分</view>
+						</view>
+					</view>
+				</view>
+			</view>
+		</view>
+	</view>
+</template>
+
+<script>
+	export default {
+		data(){
+			return{}
+		}
+	}
+</script>
+
+<style scoped>
+	.shu{
+		width: 150rpx;
+		height: 70rpx;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: space-between;
+	}
+	.ver-left{
+		width: 100rpx;
+		height: 50rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		background-color: #000000;
+		color: #A5A5A5;
+		font-size: 20rpx;
+		border-top-right-radius: 50rpx;
+		border-bottom-right-radius: 50rpx;
+		position: absolute;
+		margin-top: 30rpx;
+	}
+	.ver_one{
+		width: 100%;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		position: absolute;
+		margin-top: 80rpx;
+	}
+	.ver_tow{
+		position: absolute;
+		width: 100%;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		margin-top: 200rpx;
+		
+	}
+	.tow_jf{
+		width: 500rpx;
+		display: flex;
+		flex-direction: row;
+		justify-content: space-between;
+		margin-right: 50rpx;
+	}
+	.vertical{
+		width: 8rpx;
+		height: 30rpx;
+		background-color: #000000;
+	}
+	.open{
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+	}
+	.inticta_block{
+		height: 85rpx;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		margin-left: 40rpx;
+	}
+	.int_inticta{
+		width: 100%;
+		height: 150rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		padding: 0 30rpx;
+	}
+	.int_botttom{
+		width: 100%;
+		padding: 0 30rpx;
+	}
+	.int_top{
+		width: 100%;
+		height: 300rpx;
+		padding: 0 30rpx;
+		margin-bottom: 50rpx;
+		margin-top: 30rpx;
+	}
+</style>

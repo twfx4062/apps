@@ -1,0 +1,25 @@
+
+.money_title.data-v-482c7e04{
+	width: 100%;
+	height: 100rpx;
+	line-height: 100rpx;
+}
+.money_bottom.data-v-482c7e04 {
+	width: 100%;
+	font-size: 31rpx;
+	margin-top: 27rpx;
+	font-weight: 600;
+}
+.money_image.data-v-482c7e04 {
+	width: 267rpx;
+	height: 199rpx;
+	border-radius: 20rpx;
+}
+.money.data-v-482c7e04 {
+	width: 329rpx;
+	height: 399rpx;
+	background: #FFFFFF;
+	border-radius: 12rpx;
+	padding: 0 32rpx;
+}
+

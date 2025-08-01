@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "拍卖产品详情",
+  "usingComponents": {
+    "modal": "/components/Modal",
+    "d-auction": "/page_auction/auctionDetails/components/DAuction"
+  }
+}

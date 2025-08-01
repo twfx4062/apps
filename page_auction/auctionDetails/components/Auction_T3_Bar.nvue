@@ -1,0 +1,190 @@
+<!-- Auction_T3_Bar -->
+<template>
+	<view>
+		<!-- 拍卖中  -->
+		<view v-if="(auction_status==1)" class="auc_p_ct" >
+			<view class="auct-info-line">
+				<view class="auc_nf_left">
+					<view class="auc_nf_ing">
+						拍卖中
+						<view class="sjao" style=""></view>
+					</view>
+					<view class="auc_x_num">出价{{auction_num}}次</view>
+				</view>
+				<view class="auc_nf_right" style="display: none;">
+					拍卖提醒
+				</view>
+			</view>
+			<view class="price">起拍价 <view class="red">RMB {{qipai_price}}</view> </view>
+		</view>
+		
+		<!-- 即将开拍  -->
+		<view v-if="(auction_status==2)"  class="auc_p_ct">
+			<view class="auct-info-line">
+				<view class="auc_nf_left" style="background:none;">
+					<view class="auc_nf_will">
+						即将开拍
+						<view class="sjao" style=""></view>
+					</view>
+					
+				</view>
+				<view class="auc_nf_right" style="display: none;">
+					拍卖提醒
+				</view>
+			</view>
+			<view class="price">起拍价 <view class="red">RMB {{qipai_price}}</view> </view>
+		</view>
+		
+		<!-- 已结拍  -->
+		<view v-if="(auction_status==3)"  class="auc_p_ct">
+			<view class="auct-info-line">
+				<view class="auc_nf_left">
+					<view class="auc_nf_end">
+						已结拍
+						<view class="sjao" style=""></view>
+					</view>
+					<view class="auc_x_num">出价{{auction_num}}次</view>
+				</view>
+				<view class="auc_nf_right" style="">
+					{{endtime}} 结拍
+				</view>
+			</view>
+			<view class="price">落槌价 RMB {{goods_price_max}}</view>
+		</view>
+	</view>
+	
+	
+</template>
+
+<script>
+	export default {
+			props:{
+				goods_name:String,
+				selling_point:String,
+				goods_image:String,
+				goods_price_min:String,
+				goods_id:Number,
+				serviceList:Array,
+				auction_num:Number,//
+				auction_status:Number,//拍卖状态
+				end_time:String,//结束时间
+				qipai_price:String,//起拍 价格
+				goods_price_max:String,//最高 价格
+			},
+		data() {
+			return {
+				endtime:""
+			}
+		},
+		mounted()
+		{
+			var dat = new Date( this.$props.end_time)
+			this.endtime  = ( dat.getMonth() + 1) + "月" + dat.getDate()+ " "+ dat.getHours() + ":" + dat.getMinutes()
+			console.log("DAuction.mounted" + this.$props.end_time  ,dat )
+			
+			//this.$props.auction_status = 3;
+		},
+		
+	}
+</script>
+
+<style>
+.auc_p_ct
+	{
+		
+	}
+	/* 拍卖中  拍卖结束  即将拍卖*/
+	.auct-info-line
+	{
+		padding: 0.8em 0;
+	}
+	.auc_nf_left
+	{
+    display: block;
+    font-size: 0.85em;
+    background: #eee;
+    border-radius: 1em;
+	}
+	/* 拍卖中*/
+	.auc_nf_ing{
+		display: inline-block;
+		background: #f73c27;
+		padding: 0.35em 0.5em;
+		border-radius: 3px;
+		border-top-right-radius: 0;
+		color: #fff;
+		z-index: 1;
+	}
+	.auc_nf_ing>.sjao{
+		position: absolute;display: inline-block;
+		height: 100%;
+		width: 10rpx;background: linear-gradient(105deg, deeppink, deeppink 50%, transparent 50%, transparent 100%);
+		top: 0;
+		right: -10rpx;
+		border-top-right-radius: 5rpx;
+	}
+	.auc_nf_right
+	{
+position: absolute;
+    right: 0.5em;
+    top: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75em;
+	}
+	.auc_x_num{
+		display: inline-block;
+		padding-left: 0.5em;
+	}
+	/* 拍卖中*/
+	.auc_nf_end{
+		display: inline-block;
+		background: #9b9b9b;
+		padding: 0.35em 0.5em;
+		border-radius: 3px;
+		border-top-right-radius: 0;
+		color: #fff;
+		z-index: 1;
+	}
+	.auc_nf_end>.sjao{
+		position: absolute;display: inline-block;
+		height: 100%;
+		width: 10rpx;background: linear-gradient(105deg, #9b9b9b, #9b9b9b 50%, transparent 50%, transparent 100%);
+		top: 0;
+		right: -10rpx;
+		border-top-right-radius: 5rpx;
+	}
+	/* 即将开拍*/
+	.auc_nf_will{
+		display: inline-block;
+		background: #ffa800;
+		padding: 0.35em 0.5em;
+		border-radius: 3px;
+		border-top-right-radius: 0;
+		color: #fff;
+		z-index: 1;
+	}
+	.auc_nf_will>.sjao{
+		position: absolute;display: inline-block;
+		height: 100%;
+		width: 10rpx;background: linear-gradient(105deg, #ffa800, #ffa800 50%, transparent 50%, transparent 100%);
+		top: 0;
+		right: -10rpx;
+		border-top-right-radius: 5rpx;
+	}
+	
+	.auc_p_ct .price
+	{
+		display: block;
+		font-weight: bold;
+	}
+	.auc_p_ct .price>.red
+	{
+		display: inline-block;
+		color: #df4249;
+		padding-left: 0.3em;
+	}
+</style>

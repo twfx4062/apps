@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "优惠券",
+  "usingComponents": {
+    "tobe-used": "/page_coupon/coupon/components/TobeUsed",
+    "used": "/page_coupon/coupon/components/Used",
+    "expired": "/page_coupon/coupon/components/Expired",
+    "manage": "/page_coupon/coupon/components/Manage"
+  }
+}

@@ -1,0 +1,94 @@
+<template>
+	<view class="orders_conter">
+		<view class="orders_b">
+			<view class="orders_b_s" @click="Address">
+				<image style="width: 45rpx;height: 54rpx;" src="/static/user/个人3_03.png" mode=""></image>
+				<view style="font-size: 26rpx;">收货地址</view>
+			</view>
+			<view class="orders_b_s" @click="bidRecord" style="display: none;">
+				<image style="width: 48rpx;height: 48rpx;" src="/static/user/个人3_05.png" mode=""></image>
+				<view style="font-size: 26rpx;">出价记录</view>
+			</view>
+			<view class="orders_b_s" @click="setup">
+				<image style="width: 62rpx;height: 49rpx;" src="/static/user/个人3_07.png" mode=""></image>
+				<view style="font-size: 26rpx;">站内消息</view>
+			</view>
+			<view class="orders_b_s" >
+				
+			</view>
+		</view>
+	</view>
+</template>
+
+<script>
+	import Section from './Section'
+	export default {
+		components:{
+			Section
+		},
+		data(){
+			return{
+				
+			}
+		},
+		methods:{
+			// 收货地址
+			Address(){
+				uni.navigateTo({
+					url:'/page_address/address/address'
+				})
+			},
+			bidRecord(){
+				uni.navigateTo({
+					url:'/page_user/bidRecord/bidRecord'
+				})
+			},
+			setup(){
+				// 消息
+				uni.navigateTo({
+					url:'/page_user/message/message'
+				})
+			},
+			// 设置
+			interest(){
+				uni.navigateTo({
+					url:'/page_user/setUp/setUp'
+				})
+			}
+		}
+	}
+</script>
+
+<style scoped>
+.orders_conter{
+	width: 100%;
+	height: 206rpx;
+	background: #FFFFFF;
+	border-radius: 20rpx;
+	margin-top: 24rpx;
+}
+.orders_h{
+	width: 640rpx;
+	height: 81rpx;
+	margin: 0 25rpx;
+	
+}
+.orders_b{
+	width: 620rpx;
+	height: 200rpx;
+	margin: 0 30rpx;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: start;
+}
+.orders_b_s{
+	height: 100rpx;
+	width: 110rpx;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: space-between;
+	color: #5C5C5C;
+}
+</style>

@@ -1,0 +1,1634 @@
+<!-- auctionDetails/auctionXdetails  -->
+<template>
+	<view >
+		<view class="ctpd32"  style="background: #fff;">
+			
+			<view>
+				<view class="headTitle">{{XAuc.auction_title}}●{{XAuc.goods_name}}</view>
+				<!-- 拍卖中 -->
+				
+				
+				
+				
+				<view style="display: block;margin: 1em 0;">
+					<view class="auc_nf_left">
+						<!-- 拍卖中  -->
+						<view v-if="(XAuc.auction_status==1)" class="auct-info-line">
+							<view class="auc_nf_left">
+								<view class="auc_nf_ing">
+									拍卖中
+									<view class="sjao" style=""></view>
+								</view>
+								<view class="auc_x_num">当前{{XAuc.index_status}}|{{XAuc.stock_total}}件</view>
+							</view>
+							<view class="auc_nf_right" style="display: none;">
+								拍卖提醒
+							</view>
+						</view>
+						
+						
+						
+						<!-- 即将开拍  -->
+						<view v-if="(XAuc.auction_status==2)" class="auct-info-line">
+							<view class="auc_nf_left" style="background:none;">
+								<view class="auc_nf_will">
+									即将开拍
+									<view class="sjao" style=""></view>
+								</view>
+								
+							</view>
+							<view class="auc_nf_right" style="display: none;">
+								拍卖提醒
+							</view>
+						</view>
+						
+						<!-- 已结拍  -->
+						<view v-if="(XAuc.auction_status==3)" class="auct-info-line">
+							<view class="auc_nf_left">
+								<view class="auc_nf_end">
+									已结拍
+									<view class="sjao" style=""></view>
+								</view>
+								<view class="auc_x_num">出价{{XAuc.auction_num}}次</view>
+							</view>
+							<view class="auc_nf_right" style="">
+								{{endTime}} 结拍
+							</view>
+						</view>
+						
+					</view><!--auc_nf_left-->
+				
+					<view class="auc_nf_right">
+						<image class="auc_nf_r_tz" src="../../static/-ty-/tz.png" style=""/> 
+						拍卖提醒
+					</view>
+				</view>
+				
+			</view>
+			<!-- 拍品详情 -->
+			<view class="details" @click="detailClick(XAuc.goods_id)" style="padding: 0;height: auto;">
+				<view class="V imgt">
+					<image
+					class="goods_img" 
+					:src="XAuc.goods_image"
+					
+					/>
+				</view>
+				
+				<view class="V content_t">
+					<view class="dln">
+						拍品：{{XAuc.stock_total}}件 {{XAuc.goods_name}}
+					</view>
+					<view class="dln">
+						保证金：RMB {{XAuc.ensure_price}}
+						<view class="p-r-m">
+							<image class="auc_nf_r_tz" src="../../static/-ty-/right_arrow.png" style=""/> 
+						</view>
+					</view>
+					<view class="dln">
+						佣金： 13%
+					</view>
+					<view class="dln">
+						热度：{{XAuc.auction_num}}  出价 {{XAuc.goods_price_max}}
+					</view>
+					<view class="dln">
+						专场介结 | 参拍须知
+						<view class="p-r-m">
+							<image class="auc_nf_r_tz" src="../../static/-ty-/right_arrow.png" style=""/> 
+						</view>
+					</view>
+					
+				</view>
+				
+			</view>
+			<!--  -->
+		</view>
+		
+		<!-- Tab组件 -->
+		<view class="ctpd32 AucTabBar">
+			<view class="left">
+				<view class="btn" :class="{on:(tabbaridx==0)}" @click="TabClick(0)">全部</view>
+				<view class="btn" :class="{on:(tabbaridx==1)}" @click="TabClick(1)">我的参拍</view>
+				<view class="btn" :class="{on:(tabbaridx==2),hide:ishidejijiangjipa}" @click="TabClick(2)">即将结拍25</view>
+			</view>
+			<view class="p-r-m" style="background: #fff;padding-left: 0.3em;">
+				<image class="auc_nf_r_tz" :src="showmode_ico_src"  @click="TapShowType()"/> 
+				<view>
+					<input v-model="seartch_txt" class="seartch-ipt" :class="{sw:(seartch_mode==1)}" type="text" placeholder="搜索" />
+				</view>
+				<image class="auc_nf_r_tz" src="../../static/-ty-/seartch.png" @click="TapSeartch()"/> 
+			</view>
+		</view>
+		
+		<view class="auctions" :class="{AutsList:(pl_sw_mode==1)}">
+			<view class="VW" v-for="(item,index) in list" :key="index">
+				<DAuction 
+					:goods_name='item.goods_name'
+					:selling_point='item.selling_point'
+					:goods_image = "item.goods_image"
+					:goods_price_min = "item.goods_price_min"
+					:goods_id = "item.goods_id"
+					:serviceList = "item.serviceList"
+					:auction_num = "item.auction_num"
+					:auction_status = "item.auction_status"
+					:end_time = "item.end_time"
+					:qipai_price="item.qipai_price"
+					:goods_price_max="item.goods_price_max"
+				/>
+			</view>
+		</view>
+		
+		
+		
+		
+		<view>
+		</view>
+		<!--   底 按钮 进入拍场 办牌参拍   -->
+		<view class="opr-btns-botm">
+			<view class="jbzj-bar" @click="TapShowBaoZengJinBox()">
+				<view style="display: inline-block;width: 1.5em;height: 1.5em;border: 1px solid;border-radius: 1em;font-size: 0.75rem;margin-right: 0.3em;">!</view>
+				交保证金后即可出价>
+			</view>
+			
+			<view class="lefts">
+				<image class="ico" src="../../static/-ty-/headset.png" @click="TapSeartch()"/> 
+				<image class="ico" src="../../static/-ty-/shared.png" @click="TapSeartch()"/> 
+			</view>
+			<view class="p-bt">
+				进入拍场
+			</view>
+			<view class="p-bt">
+				办牌参拍
+			</view>
+		</view>
+		
+		<!--   保证金说明   -->
+		<view class="baozengjin-box" :class="{sw:IsShowBaoZengJing}">
+			<view :animation="baozengjinAnimationdata"  class="baozengjin-card">
+				<view class="cap">
+					保证金说明
+					<view class="p-r-m" @click="TabBaoZengJinClose()">✕</view>
+				</view>
+				
+				
+				<!--   拍卖会保证金   -->
+				<view class="chs-box" :class="{on:IsPmBzjChosed}" @click="TabChosePaimai()">
+					<view class="NM">
+						拍卖会保证金
+						<view class="p-r-m">RMB 500</view>
+					</view>
+					<view class="tx">
+						可出价本次拍卖会的28个专场（1144件）拍品
+					</view>
+					<view class="duihao">
+						✓
+					</view>
+				</view>
+				<!-- ▲▲▲ 拍卖会保证金 ▲▲▲ -->
+				
+				
+				<!--   专场保证金   -->
+				<view class="chs-box" :class="{on:IsZcBzjChosed}" @click="TabChoseZuanChang()">
+					<view class="NM">
+						专场保证金
+						<view class="p-r-m">RMB 500</view>
+					</view>
+					<view class="tx">
+						通古斋甄选-李彦君杂项精品推荐
+					</view>
+					<view class="duihao">
+						✓
+					</view>
+				</view>
+				<!-- ▲▲▲ 拍卖会保证金 ▲▲▲ -->
+				
+				
+				
+				<view class="pay-bt" @click="TapPay()">  
+					立即支付
+				</view>
+				<view class="wx-pay-bt">
+					<image class="ico" src="../../static/-ty-/wxp-ico.png" @click="TapWxPay()"/>&emsp;
+					微信支付&nbsp;>
+				</view>
+				
+			</view>
+		</view>
+		
+		<!--▲▲▲保证金说明▲▲▲-->
+		
+		
+	</view>
+</template>
+
+
+<script>
+
+	import {
+		categorydetail,
+		similarAuctionList,
+		offerList,
+		InitiateBidding
+	} from '../../api/auction.js'
+	import { rechargeSubmit } from '../../api/user.js'
+	
+	import {
+		yearCalculateDiffTime,
+		calculateDiffTime,
+		getToken
+	} from '../../utils/common.js'
+	
+	import {goodsList} from '../../api/commodity.js'
+	
+	
+	import Modal from '../../components/Modal'
+	import {
+		auctionCalc
+	} from '../../api/auction.js'
+	import {orderPay,orderList,
+	} from '../../api/order.js'
+	
+	import DAuction from './components/DAuction'
+	export default {
+		components: {
+			Modal,
+			DAuction,
+		},
+		data() {
+			return {
+				XAuc:{item:[]},//// 当前拍品信息
+				tabbaridx:0,//// tab 按钮 第几个
+				ishidejijiangjipa:false,//是否隐藏即将结束
+				isAusList:false,
+				page:1,//// 当前 页码
+				list: [],
+				totals:0,
+				
+				aucting_num:0,////正在拍卖中的数量
+				showmode_ico_src:"/static/-ty-/X-grid.png",/////  X-grid  X-list
+				pl_sw_mode:1,//// 显示模式
+				seartch_mode:0,//// 是否 搜索
+				seartch_txt:"",
+				
+				IsShowBaoZengJing:false,// 是否显示保证金
+				IsPmBzjChosed:false,//// 拍卖会保证金
+				IsZcBzjChosed:false,//// 专场保证金
+				
+				baozengjinAnimationdata:{},//动画 数据  保证金
+				
+				values: true,
+				value: '',
+				money: 0,
+				isShow: 1,
+				Margin: 0,
+				DataList: {},
+				SimilarList: [],
+				id: '',
+				EndOfThisSession: '',
+				endTime: '',
+				
+				
+				
+				allList: [],
+				show: false,
+				modalShow: false,
+				TieredPricing: 0, // 阶梯价
+				indexPricing: '',
+				is_pay_auction:0,
+				ensure_price:0,
+			}
+		},
+		onLoad(open) {
+			console.log("--------open",open)
+			////open.id='10012'
+			if (open.id) {
+				this.id = open.id
+				
+				//console.log("goods_Detail=====   ",this.id)
+				this.goods_Detail(open.id)
+			//	this.good_similar_list(open.id)
+			//	this.good_offer_list(open.id)
+			}
+			
+			this.getDataList()
+			// setInterval(()=>{
+			// 	this.good_offer_list(this.id)
+			// },3000)
+			
+			//uni.showTabBar()
+		},
+		methods: {
+			TabClick(f)
+			{
+				f = Number(f)
+				this.tabbaridx = f
+				
+				this.page = 1;
+				if( f==1 )
+				{
+					this.get_orderList()
+				}else
+				{
+					this.getDataList()
+				}
+				//console.log("TabClick  " + f )
+			},
+			TapShowType()// 显示模式 列表 表格
+			{
+				this.pl_sw_mode ++
+				if(this.pl_sw_mode>1)
+				{
+					this.pl_sw_mode = 0;
+				}
+				
+				if(this.pl_sw_mode == 0 )
+				{
+					this.showmode_ico_src = "/static/-ty-/X-list.png"
+					this.isAusList = false;
+				}else{
+					this.showmode_ico_src = "/static/-ty-/X-grid.png"
+					this.isAusList = true;
+				}
+				console.log("XXXXXXXXXXXFXHH_RightBtn_Tap000   "+ this.pl_sw_mode)
+				//this.$emit("ModeChange",this._data.pl_sw_mode)
+			},
+			TapSeartch()//搜索
+			{
+				this.seartch_mode ++
+				if(this.seartch_mode>1)
+				{
+					this.seartch_mode = 0;
+				}
+				
+				
+				
+				//const page = program.currentPage()
+				  // const element = this.$emit('.seartch-ipt')
+				  // var val = element.value()
+				  console.log("seartch-ipt:   " + this.seartch_txt)
+			},
+			TabBaoZengJinClose()//// 保存证金  面板  关闭
+			{
+				console.log("TabBaoZengJinClose")
+				 var animation = uni.createAnimation({
+				      duration: 300,
+				        timingFunction: 'ease',
+				    })
+
+				this.animation = animation
+
+				//animation.scale(0.5,0.5).opacity(0).step()
+				animation.translateY(100).opacity(0).step()
+				
+
+				this.baozengjinAnimationdata = animation.export()
+
+				setTimeout(function() {
+					this.IsShowBaoZengJing = false;
+				  // animation.translate(30).step()
+				  // this.baozengjinAnimationdata = animation.export()
+				}.bind(this), 300)
+
+
+			},
+			TabChosePaimai()//// 选择  拍卖会保证金
+			{
+				this.IsPmBzjChosed = !this.IsPmBzjChosed
+				//IsPmBzjChosed:false,//// 拍卖会保证金
+			},
+			TabChoseZuanChang()//// 选择  专场保证金
+			{
+				this.IsZcBzjChosed = !this.IsZcBzjChosed
+				//IsZcBzjChosed:false,//// 专场保证金
+			},
+			TapShowBaoZengJinBox()//// 效保证金
+			{
+				this.IsShowBaoZengJing = true;
+				var animation = uni.createAnimation({
+				      duration: 300,
+				        timingFunction: 'ease',
+				    })
+				
+				this.animation = animation
+				
+				//animation.scale(0.5,0.5).opacity(0).step()
+				animation.translateY(0).opacity(1).step()
+				
+				
+				this.baozengjinAnimationdata = animation.export()
+			},
+			
+			
+			
+			
+			
+			
+			
+			
+			// 获取列表数据
+			getDataList(){
+				let data={
+					page:this.page,
+					// categoryId:'10001',
+					auction_type:1
+				}
+				goodsList(data).then(res=>{
+					
+					// console.log("getDataList:>>>>>>>>",res.data.data)
+					 //console.log(  JSON.stringify( res.data.data)  )
+					 console.log(   res.data.data.list.data   )
+					this.list = []
+					if(this.totals===0){
+						const {total,data} = res.data.data.list
+						this.totals = total
+						this.list = data
+					}else{
+						const {total,data} = res.data.data.list
+						this.totals = total
+						this.list = [...this.list,...data]
+					}
+					console.log( "this.list" ,  this.list   )
+					for( var i=0;i<this.list.length;i++ )
+					{
+						var o = this.list[i]
+						o.auction_status = 3
+						console.log(o)
+					}
+					
+				})
+			},
+			
+			////用户 拍卖信息
+			get_orderList() {
+				this.list = []
+				uni.showLoading({
+					title: '加载中'
+				})
+				let data = {
+					//dataType: this.dataType,
+					page: this.page,
+					order_type: 1
+				}
+				orderList(data).then(res => {
+					console.log ( "orderList:  ", res.data.data)
+					// if(this.totals === 0){
+					// 	const {data,total} = res.data.data.list
+					// 	this.list = data
+					// 	this.totals = total
+					// }else{
+					// 	const {data,total} = res.data.data.list
+					// 	this.list = [...this.list,...data]
+					// 	this.totals = total
+					// }
+					
+					uni.hideLoading()
+				})
+			},
+			
+			TabToShowAuction(goodsid)
+			{
+				console.log("goodsid:  " + goodsid)
+				return;
+				uni.navigateTo({
+					//url:'/page_shoppingMall/details/details?id='+id
+					//url:'/page_auction/auctionList/auctionList?id=10012' //+ id
+					url:'/page_auction/auctionDetails/auctionXdetails?id='+ goodsid
+				})
+			},
+			
+			// 获取详情
+			getGoodsClick(item) {
+				uni.pageScrollTo({
+					scrollTop: 0, // 滚动到页面的目标位置  这个是滚动到顶部, 0 
+					duration: 300 // 滚动动画的时长
+				})
+
+				this.goods_Detail(item.goods_id)
+			},
+			cancelClick() {
+				this.modalShow = false
+			},
+			confirmClick() {
+				this.modalShow = false
+			},
+			// 计算距离结束时分秒
+			setTrendsTime() {
+				let times = Date.now()
+				if(this.EndOfThisSession == 0){
+					this.EndOfThisSession = 0
+					clearInterval()
+				}else {
+					this.EndOfThisSession = yearCalculateDiffTime(times, this.end_time)
+				}
+			},
+			// 出价点击加减
+			Operation_bidding(text) {
+				if (getToken()) {
+					if (text === 'reduce') {
+						if (this.DataList.goods_price_min !== 0) {
+							// this.DataList.goods_price_min = (this.DataList.goods_price_min*1) +this.TieredPricing*1
+							let data = {
+								start_price: this.DataList.goods_price_min,
+								add_price: this.TieredPricing * 2,
+								type: 2
+							}
+							auctionCalc(data).then(res => {
+								this.DataList.goods_price_min = res.data.data.total
+							})
+						}
+					} else if (text === 'add') {
+						// this.DataList.goods_price_min = (this.DataList.goods_price_min*1) +this.TieredPricing*1
+						let data = {
+							start_price: this.DataList.goods_price_min,
+							add_price: this.TieredPricing * 1,
+							type: 1
+						}
+						auctionCalc(data).then(res => {
+							this.DataList.goods_price_min = res.data.data.total
+						})
+					}
+				} else {
+					this.modalShow = true
+				}
+
+			},
+			adjustment_Amount(text) {
+				if (text === 'reduce') {
+					if (this.Margin !== 0) {
+						this.Margin--
+					}
+				} else if (text === 'add') {
+					this.Margin++
+				}
+			},
+			// 付款账
+			Confirm_Payment() {
+				this.isShow = 3
+			},
+			// 底部弹窗支付保证金
+			popup_payment() {
+				this.isShow = 2
+			},
+			// 出价记录查看全部
+			BidRecord() {
+				this.$refs.BidRecord.open('bottom')
+			},
+			// 关闭出价记录窗口
+			BidRecordClose() {
+				this.$refs.BidRecord.close()
+			},
+			paymentclose() {
+				this.$refs.popup.close()
+			},
+			// this.$refs.popup.close()
+			paymentopen() {
+				// 通过组件定义的ref调用uni-popup方法 ,如果传入参数 ，type 属性将失效 ，仅支持 ['top','left','bottom','right','center']
+				this.$refs.popup.open('bottom')
+			},
+
+
+			close() {
+				this.show = false
+			},
+			open() {
+				this.show = true
+			},
+			// 获取商品详情
+			goods_Detail(id) {
+				//id = '10012'
+				let data = {
+					goodsId: id,
+					auction_type: '1'
+				}
+				categorydetail(data).then(res => {
+					this.TieredPricing = res.data.data.detail.auction_step_price
+					this.DataList = res.data.data.detail
+					this.ensure_price = res.data.data.detail.ensure_price
+					this.is_pay_auction = res.data.data.detail.is_pay_auction
+					this.end_time = res.data.data.detail.end_time_int * 1000
+
+
+			//console.log("this.TieredPricing:" , res.data.data)
+			this.XAuc = res.data.data.detail
+			
+			this.endTime = this.XAuc.end_time;
+			// console.log("this.:" , this)
+			// console.log("this.XAuc:" )
+			// console.log(this.XAuc)
+			
+			// console.log("this.XAuc.goods_image:" , this.XAuc.goods_image)
+			// console.log("this.XAuc.goods_imagesss:" , this.XAuc.goods_images)
+
+this.XAuc.auction_status = 3
+
+					setInterval(() => {
+						this.setTrendsTime()
+					}, 1000)
+					
+					
+					
+				})
+			},
+			good_similar_list(id) {
+				let data = {
+					similar_goods_id: id
+				}
+				similarAuctionList(data).then(res => {
+					this.SimilarList = res.data.data.list.data
+				})
+			},
+			// 出价记录
+			good_offer_list(id) {
+				let data = {
+					page: 1,
+					limit: 15,
+					goods_id: id
+				}
+				offerList(data).then(res => {
+					this.allList = res.data.data.list.data
+					// console.log('出价记录',res.data.data.list.data)
+					this.list = res.data.data.list.data.slice(0, 3)
+				})
+			},
+			// 出价
+			get_Initiate_Bidding() {
+				this.isShow = true
+				if (getToken()) {
+					if (this.is_pay_auction === 0) {
+						// console.log('this.is_pay_auction：',this.is_pay_auction)
+						this.$refs.popup.open('bottom')
+						this.isShow = 1
+					} else {
+						let data = {
+							goodsId: this.id,
+							auction_price: this.DataList.goods_price_min
+						}
+						InitiateBidding(data).then(res => {
+							console.log('res:',res.data.status)
+							if(res.data.status === 500){
+								uni.showToast({
+									title:res.data.message,
+									icon:'none'
+								})
+							}
+							this.good_offer_list(this.id)
+							this.goods_Detail(this.id)
+						})
+					}
+				} else {
+					this.modalShow = true
+				}
+
+			},
+			// 选择价格
+			addAmount(amount, index) {
+				this.indexPricing = index
+				this.TieredPricing = amount * 1
+			},
+			// 点击安全支付
+			PAYMENTS_is() {
+				let data = {
+					customMoney: this.ensure_price,
+					goodsId: this.id,
+					rechargeType: 30,
+					planId: 0
+				}
+				rechargeSubmit(data).then(res => {
+					const {
+						nonceStr,
+						paySign,
+						prepay_id,
+						timeStamp
+					} = res.data.data.payment
+					uni.requestPayment({
+						provider: 'wxpay',
+					
+						timeStamp: timeStamp,
+						nonceStr: nonceStr,
+						package: 'prepay_id=' + prepay_id,
+						signType: 'MD5',
+						paySign: paySign,
+						success: res => {
+							console.log('success:' + JSON.stringify(res));
+						},
+						fail: err => {
+							console.log('fail:' + JSON.stringify(err));
+						}
+					});
+					// console.log(res.data.data.isCreated)
+					this.is_pay_auction = 1
+					// if(res.data.data.isCreated){ //这里需要修改
+					this.$refs.popup.close()
+					// }
+
+				})
+			},
+			setCollect(e) {
+				this.DataList.is_collect = e
+			}
+		}
+	}
+</script>
+
+
+<style scoped>
+	
+	.auc_p_ct
+		{
+			
+		}
+		/* 拍卖中  拍卖结束  即将拍卖*/
+		.auct-info-line
+		{
+			padding: 0.8em 0;
+		}
+/* 		.auc_nf_left
+		{
+	    display: block;
+	    font-size: 0.85em;
+	    background: #eee;
+	    border-radius: 1em;
+		} */
+		/* 拍卖中*/
+		.auc_nf_ing{
+			display: inline-block;
+			background: #f73c27;
+			padding: 0.35em 0.5em;
+			border-radius: 3px;
+			border-top-right-radius: 0;
+			color: #fff;
+			z-index: 1;
+		}
+		.auc_nf_ing>.sjao{
+			position: absolute;display: inline-block;
+			height: 100%;
+			width: 10rpx;background: linear-gradient(105deg, deeppink, deeppink 50%, transparent 50%, transparent 100%);
+			top: 0;
+			right: -10rpx;
+			border-top-right-radius: 5rpx;
+		}
+
+		.auc_x_num{
+			display: inline-block;
+			padding-left: 0.5em;
+		}
+		/* 拍卖中*/
+		.auc_nf_end{
+			display: inline-block;
+			background: #9b9b9b;
+			padding: 0.35em 0.5em;
+			border-radius: 3px;
+			border-top-right-radius: 0;
+			color: #fff;
+			z-index: 1;
+		}
+		.auc_nf_end>.sjao{
+			position: absolute;display: inline-block;
+			height: 100%;
+			width: 10rpx;background: linear-gradient(105deg, #9b9b9b, #9b9b9b 50%, transparent 50%, transparent 100%);
+			top: 0;
+			right: -10rpx;
+			border-top-right-radius: 5rpx;
+		}
+		/* 即将开拍*/
+		.auc_nf_will{
+			display: inline-block;
+			background: #ffa800;
+			padding: 0.35em 0.5em;
+			border-radius: 3px;
+			border-top-right-radius: 0;
+			color: #fff;
+			z-index: 1;
+		}
+		.auc_nf_will>.sjao{
+			position: absolute;display: inline-block;
+			height: 100%;
+			width: 10rpx;background: linear-gradient(105deg, #ffa800, #ffa800 50%, transparent 50%, transparent 100%);
+			top: 0;
+			right: -10rpx;
+			border-top-right-radius: 5rpx;
+		}
+		
+		.auc_p_ct .price
+		{
+			display: block;
+			font-weight: bold;
+		}
+		.auc_p_ct .price>.red
+		{
+			display: inline-block;
+			color: #df4249;
+			padding-left: 0.3em;
+		}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	.details{
+		display: block;
+	}
+	.details>.imgt{
+		display: inline-block;
+		width: 45%;
+	}
+	.goods_img{
+		width: 100%;
+		/* height: auto; */
+	}
+	.content_t
+	{
+		display: inline-block;
+		width: 55%;
+		    vertical-align: top;
+		    padding-left: 1em;
+	}
+	.content_t>.dln
+	{
+		padding: 0.5em 0;
+		border-bottom: 1px solid #eee;
+		    display: block;
+		    position: relative;
+	}
+	
+	.p-r-m
+	{
+
+	}
+	
+	.popupShow {
+		overflow: hidden;
+		position: fixed;
+	}
+	.auto_title {
+		width: 100%;
+		height: 80rpx;
+		margin-top: 20rpx;
+		text-align: center;
+		line-height: 80rpx;
+	}
+
+	.overAuto {
+		width: 100%;
+		height: 800rpx;
+		overflow: auto;
+		padding: 0 50rpx;
+	}
+
+	.opens {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.open {
+		width: 100%;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.text_rule {
+		width: 100%;
+		height: 150rpx;
+		font-size: 27rpx;
+		color: #c8c8c8;
+		margin: 30rpx 0;
+	}
+
+	.money {
+		/* width: 100%; */
+		height: 250rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		font-size: 60rpx;
+		font-weight: 600;
+	}
+
+	.Payment_bottom {
+		width: 100%;
+		height: 900rpx;
+		display: flex;
+		flex-direction: column;
+		padding: 0 20rpx;
+	}
+
+	.payment_confirmation {
+		width: 100%;
+		height: 90rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		font-size: 24rpx;
+		background-color: red;
+		color: #fff;
+		margin: 60rpx 0;
+		border-radius: 90rpx;
+	}
+
+	.text_Payment {
+		width: 100%;
+		height: 120rpx;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		font-size: 19rpx;
+		color: #c8c8c8;
+	}
+
+	.reduce {
+		width: 60rpx;
+		height: 60rpx;
+		border-radius: 60rpx;
+		text-align: center;
+		line-height: 50rpx;
+		background-color: #c8c8c8;
+	}
+
+	.add {
+		width: 60rpx;
+		height: 60rpx;
+		border-radius: 60rpx;
+		text-align: center;
+		line-height: 60rpx;
+		background-color: #c8c8c8;
+	}
+
+	.add_Payment {
+		width: 100%;
+		height: 200rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		padding: 0 20rpx;
+	}
+
+	.Payment_one {
+		width: 100%;
+		height: 100rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		font-size: 32rpx;
+		font-weight: 600;
+	}
+
+	.Payment_of {
+		width: 100%;
+		height: 600rpx;
+		display: flex;
+		flex-direction: column;
+		padding: 0 20rpx;
+	}
+
+	.heng {
+		width: 100%;
+		height: 10rpx;
+		background-color: #c8c8c8;
+	}
+
+	.payment {
+		width: 100%;
+		height: 100rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		font-size: 28rpx;
+		font-weight: 600;
+	}
+
+	.know {
+		margin-top: 20rpx;
+		width: 100%;
+		height: 100rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		font-size: 28rpx;
+		color: #c8c8c8;
+	}
+
+	.line {
+		width: 100%;
+		height: 1rpx;
+		background-color: #c8c8c8;
+	}
+
+	.guize {
+		width: 100%;
+		height: 120rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		padding: 0 20rpx;
+		font-size: 19rpx;
+	}
+
+	.content_bottom {
+		width: 100%;
+		height: 350rpx;
+		display: flex;
+		flex-direction: column;
+
+	}
+
+	.list_content {
+		width: 750rpx;
+		padding: 33rpx;
+	}
+
+	.headTitle {
+		width: 100%;
+		/* height: 100rpx; */
+		word-wrap: break-word;
+		word-break: normal;
+		font-size: 35rpx;
+		font-weight: 600;
+		/* background-color: #CC181F; */
+	}
+
+	.countdown {
+		width: 100%;
+		height: 55rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		margin-top: 29rpx;
+	}
+
+	.countdown_flex {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+	}
+
+	.CurrentPrice {
+		width: 185rpx;
+		height: 55rpx;
+		background: linear-gradient(-74deg, #9F2127 0%, #C03239 100%);
+		text-align: center;
+		line-height: 55rpx;
+		color: #fff;
+		font-size: 22rpx;
+	}
+
+	.BidRecord {
+		width: 684rpx;
+		background: #FFFFFF;
+		margin-top: 33rpx;
+		padding: 0 18rpx;
+	}
+
+	.BidRecord_head_title {
+		width: 100%;
+		height: 88rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.BidRecord_flex {
+		height: 88rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+	}
+
+	.round {
+		width: 20rpx;
+		height: 20rpx;
+		border: 6rpx solid #CC181F;
+		border-radius: 20rpx;
+	}
+
+	.anonymous {
+		width: 100%;
+		height: 115rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.anonymous_left {
+		width: 30%;
+		height: 115rpx;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		justify-content: center;
+	}
+
+	.anonymous_right {
+		width: 53%;
+		height: 115rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.deal {
+		width: 90rpx;
+		height: 40rpx;
+		text-align: center;
+		line-height: 35rpx;
+		font-size: 25rpx;
+		border: 1rpx solid #B67E1A;
+		border-top-left-radius: 20rpx;
+		border-top-right-radius: 20rpx;
+		border-bottom-right-radius: 20rpx;
+		color: #B67E1A;
+	}
+
+	.out {
+		width: 90rpx;
+		height: 40rpx;
+		text-align: center;
+		line-height: 35rpx;
+		font-size: 25rpx;
+		border: 1rpx solid #B4B4B4;
+		border-top-left-radius: 20rpx;
+		border-top-right-radius: 20rpx;
+		border-bottom-right-radius: 20rpx;
+		color: #B4B4B4;
+	}
+
+	.lead {
+		width: 90rpx;
+		height: 40rpx;
+		text-align: center;
+		line-height: 35rpx;
+		font-size: 25rpx;
+		border: 1rpx solid #B4B4B4;
+		border-top-left-radius: 20rpx;
+		border-top-right-radius: 20rpx;
+		border-bottom-right-radius: 20rpx;
+		color: #ffffff;
+		background-color: #9F2127;
+	}
+
+	.list_bottom {
+		width: 100%;
+		height: 208rpx;
+		position: fixed;
+		bottom: 0;
+		background-color: #fff;
+		border-top-left-radius: 20rpx;
+		border-top-right-radius: 20rpx;
+		z-index: 11;
+	}
+
+	.addmoney {
+		width: 124rpx;
+		height: 48rpx;
+		text-align: center;
+		line-height: 48rpx;
+		border-radius: 24rpx;
+		font-size: 25rpx;
+		font-weight: 500;
+		background-color: #F0F1F2;
+	}
+
+	.no_addmoney {
+		width: 124rpx;
+		height: 48rpx;
+		text-align: center;
+		line-height: 48rpx;
+		border-radius: 24rpx;
+		font-size: 25rpx;
+		font-weight: 500;
+		background-color: red;
+		color: #ffffff;
+	}
+
+	.addmoney_img {
+		width: 124rpx;
+		height: 48rpx;
+		border-radius: 24rpx;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.list_bottom_top {
+		width: 94%;
+		margin-left: 3%;
+		height: 84rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.list_bottom_bottom {
+		width: 100%;
+		height: 124rpx;
+		background-color: #000;
+		display: flex;
+		flex-direction: row;
+		justify-content: space-between;
+	}
+
+	.list_bottom_bottom_left {
+		width: 516rpx;
+		height: 124rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+
+	}
+
+	.list_bottom_bottom_right {
+		width: 234rpx;
+		height: 124rpx;
+		text-align: center;
+		line-height: 124rpx;
+		background-color: #A7252B;
+		color: #fff;
+	}
+
+	.circle {
+		width: 60rpx;
+		height: 60rpx;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background-color: #5E5E5E;
+		border-radius: 60rpx;
+	}
+
+	.list_num {
+		width: 259rpx;
+		height: 73rpx;
+		background-color: #5E5E5E;
+		color: #fff;
+		font-weight: 600;
+		text-align: center;
+		line-height: 73rpx;
+		border-radius: 73rpx;
+		margin: 0 20rpx;
+	}
+
+	.list_detail {
+		width: 100%;
+		/* background-color: #CC181F; */
+	}
+
+	.list_information {
+		width: 100%;
+		height: 60rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		font-size: 30rpx;
+	}
+
+	.list_information_top {
+		width: 100%;
+		height: 100rpx;
+		line-height: 100rpx;
+		font-weight: 600;
+	}
+
+	.illustrate {
+		width: 140rpx;
+		display: flex;
+		flex-direction: row;
+		justify-content: space-between;
+	}
+
+	.list_dates {
+		width: 100%;
+		height: 152rpx;
+		margin-bottom: 500rpx;
+	}
+
+	.list_date_left {
+		width: 100%;
+		height: 64rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		background: linear-gradient(259deg, #9F2127 0%, #C03239 100%);
+	}
+
+	.list_date_left_block {
+		width: 50%;
+		height: 64rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		font-size: 24rpx;
+		color: #fff;
+	}
+
+	.list_date_bottom {
+		width: 100%;
+		height: 88rpx;
+		background-color: #FFFFFF;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+	}
+
+	.list_date_bottom_title {
+		width: 50%;
+		height: 88rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-around;
+	}
+
+	.list_date_bottom_titles {
+		width: 45%;
+		height: 88rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		z-index: 10;
+	}
+
+	.products {
+		padding: 18rpx 32rpx;
+		display: block !important;
+	/* 	display: grid;
+		justify-content: space-between;
+		grid-template-columns: repeat(auto-fill, 335rpx);
+		grid-gap: 10px; */
+	}
+	
+	
+	
+	.auc_nf_left
+	{
+		    display: block;
+	}
+	.auc_info
+	{
+    display: inline-block;
+    background: #f73c27;
+    padding: 0.15em 0.5em;
+    border-radius: 3px;
+    border-top-right-radius: 0;
+    color: #fff;
+	z-index: 1;
+	}
+	.auc_info>.sjao
+	{
+		position: absolute;display: inline-block;
+		height: 100%;
+		width: 10rpx;background: linear-gradient(105deg, deeppink, deeppink 50%, transparent 50%, transparent 100%);
+		top: 0;
+		right: -10rpx;
+		border-top-right-radius: 5rpx;
+	}
+	.auc_x_num
+	{
+	display: inline-block;
+    background: #eee;
+    padding: 0.1em;
+    padding-left: 0.5em;
+    padding-right: 0.5em;
+    border-top-right-radius: 1em;
+    border-bottom-right-radius: 1em;
+	}
+	.auc_nf_right
+	{
+		position: absolute;
+		right: 0;
+		top: 0;
+		    height: 100%;
+		    display: flex;
+		    flex-direction: row;
+		    align-items: center;
+	}
+	.auc_nf_r_tz
+	{
+    vertical-align: middle;
+    max-width: 1.5em;
+    max-height: 1em;
+    margin-right: 0.2em;
+    padding: 0 0.25em;
+	}
+	
+	.AucTabBar
+	{
+    background: #fff;
+    margin-top: 1em;
+    padding-top: 0;
+    padding-bottom: 0;
+	}
+	.AucTabBar>.left
+	{
+		display: block;
+	}
+	.AucTabBar>.left>.btn
+	{
+		display: inline-block;
+		padding: 1em 0.5em;
+	}
+	.AucTabBar>.left>.on
+	{
+		border-bottom: 5rpx solid #000;
+		font-weight: bold;
+	}
+	
+	
+	
+	
+	.auctions {
+		padding: 18rpx 32rpx;
+		display: grid;
+		justify-content: space-between;
+		grid-template-columns: repeat(auto-fill, 329rpx);
+		grid-gap: 10px;
+		margin-bottom: 30vh;
+	}
+		.AutsList/* 列表显示 */
+		{
+			display: block;
+			padding: 0;
+		}
+	
+	.seartch-ipt
+	{
+		display: none;
+	}
+	.seartch-ipt.sw
+	{
+		display: block;
+	}
+	
+	.opr-btns-botm
+	{
+    position: fixed;
+	z-index: 10;
+    display: flex;
+    flex-direction: row;
+    bottom: 0;
+    width: 100%;
+    background: #fffe;
+    padding: 0.5em 0;
+	}
+	.opr-btns-botm>.jbzj-bar
+	{
+    position: absolute;
+    bottom: 3em;
+    width: 100%;
+    text-align: center;
+    background: #fff3c9a1;
+    backdrop-filter: blur(2px);
+    padding: 0.3em 0;
+    color: #8a623c;
+    border: 1px solid #fcf6ed;
+    border-left: none;
+    border-right: none;
+	    display: inline-block;
+	}
+	.opr-btns-botm>.lefts
+	{
+		width: 28%;
+		display: flex;
+		flex-direction: row;
+		justify-content: space-evenly;
+		align-items: center;
+	}
+	.opr-btns-botm>.lefts>.ico
+	{
+		    width: 1.5em;
+		    height: 1.5em;
+	}
+	.opr-btns-botm>.p-bt
+	{
+    width: 34%;
+    background: #c65140;
+    text-align: center;
+    padding: 0.5em;
+    border-radius: 0.2em;
+    margin: 0 1%;
+    color: #fff;
+	}
+	
+	
+	
+	.baozengjin-box
+	{
+    position: fixed;
+    z-index: 10;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: #0008;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+	display:none;
+	}
+	.baozengjin-box.sw
+	{
+		display: flex;
+	}
+	.baozengjin-card
+	{
+		background: #fff;
+		padding: 1em;
+	}
+	.baozengjin-card>.cap
+	{
+    position: relative;
+    font-size: 1.1rem;
+    text-align: center;
+    font-weight: bold;
+    padding: 0.5em 0;
+	}
+	.baozengjin-card>.chs-box
+	{
+		    position: relative;
+		    padding: 1em;
+			margin: 0.5em 0;
+		border: 2px solid #0000;
+	}
+	.baozengjin-card>.chs-box>.NM
+	{
+		    font-weight: bold;
+		    font-size: 1.1rem;
+		    padding: 0.5em 0;
+	}
+	.baozengjin-card>.chs-box>.tx
+	{
+		color: #555;
+		font-size: 0.9rem;
+	}
+	.baozengjin-card>.chs-box>.duihao
+	{
+	position: absolute;
+    bottom: 0em;
+    right: 0em;
+    width: 0;
+    height: 0;
+    border-left: 1em solid transparent;
+    border-top: 1em solid transparent;
+    border-bottom: 1em solid #000;
+    border-right: 1em solid #000;
+    line-height: 0.8em;
+    color: #fff;
+	display:none;
+	}
+	
+	.baozengjin-card>.pay-bt
+	{
+		background: #c65140;
+		text-align: center;
+		padding: 0.5em;
+		border-radius: 0.2em;
+		margin: 2em 0;
+		color: #fff;
+	}
+	.baozengjin-card>.wx-pay-bt
+	{
+		display: flex;
+		    flex-direction: row;
+		    justify-content: center;
+	}
+	.baozengjin-card>.wx-pay-bt>.ico
+	{
+		width: 2em;
+		height: 1.6em;
+		display: inline-block;
+	}
+	
+	
+	
+	.baozengjin-card>.chs-box.on
+	{
+		border: 2px solid #000;
+	}
+	.baozengjin-card>.chs-box.on>.duihao
+	{
+	display:inline-block;
+	}
+</style>

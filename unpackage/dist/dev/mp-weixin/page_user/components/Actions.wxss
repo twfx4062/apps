@@ -1,0 +1,103 @@
+
+.type_look.data-v-62d3e150{
+	width: 69rpx;
+	height: 46rpx;
+	text-align: center;
+	line-height: 46rpx;
+	position: relative;
+	bottom: 360rpx;
+	left: 20rpx;
+	font-size: 24rpx;
+	background: linear-gradient(-28deg, #FC8662 0%, #D42B2A 100%);
+	border-radius: 3rpx;
+	color: #ffffff;
+}
+.no_type_look.data-v-62d3e150{
+	width: 69rpx;
+	height: 46rpx;
+	text-align: center;
+	line-height: 46rpx;
+	position: relative;
+	bottom: 360rpx;
+	left: 20rpx;
+	font-size: 24rpx;
+	background-color:#767676 ;
+	border-radius: 3rpx;
+	color: #ffffff;
+}
+.look_as.data-v-62d3e150{
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.look.data-v-62d3e150 {
+	width: 304rpx;
+	height: 46rpx;
+	border: 1rpx solid ;
+	font-size: 24rpx;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #c09668;
+	background-color: #fcfaf7;
+	border-radius: 46rpx;
+	margin-top: 10rpx;
+}
+.Affiliation.data-v-62d3e150 {
+	border: 2rpx solid #D79C9C;
+	padding: 6rpx;
+	font-size: 18rpx;
+	color: #D79C9C;
+	border-radius: 5rpx;
+	margin-right: 9rpx;
+}
+.content_t_Affiliation.data-v-62d3e150 {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	margin-top: 23rpx;
+}
+.content_t_money.data-v-62d3e150 {
+	font-size: 26rpx;
+	font-weight: 600;
+	color: #B00000;
+	margin-top: 22rpx;
+}
+.content_t_introduce.data-v-62d3e150 {
+	font-size: 20rpx;
+	color: #6D6D6D;
+	margin-top: 12rpx;
+}
+.content_t_title.data-v-62d3e150 {
+	width: 100%;
+	font-size: 24rpx;
+	font-weight: 600;
+	word-break: break-all;
+	overflow: hidden;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+}
+.content_t.data-v-62d3e150 {
+	height: 240rpx;
+	padding: 18rpx;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+.image_sty.data-v-62d3e150 {
+	width: 335rpx;
+	height: 264rpx;
+	border-top-left-radius: 15rpx;
+	border-top-right-radius: 15rpx;
+}
+.content.data-v-62d3e150 {
+	width: 335rpx;
+	height: 603rpx;
+	background: #FFFFFF;
+	border-radius: 15rpx;
+	display: flex;
+	flex-direction: column;
+}
+

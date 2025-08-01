@@ -1,0 +1,51 @@
+<template>
+	<view class="money">
+		<u--text size="32rpx" bold="true" :lines="1" :text="title"></u--text>
+		<image class="money_image" :src="url" mode=""></image>
+		<view class="money_bottom">
+			<u--text size="30rpx" bold="true" color="#860002" mode="price" :text="salary"></u--text>
+			<u-icon color="#dbdbdb" size="40rpx" name="more-dot-fill"></u-icon>
+		</view>
+	</view>
+</template>
+
+<script>
+	export default {
+		props: {
+			title: String,
+			url: String,
+			salary: String
+		},
+		data() {
+			return {
+
+			}
+		}
+	}
+</script>
+
+<style scoped>
+	.money_bottom {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		margin-top: 20rpx;
+		margin-bottom: 40rpx;
+	}
+
+	.money_image {
+		width: 267rpx;
+		height: 199rpx;
+		border-radius: 20rpx;
+	}
+
+	.money {
+		width: 329rpx;
+		height: 399rpx;
+		background: #FFFFFF;
+		border-radius: 12rpx;
+		padding: 0 32rpx;
+		border: 2rpx solid #F7F7F7;
+	}
+</style>

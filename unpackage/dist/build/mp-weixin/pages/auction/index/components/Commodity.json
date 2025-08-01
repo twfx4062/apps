@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "u--text": "/uview-ui/components/u--text/u--text",
+    "u-button": "/uview-ui/components/u-button/u-button"
+  },
+  "component": true
+}

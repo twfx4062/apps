@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "消息",
+  "usingComponents": {
+    "u--text": "/uview-ui/components/u--text/u--text"
+  }
+}

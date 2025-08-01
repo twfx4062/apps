@@ -1,0 +1,125 @@
+
+.onsave.data-v-d2ce8838 {
+	width: 209rpx;
+	height: 76rpx;
+	line-height: 76rpx;
+	text-align: center;
+	background-color: #F1170C;
+	color: #ffffff;
+	font-size: 29rpx;
+	border-radius: 76rpx;
+	margin-right: 50rpx;
+}
+.sh_but.data-v-d2ce8838 {
+	width: 100%;
+	height: 135rpx;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	padding: 0 30rpx;
+	justify-content: space-between;
+	position: fixed;
+	bottom: 0;
+	background-color: #ffffff;
+}
+.sh_text.data-v-d2ce8838 {
+	width: 200px;
+	word-break: break-all;
+	text-overflow: ellipsis;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	/* 这里是超出几行省略 */
+	overflow: hidden;
+	font-size: 23rpx;
+}
+.en_left.data-v-d2ce8838 {
+	width: 254rpx;
+	height: 70rpx;
+	display: flex;
+	/* flex-direction: column; */
+	flex-direction: row;
+	align-items: center;
+	/* justify-content: center; */
+	/* justify-content: space-between; */
+}
+.sub.data-v-d2ce8838 {
+	width: 35rpx;
+	height: 35rpx;
+	line-height: 30rpx;
+	text-align: center;
+	font-weight: 600;
+}
+.no_sub.data-v-d2ce8838 {
+	width: 35rpx;
+	height: 35rpx;
+	line-height: 30rpx;
+	text-align: center;
+	font-weight: 600;
+	color: #F1F1F1;
+}
+.sh_block.data-v-d2ce8838 {
+	width: 72rpx;
+	height: 35rpx;
+	background: #F2F2F2;
+	border-radius: 2rpx;
+	font-size: 22rpx;
+	line-height: 35rpx;
+	text-align: center;
+}
+.open_between.data-v-d2ce8838 {
+	width: 100%;
+	height: 80rpx;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: space-between;
+	margin-top: 39rpx;
+}
+.rifht_ri.data-v-d2ce8838 {
+	margin-top: 10rpx;
+	margin-left: 23rpx;
+	width: 380rpx;
+	height: 213rpx;
+}
+.sh_bt_right.data-v-d2ce8838 {
+	width: 318rpx;
+	height: 213rpx;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	margin-left: 30rpx;
+	/* justify-content: space-between; */
+}
+.sh_buttom.data-v-d2ce8838 {
+	width: 100%;
+	height: 213rpx;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	/* justify-content: space-between; */
+	padding: 0 30rpx;
+}
+.open.data-v-d2ce8838 {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+}
+.sh_top.data-v-d2ce8838 {
+	width: 100%;
+	height: 100rpx;
+	display: flex;
+	flex-direction: row;
+	padding: 0 30rpx;
+	align-items: center;
+}
+.sh_content.data-v-d2ce8838 {
+	height: 300rpx;
+	width: 100%;
+	display: flex;
+	flex-direction: row;
+	background-color: #ffffff;
+	align-items: center;
+	margin-top: 20rpx;
+}
+

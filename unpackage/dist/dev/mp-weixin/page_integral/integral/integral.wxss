@@ -1,0 +1,119 @@
+
+view,
+label,
+swiper-item,
+scroll-view {
+  display:flex;
+  flex-direction:column;
+  flex-shrink: 0;
+  flex-grow: 0;
+  flex-basis: auto;
+  align-items: stretch;
+  align-content: flex-start;
+}
+view,
+image,
+input,
+scroll-view,
+swiper,
+swiper-item,
+text,
+textarea,
+video {
+  position: relative;
+  border: 0px solid #000000;
+  box-sizing: border-box;
+}
+swiper-item {
+  position: absolute;
+}
+button {
+  margin: 0;
+}
+
+
+.shu.data-v-942b3580{
+	width: 150rpx;
+	height: 70rpx;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: space-between;
+}
+.ver-left.data-v-942b3580{
+	width: 100rpx;
+	height: 50rpx;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: center;
+	background-color: #000000;
+	color: #A5A5A5;
+	font-size: 20rpx;
+	border-top-right-radius: 50rpx;
+	border-bottom-right-radius: 50rpx;
+	position: absolute;
+	margin-top: 30rpx;
+}
+.ver_one.data-v-942b3580{
+	width: 100%;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: center;
+	position: absolute;
+	margin-top: 80rpx;
+}
+.ver_tow.data-v-942b3580{
+	position: absolute;
+	width: 100%;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: center;
+	margin-top: 200rpx;
+}
+.tow_jf.data-v-942b3580{
+	width: 500rpx;
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	margin-right: 50rpx;
+}
+.vertical.data-v-942b3580{
+	width: 8rpx;
+	height: 30rpx;
+	background-color: #000000;
+}
+.open.data-v-942b3580{
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+}
+.inticta_block.data-v-942b3580{
+	height: 85rpx;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	margin-left: 40rpx;
+}
+.int_inticta.data-v-942b3580{
+	width: 100%;
+	height: 150rpx;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	padding: 0 30rpx;
+}
+.int_botttom.data-v-942b3580{
+	width: 100%;
+	padding: 0 30rpx;
+}
+.int_top.data-v-942b3580{
+	width: 100%;
+	height: 300rpx;
+	padding: 0 30rpx;
+	margin-bottom: 50rpx;
+	margin-top: 30rpx;
+}
+

@@ -1,0 +1,165 @@
+<template>
+	<view>
+		<view class="co_top">
+			<view class="top_weiper">
+				<u-swiper indicator radius="0" :list="list1" @change="change" @click="click" circular :loading="loading"></u-swiper>
+			</view>
+		</view>
+		<view class="detail_block">
+			<view class="detail_title">藏品详情</view>
+			<view class="detail_one">
+				<view class="one_hang">
+					<view style="color: #898891;margin-right: 94rpx;">评级编号</view>
+					<view>QB15131.21321</view>
+				</view>
+				<view class="one_hang">
+					<view style="color: #898891;margin-right: 148rpx;">名称</view>
+					<view>鱼水情-清朝</view>
+				</view>
+				<view class="one_hang">
+					<view style="color: #898891;margin-right: 148rpx;">分数</view>
+					<view>美85</view>
+				</view>
+				<view class="one_hang">
+					<view style="color: #898891;margin-right: 148rpx;">尺寸</view>
+					<view>26.6*1.2mm</view>
+				</view>
+			</view>
+			<view class="detail_tow">
+				<view class="tow_flex">
+					<view class="open">
+						<view style="color: #898891;margin-right: 24rpx;">年份</view>
+						<view>1644</view>
+					</view>
+					<view class="open">
+						<view style="color: #898891;margin-right: 24rpx;">版式</view>
+						<view>双肩包</view>
+					</view>
+				</view>
+				<view class="tow_flex">
+					<view class="open">
+						<view style="color: #898891;margin-right: 24rpx;">直径</view>
+						<view>12.1</view>
+					</view>
+					<view class="open">
+						<view style="color: #898891;margin-right: 24rpx;">厚度</view>
+						<view>5.3</view>
+					</view>
+				</view>
+				<view class="tow_flex">
+					<view class="open">
+						<view style="color: #898891;margin-right: 24rpx;">重量</view>
+						<view>3.9</view>
+					</view>
+					<view class="open">
+						<view style="color: #898891;margin-right: 24rpx;">重量单位</view>
+						<view>g</view>
+					</view>
+				</view>
+			</view>
+			<view style="height: 20rpx;"></view>
+			<view class="open">
+				<view style="color: #898891;font-size: 27rpx;">统计</view>
+				<view style="margin-left: 13rpx;font-size: 27rpx;">美654数量:67,825(含代码部分)</view>
+			</view>
+		</view>
+		<view class="bottom_co">
+			<view>工工工工工工工工工工工工工工工工工工工工工工工</view>
+			<view>工工工工工工工工工工</view>
+		</view>
+	</view>
+</template>
+
+<script>
+	export default {
+		data() {
+			return {
+				loading:false,
+				list1: [
+					'https://cdn.uviewui.com/uview/swiper/swiper1.png',
+					'https://cdn.uviewui.com/uview/swiper/swiper2.png',
+				]
+			}
+		},
+		methods:{
+			change(e){
+				
+			},
+			click(){
+				
+			}
+		}
+	}
+</script>
+
+<style scoped>
+	.bottom_co{
+		width: 100%;
+		height: 140rpx;
+		background-color: #000;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: space-evenly;
+		font-size: 20rpx;
+		color: #FFFFFF;
+	}
+	.open{
+		width: 45%;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+	}
+	.tow_flex{
+		width: 100%;
+		height: 60rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		font-size: 22rpx;
+	}
+	.detail_tow{
+		width: 100%;
+		height: 180rpx;
+		display: flex;
+		flex-direction: column;
+	}
+	.one_hang{
+		width: 100%;
+		height: 64rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		font-size: 27rpx;
+	}
+	.detail_one{
+		width: 100%;
+		height: 282rpx;
+		display: flex;
+		flex-direction: column;
+		margin-top: 20rpx;
+	}
+	.detail_title{
+		font-size: 36rpx;
+		font-weight: 600;
+	}
+	.detail_block{
+		width: 100%;
+		height: 806rpx;
+		padding: 0 49rpx;
+	}
+	.top_weiper {
+		width: 431rpx;
+		height: 429rpx;
+
+	}
+
+	.co_top {
+		width: 100%;
+		height: 578rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+	}
+</style>

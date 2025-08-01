@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "拍卖专区",
+  "usingComponents": {
+    "u--text": "/uview-ui/components/u--text/u--text",
+    "goods": "/page_auction/components/goods",
+    "datetimepicker": "/page_auction/components/datetimepicker"
+  }
+}

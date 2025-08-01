@@ -1,0 +1,12 @@
+view,
+label,
+swiper-item,
+scroll-view{display:flex;flex-direction:column;flex-shrink:0;flex-grow:0;flex-basis:auto;align-items:stretch;align-content:flex-start}view,
+image,
+input,
+scroll-view,
+swiper,
+swiper-item,
+text,
+textarea,
+video{position:relative;border:0 solid #000;box-sizing:border-box}swiper-item{position:absolute}button{margin:0}.log_button.data-v-7a9cdba9{width:100%;height:100rpx;padding:0 40rpx;display:flex;flex-direction:row;align-items:center;margin-top:70rpx}.open.data-v-7a9cdba9{display:flex;flex-direction:row;align-items:center}.steps.data-v-7a9cdba9{margin-top:60rpx;padding:0 40rpx}

@@ -1,0 +1,181 @@
+<template>
+	<view>
+		<!-- 单选 -->
+		<u-radio-group 
+			v-model="value"
+			placement="column"
+		>
+			<view class="list_content" v-for="(item,index) in dataList" :key="index">
+				<view class="vertical">
+					<view class="ver_model">{{item.info.one}}</view>
+					<view style="font-size: 17rpx;">{{item.info.three}}</view>
+				</view>
+				<view class="verticals" style="margin-right: 200rpx;">
+					<view class="open">
+						<view class="ver_border">{{item.info.coupon_type}}</view>
+						<view style="font-size: 23rpx;margin-left: 5rpx;">{{item.info.two}}</view>
+					</view>
+					<view style="font-size: 22rpx;">{{item.info.four}}</view>
+				</view>
+				<view></view>
+			<!-- 	<u-radio 
+				activeColor="#1146F3" 
+				size="35rpx"   
+				:disabled="item.dis" 
+				:name="item.id" 
+				change="radioChange"></u-radio> -->
+			</view>
+		</u-radio-group>
+	</view>
+</template>
+
+<script>
+	export default {
+		props:{
+			dataList:Array
+		},
+		data(){
+			return{
+				value:'',
+				arr:[
+					{id:1,title:'优惠券1'},
+					{id:2,title:'优惠券2'},
+					{id:3,title:'优惠券3',dis:true},
+				],
+			}
+			
+		},
+		methods:{
+			radioChange(e){
+				console.log('e:',e)
+			},
+		}
+	}
+</script>
+
+<style scoped>
+	.manage_list_content{
+		width: 96%;
+		height: 100rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0 20rpx;
+		background-color: #ffffff;
+		border-radius: 10rpx;
+	}
+	.manage{
+		width: 100%;
+		height: 100rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		padding: 30rpx;
+		margin-bottom: 10rpx;
+	}
+	.sou_img{
+		width: 60rpx;
+		height: 60rpx;
+		position: absolute;
+		right: 0rpx;
+		top: 0rpx;
+	}
+	/* @ */
+	.ver_model{
+		font-size: 38rpx;
+		font-weight: 600;
+		width: 100%;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+	}
+	.ver_border{
+		background-color: #ff0000;
+		color: #ffffff;
+		font-size: 21rpx;
+		width: 79rpx;
+		height: 30rpx;
+		border-radius: 5rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+	}
+	/* @ */
+	.open{
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+	}
+	/* @ */
+	.vertical{ 
+		height: 81rpx;
+		width: 150rpx;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		align-items: center;
+	}
+	.verticals{
+		height: 81rpx;
+		width: 300rpx;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+	
+	}
+	/* @ */
+	.list_content{
+		width: 100%;
+		height: 163rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0 20rpx;
+		background-color: #ffffff;
+		border-radius: 10rpx;
+		margin-bottom: 10rpx;
+	}
+	.cou_list{
+		width: 100%;
+		padding: 30rpx;
+		display: flex;
+		flex-direction: column;
+	}
+	.cou_top_block{
+		width: 100rpx;
+		height: 100%;
+		border: 1rpx solid #ffffff;
+		border-bottom-color:#ff0000;
+		font-size: 20rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		color: #F31142;
+	}
+	.no_cou_top_block{
+		width: 100rpx;
+		height: 100%;
+		border: 1rpx solid #ffffff;
+		font-size: 20rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+	}
+	.cou_top{
+		width: 100%;
+		height: 80rpx;
+		display: flex;
+		flex-direction: row;
+		justify-content: space-between;
+		padding: 0 35rpx;
+		background-color: #ffffff;
+		/* margin-bottom: 25rpx; */
+	}
+</style>

@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "选择类别",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "u--text": "/uview-ui/components/u--text/u--text",
+    "head-search": "/page_auction/components/HeadSearch"
+  }
+}

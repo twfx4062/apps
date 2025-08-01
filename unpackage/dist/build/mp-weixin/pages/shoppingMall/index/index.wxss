@@ -1,0 +1,12 @@
+view,
+label,
+swiper-item,
+scroll-view{display:flex;flex-direction:column;flex-shrink:0;flex-grow:0;flex-basis:auto;align-items:stretch;align-content:flex-start}view,
+image,
+input,
+scroll-view,
+swiper,
+swiper-item,
+text,
+textarea,
+video{position:relative;border:0 solid #000;box-sizing:border-box}swiper-item{position:absolute}button{margin:0}.products.data-v-66496723{padding:18rpx 30rpx;display:grid;justify-content:space-between;grid-template-columns:repeat(auto-fill,335rpx);grid-gap:10px}.rectangle.data-v-66496723{width:118rpx;height:46rpx;background-color:red;-webkit-transform:skew(-20deg);transform:skew(-20deg);background-color:#fdf7f7;margin-right:13rpx;display:flex;align-items:center;justify-content:center;font-size:22rpx}.selected_title.data-v-66496723{font-size:24rpx;font-weight:400;color:#860002}.selected_class.data-v-66496723{display:flex;flex-direction:row;align-items:center}.top_img.data-v-66496723{width:100%;height:188rpx}.selected.data-v-66496723{width:100%;height:79rpx;display:flex;flex-direction:row;align-items:center;padding:0 30rpx;justify-content:space-between;background-color:#fff}

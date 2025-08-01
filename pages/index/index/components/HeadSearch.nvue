@@ -1,0 +1,144 @@
+<!-- 头部  -->
+<template>
+	<view class="content_head">
+		<!-- 标头  -->
+		<view class="" style=" padding:0 34rpx;padding-top:20rpx;">
+			<view :style="{
+				width: '100%',
+				'marging-top': menuHeight+'px',
+				height:'2em',
+				display: 'flex',
+				'flex-direction': 'row',
+				'align-items': 'center',
+				'justify-content': 'flex-start'
+				}">
+				<view style="margin-right: 10rpx;font-size: 36rpx;color: #FFFEFE;font-weight: 600;">传世通</view>
+				<view :style="{
+					'background-color': '#531416',
+					
+					height:menuHeight+'px',
+					'min-height':'1.8em',
+					width:'calc( 100% - 10rem )',
+					padding:'0 10rpx',
+					'border-radius': '7rpx'
+					}">
+					<!-- <u--input 
+					placeholder="输入查询内容" 
+					prefixIcon="search" 
+					suffixIcon="scan" 
+					border="none" 
+					v-model="value"
+					color="#AC8E8F" 
+					fontSize="12px">
+					</u--input> -->
+					<u-input placeholder="输入查询内容" prefixIcon00="search00" border="none" v-model="value" color="#AC8E8F" fontSize="12px" >
+						<template #suffix>
+							<view style="width: 1em;text-align: center;">
+								<u-icon name="scan" @click="scan"></u-icon>
+							</view>
+						</template>
+						<template #prefix>
+							<view style="width: 1em;text-align: center;">
+								<u-icon name="search" @click="search"></u-icon>
+							</view>
+						</template>
+
+					</u-input>
+
+				</view>
+
+			</view>
+			<view class="qw">
+				<view class="qw_one">
+					<image style="width: 22rpx;height: 22rpx;" src="/static/index/GOU.png" />
+
+					<view style="font-size: 22rpx;color: #B38B8C;">正品承诺 假一赔万</view>
+				</view>
+				<view class="qw_one">
+					<image style="width: 22rpx;height: 22rpx;" src="/static/index/GOU.png" />
+
+					<view style="font-size: 22rpx;color: #B38B8C;">权威鉴定 交易担保</view>
+				</view>
+			</view>
+		</view>
+		
+			<!-- BANNER  -->
+		<view>
+			<u-swiper 
+			circular 
+			height="350rpx" 
+			:list="bannerlist" 
+			keyName="imgUrl" 
+			@click="Swiper_click"
+			/>
+		</view>
+	</view>
+</template>
+
+<script>
+	export default {
+		props: {
+			menuTop: Number,
+			menuHeight: Number,
+			bannerlist:Array,
+		},
+		data() {
+			return {
+				value: '',
+			}
+		},
+		onLoad() {
+
+		},
+		onShow() {
+
+		},
+		methods: {
+			Swiper_click(){
+				console.log('123')
+			},
+			search()
+			{
+				console.log('search----------')
+			},
+			// 扫码
+			scan() {
+				console.log('扫描')
+				// 允许从相机和相册扫码
+				uni.scanCode({
+					success: function(res) {
+						console.log('条码类型：' + res.scanType);
+						console.log('条码内容：' + res.result);
+					}
+				});
+			}
+		}
+	}
+</script>
+
+<style scoped>
+	.content_head {
+		width: 100%;
+		margin: 0;
+	}
+
+	.qw {
+		width: 100%;
+		height: 50rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: flex-start;
+		margin-bottom: 20rpx;
+	}
+
+	.qw_one {
+		width: 200rpx;
+		height: 70rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		margin-right: 40rpx;
+		justify-content: space-between;
+	}
+</style>

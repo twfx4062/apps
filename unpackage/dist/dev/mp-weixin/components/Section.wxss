@@ -1,0 +1,33 @@
+
+.beat.data-v-6402bcf8 {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+}
+.srcIma.data-v-6402bcf8 {
+	width: 20rpx;
+	height: 20rpx;
+	margin-left: 5rpx;
+}
+.browseTitle.data-v-6402bcf8 {
+	font-size: 25rpx;
+	color: #9B9B9B;
+}
+.bottomTitle.data-v-6402bcf8 {
+	color: #5C5D5C;
+	font-size: 23rpx;
+}
+.topTitle.data-v-6402bcf8 {
+	font-weight: 500;
+	font-size: 37rpx;
+}
+.HotBeat.data-v-6402bcf8 {
+	width: 100%;
+	height: 100rpx;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: space-between;
+	bottom: 10rpx;
+}
+

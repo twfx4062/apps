@@ -1,0 +1,113 @@
+
+.manage_list_content.data-v-6ed1e002{
+		margin-left: 20rpx;
+		width: 94%;
+		height: 163rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0 20rpx;
+		background-color: #ffffff;
+		border-radius: 10rpx;
+}
+.manage.data-v-6ed1e002{
+		width: 100%;
+		height: 163rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		padding: 30rpx;
+		margin-bottom: 10rpx;
+}
+.sou_img.data-v-6ed1e002{
+		width: 60rpx;
+		height: 60rpx;
+		position: absolute;
+		right: 0rpx;
+		top: 0rpx;
+}
+.ver_model.data-v-6ed1e002{
+		font-size: 39rpx;
+		font-weight: 600;
+		width: 100%;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+}
+.ver_border.data-v-6ed1e002{
+		background-color: #ff0000;
+		color: #ffffff;
+		font-size: 21rpx;
+		width: 80rpx;
+		height: 30rpx;
+		border-radius: 5rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+}
+.open.data-v-6ed1e002{
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+}
+.vertical.data-v-6ed1e002{
+		height: 81rpx;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+}
+.list_content.data-v-6ed1e002{
+		width: 100%;
+		height: 100rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0 20rpx;
+		background-color: #ffffff;
+		border-radius: 10rpx;
+		margin-bottom: 10rpx;
+}
+.cou_list.data-v-6ed1e002{
+		width: 100%;
+		padding: 30rpx;
+		display: flex;
+		flex-direction: column;
+}
+.cou_top_block.data-v-6ed1e002{
+		width: 100rpx;
+		height: 100%;
+		border: 1rpx solid #ffffff;
+		border-bottom-color:#ff0000;
+		font-size: 20rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		color: #F31142;
+}
+.no_cou_top_block.data-v-6ed1e002{
+		width: 100rpx;
+		height: 100%;
+		border: 1rpx solid #ffffff;
+		font-size: 20rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+}
+.cou_top.data-v-6ed1e002{
+		width: 100%;
+		height: 80rpx;
+		display: flex;
+		flex-direction: row;
+		justify-content: space-between;
+		padding: 0 35rpx;
+		background-color: #ffffff;
+		/* margin-bottom: 25rpx; */
+}
+

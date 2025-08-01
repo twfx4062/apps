@@ -1,0 +1,274 @@
+<template>
+	<view>
+		<view class="new_content">
+			<u--form labelPosition="left" :model="model" :rules="rules" ref="uForm">
+				<u-form-item labelWidth="200rpx" label="姓名" prop="name" borderBottom>
+					<u--input clearable v-model="model.name" border="none" placeholder="请填写收货人姓名"></u--input>
+				</u-form-item>
+				<u-form-item labelWidth="200rpx" label="联系方式" prop="phone" borderBottom>
+					<u--input clearable v-model="model.phone" maxlength="11" border="none"
+						placeholder="请填写收货人手机号"></u--input>
+				</u-form-item>
+				<u-form-item labelWidth="200rpx" label="所在地区" borderBottom>
+					<cityPicker :defaultRegion="defaultRegion" @getRegion="handleGetRegion">
+						<view>{{regionName?regionName:'点击选择省市区'}}</view>
+					</cityPicker>
+				</u-form-item>
+				<u-form-item labelWidth="200rpx" label="详细地址" prop="detail" borderBottom>
+					<u--input clearable v-model="model.detail" border="none" placeholder="街道/楼牌号等"></u--input>
+				</u-form-item>
+			</u--form>
+		</view>
+		<view class="new_label">
+			<view>标签</view>
+			<view class="new_label_list">
+				<view v-for="(item,index) in list" :key="index" :class="index===indexID?'new_item':'no_new_item'"
+					@click="changeIndex(index)">{{item}}</view>
+			</view>
+		</view>
+		<view class="new_but">
+			<u-button customStyle="width:690rpx;height:75rpx;font-size:28rpx;" shape="circle" type="error"
+				@click="onSave">保存</u-button>
+			<!-- <u-button customStyle="width:690rpx;height:75rpx;font-size:28rpx;" shape="circle">删除</u-button> -->
+		</view>
+
+	</view>
+</template>
+
+<script>
+	// import amap from '../amap-wx.130.js'
+	import amap from '../../utils/amap-wx.130.js'
+
+	import cityPicker from '../components/pick-regions/pick-regions.vue'
+	import {
+		addAddress,
+	} from '../../api/address.js'
+	export default {
+		components: {
+			cityPicker,
+		},
+		data() {
+			return {
+				indexID: 0,
+				region: [],
+				defaultRegion: ['黑龙江省', '哈尔滨市', '香坊区'],
+				defaultRegionCode: '230110',
+				list: ['学校', '家', '公司'],
+				model: {
+					name: '',
+					phone: '',
+					region: [],
+					detail: '',
+					mark_name: '',
+					crossIdAction: 1
+				},
+				rules: {
+					name: [{
+						required: true,
+						message: '请输入姓名',
+						trigger: ['blur', 'change']
+					}],
+					phone: [{
+						required: true,
+						message: '请填写联系方式',
+						trigger: ['blur', 'change']
+					}],
+
+					detail: [{
+						required: true,
+						message: '请填写详细地址',
+						trigger: ['blur', 'change']
+					}]
+				},
+				amapPlugin: null,
+				key: 'c041aa3c050787ce63ba6a8a2c31b766'
+			}
+		},
+		computed: {
+			regionName() {
+				// 转为字符串
+				return this.region.map(item => item.name).join(' ')
+			}
+		},
+		onLoad() {
+			this.amapPlugin = new amap.AMapWX({
+				key: this.key,
+			});
+			// this.getRegeo();
+		},
+		methods: {
+			getRegeo() {
+				uni.showLoading({
+					title: "获取信息中",
+				});
+				this.amapPlugin.getRegeo({
+					success: data => {
+						let codes = data[0].regeocodeData.addressComponent.adcode
+						const {
+							province,
+							city,
+							district
+						} = data[0].regeocodeData.addressComponent
+
+						this.region.push({
+							code: codes.slice(0, 2),
+							name: province
+						})
+						this.region.push({
+							code: codes.slice(0, 4),
+							name: city
+						})
+						this.region.push({
+							code: codes.slice(0, 6),
+							name: district
+						})
+						              
+						uni.hideLoading();
+					},
+					fail(err) { //不加此字段控制台会报错
+						console.log(err)
+					}
+				});
+
+			},
+
+			// 获取选择的地区
+			handleGetRegion(region) {
+				this.region = region
+				this.model.region = region.map((item) => {
+					return {
+						value: item.code,
+						label: item.name
+					}
+				})
+
+			},
+			// 保存
+			onSave() {
+				this.model.region = this.region.map(item => {
+					return {
+						value: item.code,
+						label: item.name
+					}
+				})
+				this.$refs.uForm.validate().then(res => {
+					///console.log("AAAAAAAAAA" ,res )
+					if (!this.model.region.length) {
+						uni.showToast({
+							title: '请选择地区',
+							icon: 'none',
+							duration: 2000
+						})
+						return
+					}
+					let form = {
+						form: this.model
+					}
+					addAddress(form).then(res => {
+						console.log("address add... ",res )
+						if( res.data.status >200 )
+						{
+							uni.showModal({
+								content:res.data.message
+							})
+							return;
+						}
+						
+						
+						if (res.data.status == 200 ) {
+							
+							
+							uni.showToast({
+								title: '操作成功',
+								duration: 2000
+							})
+							setTimeout(() => {
+								uni.navigateBack({
+									delta: 1
+								})
+							}, 1000)
+						}
+					})
+				}).catch(errpr => {
+					console.log('err')
+				})
+			},
+			// 选择标签
+			changeIndex(index) {
+				this.indexID = index
+				this.model.mark_name = this.list[index]
+			}
+		},
+		onReady() {
+			//如果需要兼容微信小程序，并且校验规则中含有方法等，只能通过setRules方法设置规则。
+			this.$refs.uForm.setRules(this.rules)
+		},
+	}
+</script>
+
+<style scoped>
+	.new_but {
+		width: 100%;
+		height: 170rpx;
+		padding: 0 30rpx;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		margin-top: 20rpx;
+	}
+
+	.new_item {
+		width: 119rpx;
+		height: 49rpx;
+		background: #EA1212;
+		border: 1px solid #E2E2E2;
+		border-radius: 25rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		font-size: 28rpx;
+		margin: 9rpx 9rpx;
+		color: #ffffff;
+	}
+
+	.no_new_item {
+		width: 119rpx;
+		height: 49rpx;
+		background: #FFFFFF;
+		border: 1px solid #E2E2E2;
+		border-radius: 25rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		font-size: 28rpx;
+		margin: 9rpx 9rpx;
+	}
+
+	.new_label_list {
+		width: 550rpx;
+		display: flex;
+		flex-direction: row;
+		flex-wrap: wrap;
+	}
+
+	.new_label {
+		padding: 0 31rpx;
+		width: 100%;
+		/* height: 108rpx; */
+		min-height: 108rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		margin-top: 30rpx;
+		border-radius: 20rpx;
+		background-color: #ffffff;
+	}
+
+	.new_content {
+		padding: 0 31rpx;
+		background-color: #ffffff;
+	}
+</style>

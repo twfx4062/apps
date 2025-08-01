@@ -1,0 +1,72 @@
+<template>
+	<view style="background-color: #ffffff;height: 100vh;">
+		<view class="open" style="padding:  0 40rpx;margin-top: 50rpx;">
+			<image style="width: 60rpx;height: 60rpx;border-radius: 60rpx;" :src="obj.express_image" />
+			<view style="margin-left: 20rpx;font-size: 25rpx;">{{obj.express_name}} {{obj.express_no}}</view>
+		</view>
+		<view class="steps">
+			<u-steps :current="list.length" direction="column" dot="true">
+				<u-steps-item :title="item.context" :desc="item.time" v-for="(item,index) in list" :key="index"></u-steps-item>
+				
+			</u-steps>
+		</view>
+		<view class="log_button">
+			<image style="width: 50rpx;height: 50rpx;border-radius: 50rpx;margin-right: 30rpx;" src="/static/orders/20230621171617.png" mode=""></image>
+			<u--text size="20rpx" :lines="2" bold="true" :text="address"></u--text>
+		</view>
+	</view>
+</template>
+
+<script>
+	import {orderExpress} from '../../api/order.js'
+	export default {
+		data() {
+			return {
+				id:'',
+				list:[],
+				obj:{},
+				address:''
+			}
+		},
+		onLoad(option) {
+			this.id = option.id
+			console.log('option:',option.id)
+			this.getData()
+		},
+		methods:{
+			getData(){
+				let data={
+					orderId:this.id
+				}
+				orderExpress(data).then(res=>{
+					let add  =  res.data.data.addressData
+					this.address = add.mark_name?add.mark_name:'匿名'+','+add.phone+','+add.regionAddressData+','+add.fullAddressData
+					this.obj = res.data.data.express
+					const {list} = res.data.data.express
+					this.list = list
+				})
+			}
+		}
+	}
+</script>
+
+<style scoped>
+	.log_button{
+		width: 100%;
+		height: 100rpx;
+		padding: 0 40rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		margin-top: 70rpx;
+	}
+	.open{
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+	}
+	.steps{
+		margin-top: 60rpx;
+		padding:  0 40rpx;
+	}
+</style>

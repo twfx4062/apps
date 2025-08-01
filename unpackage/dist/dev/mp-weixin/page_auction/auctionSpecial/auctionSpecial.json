@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "拍卖专场",
+  "usingComponents": {
+    "goods": "/page_auction/components/goods"
+  }
+}

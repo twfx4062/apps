@@ -1,0 +1,42 @@
+
+.money.data-v-eb611efa{
+	margin-left: 10rpx;
+	color: #B00000;
+	font-weight: 600;
+}
+.content_t_introduce.data-v-eb611efa {
+	display: flex;
+	flex-direction: row;
+	font-size:25rpx;
+	/* color: #6D6D6D; */
+	margin-top: 12rpx;
+}
+.content_t_title.data-v-eb611efa {
+	margin-top: 70rpx;
+	width: 100%;
+	font-size: 24rpx;
+	font-weight: 600;
+	word-break: break-all;
+	overflow: hidden;
+	display: -webkit-box;
+	-webkit-line-clamp: 1;
+	-webkit-box-orient: vertical;
+}
+.content_t.data-v-eb611efa {
+	padding: 26rpx 47rpx;
+}
+.image_sty.data-v-eb611efa {
+	width: 335rpx;
+	height: 264rpx;
+	border-top-left-radius: 15rpx;
+	border-top-right-radius: 15rpx;
+}
+.content.data-v-eb611efa {
+	width: 335rpx;
+	height: 473rpx;
+	background: #FFFFFF;
+	border-radius: 15rpx;
+	display: flex;
+	flex-direction: column;
+}
+

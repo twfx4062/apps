@@ -1,0 +1,12 @@
+{
+  "navigationBarTitleText": "竞拍拍卖",
+  "usingComponents": {
+    "u--input": "/uview-ui/components/u--input/u--input",
+    "u-icon": "/uview-ui/components/u-icon/u-icon",
+    "uni-popup": "/uni_modules/uni-popup/components/uni-popup/uni-popup",
+    "u-popup": "/uview-ui/components/u-popup/u-popup",
+    "auction-collection": "/page_auction/auctionList/components/AuctionCollection",
+    "products": "/page_auction/auctionList/components/Products",
+    "modal": "/components/Modal"
+  }
+}

@@ -1,0 +1,336 @@
+<template>
+	<view style="background-color: #fff;">
+		<view class="screen">
+			<view class="open">
+				<view>距离本场结束：</view>
+				<view>{{EndOfThisSession}}</view>
+			</view>
+		</view>
+		<view class="reckonBytime">
+			<view class="open" v-for="(item,index) in clap" :key="index">
+				<view class="au_paipai" @click="itenClick(item.seckill_time_id)">
+					<view :class="index===0?'au_title':'no_au_title'">{{item.start_time}}</view>
+					<view :class="index===0?'au_text':'no_au_text'">{{index===0?'抢拍中':'即将开拍'}}</view>
+				</view>
+				<view class="vertical"></view>
+			</view>
+		</view>
+		<view style="background-color:#f5f7f9 ;height: 30rpx;"></view>
+		<view style="padding: 30rpx 30rpx;">
+			<view class="au_bluck" v-for="(item,index) in list" :key="index" @click="getGoods(item)">
+				<image style="width: 260rpx;height: 260rpx;border-radius: 15rpx;" :src="item.goods_image"
+					mode=""></image>
+				<view class="bluck_right">
+					<view style="color: #7D7D7D;font-size: 32rpx;">{{item.goods_name}}</view>
+
+					<view class="au_xx">
+						<view class="au_xx_one">
+							<view class="open">
+								<view style="font-size: 19rpx;color:#8D8D8D ;">当前价</view>
+								<view style="font-size: 24rpx;color: #CB342B;">￥</view>
+								<view style="font-size: 35rpx;color: #CB342B;">{{item.goods_price_min}}</view>
+							</view>
+							<view class="open">
+								<view style="font-size: 24rpx;color: #7D7D7D;">出价数:</view>
+								<view style="font-size: 24rpx;color: #7D7D7D;">{{item.auction_num}}次</view>
+							</view>
+						</view>
+						<view class="open">
+							<view class="shuxian"></view>
+							<view class="au_paipai" @click="TakeImmediately(item)">
+								<image style="width: 34rpx;height: 34rpx;" src="/static/auction/8_03.png" />
+								<view style="font-size: 24rpx;">立即拍</view>
+							</view>
+						</view>
+					</view>
+				</view>
+			</view>
+		</view>
+	</view>
+</template>
+
+<script>
+	import {setTimeDivision,calculateDiffTime} from '../../utils/common.js'
+	import goods from '../components/goods'
+	import {goodsList} from '../../api/commodity.js'
+	export default {
+		components: {
+			goods
+		},
+		data() {
+			return {
+				id:'',
+				scrollTop: 0,
+				list: [],
+				clap:[],
+				endTime:'',
+				EndOfThisSession:'',
+				totals:0,
+				page:1
+			}
+		},
+		// computed:{
+		// 	setTime(time){
+		// 		return 123123
+		// 	}
+		// },
+
+		onLoad(open) {
+			this.id = open.id
+			this.getData()
+		},
+		onReachBottom(){
+			if(this.list.length !== this.totals){
+				this.page++
+				this.getData()
+			}
+		},
+		onPageScroll(e) {
+			this.scrollTop = e.scrollTop;
+		},
+		methods: {
+			getGoods(item){
+				uni.navigateTo({
+					url:'/page_auction/auctionList/auctionList?id='+item.goods_id
+				})
+			},
+			// 获取数据
+			getData(){
+				uni.showLoading({})
+				let data={
+					page:this.page,
+					meet_id:this.id
+				}
+				goodsList(data).then(res=>{
+					this.clap = res.data.data.meet.startTimeList
+					this.endTime = res.data.data.meet.end_time*1000
+					if(this.totals===0){
+						const {data,total} = res.data.data.list
+						this.list = data
+						this.totals = total
+					}else{
+						const {data,total} = res.data.data.list
+						this.list = [...this.list,...data]
+						this.totals = total
+					}
+					
+					
+					setInterval(()=>{
+						this.setTrendsTime()
+					},1000)
+					setTimeout(()=>{
+						uni.hideLoading()
+					},1000)
+				})
+			},
+			// 立即拍
+			TakeImmediately(item){
+				uni.navigateTo({
+					url:'/pages/auction/auctionList/auctionList?id='+item.goods_id
+				})
+				// pages/auction/auctionList/auctionList
+			},
+			// 计算距离结束时分秒
+			setTrendsTime(){
+				let times = Date.now()
+				// 没有收到结束时间参数
+				
+				if(this.EndOfThisSession == 0){
+					this.EndOfThisSession = 0
+					clearInterval()
+				}else {
+					this.EndOfThisSession = calculateDiffTime(times,this.endTime)
+				}
+				
+			},
+			// 点击时间获取data数据
+			itenClick(item){
+				this.page=1
+				this.totals=0
+				let data={
+					page:this.page,
+					meet_id:this.id,
+					start_time:item
+				}
+				goodsList(data).then(res=>{
+					
+					this.clap = res.data.data.meet.startTimeList
+					if(this.totals===0){
+						const {data,total} = res.data.data.list
+						this.list = data
+						this.totals = total
+					}else{
+						const {data,total} = res.data.data.list
+						this.list = [...this.list,...data]
+						this.totals = total
+					}
+				})
+			},
+			// 计算时间戳
+			setTime(time){
+				return setTimeDivision(time)
+			}
+			
+		}
+	}
+</script>
+
+<style scoped>
+	.au_title{
+		font-size: 42rpx;font-weight: 600;color:#940406 ;
+	}
+	.no_au_title{
+		font-size: 42rpx;color:#414141 ;
+	}
+	.au_text{
+		font-size: 28rpx;color:#940406  ;
+	}
+	.no_au_text{
+		font-size: 28rpx;color:#414141;
+	}
+	.vertical{
+		width: 3rpx;
+		height: 66rpx;
+		background: #E6E6E6;
+	}
+	.ef{
+		display: flex;
+		flex-direction: row;
+	}
+	scroll-view {
+		width: 100%;
+		height: 300rpx;
+		white-space: nowrap;
+	}
+
+	.reck_block {
+		width: 200rpx;
+		height: 100rpx;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.au_paipai {
+		height: 95rpx;
+		width: 200rpx;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.shuxian {
+		width: 2rpx;
+		height: 59rpx;
+		background: #F0F0F0;
+	}
+
+	.au_xx_one {
+		width: 239rpx;
+		height: 88rpx;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+	}
+
+	.au_xx {
+		height: 88rpx;
+		width: 420rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.reckonBytime {
+		width: 750rpx;
+		height: 142rpx;
+		
+		background-color: #ffffff;
+		overflow-x: auto;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+
+	}
+
+	.spj {
+		width: 65rpx;
+		height: 24rpx;
+		background: #E33A26;
+		border-radius: 4rpx;
+		font-size: 19rpx;
+		color: #fff;
+		text-align: center;
+		line-height: 24rpx;
+	}
+
+	.jpg {
+		width: 65rpx;
+		height: 24rpx;
+		/* background: #E33A26; */
+		border-radius: 4rpx;
+		border: 1rpx solid #E33A26;
+		font-size: 19rpx;
+		color: #E33A26;
+		text-align: center;
+		line-height: 24rpx;
+	}
+
+	.opens {
+		height: 100rpx;
+		width: 100%;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		padding: 0 30rpx;
+	}
+
+	.open {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+	}
+
+	.bluck_right {
+		width: 410rpx;
+		height: 240rpx;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		margin-left: 20rpx;
+	}
+
+	.au_bluck {
+		width: 100%;
+		height: 262rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		/* background-color: #E33A26; */
+		margin-bottom: 67rpx;
+
+	}
+
+	.screen {
+		height: 64rpx;
+		width: 100%;
+		/* background-color: #fff; */
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		font-size: 27rpx;
+		background: linear-gradient(259deg, #9F2127 0%, #C03239 100%);
+		color: #ffffff;
+	}
+
+	.products {
+		padding: 18rpx 32rpx;
+		display: grid;
+		justify-content: space-between;
+		grid-template-columns: repeat(auto-fill, 335rpx);
+		grid-gap: 10px;
+	}
+</style>

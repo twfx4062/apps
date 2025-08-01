@@ -1,0 +1,133 @@
+<template>
+	<view>
+		<view class="top_interest">
+			<view :class="index === indexID?'title':'no_title'" v-for="(item,index) in list" :key="index" @click="indexClick(index)">{{item.title}}</view>
+		</view>
+		<view class="edit_interest">
+			<view style="color: #7b7b7b;">您收藏了{{subNum}}个拍卖品</view>
+			<!-- <view style="color: #dc0004;">编辑</view> -->
+		</view>
+		<view class="products">
+			<view v-for="(item,index) in collectList" :key="index">
+				<Products :dataList="item" @jump="jump"/>
+			</view>
+		</view>
+	</view>
+</template>
+
+<script>
+	import Products from '../components/Products'
+	import {collectList} from '../../api/user.js'
+	export default {
+		components:{
+			Products
+		},
+		data() {
+			return {
+				type:0,
+				list:[
+					{id:0,title:'商品'},
+					{id:1,title:'拍卖'},
+				],
+				indexID:0,
+				collectList: [],
+				subNum:0
+			}
+		},
+		onLoad() {
+			if(false)
+			{
+				this.collectList =
+				[{"dataList":{"goods":{"":"","goods_sales":0,"goods_id":10012,"goods_name":"竞拍商品001","goods_no":"","video_id":0,"video_cover_id":0,"selling_point":"很好得首饰品","spec_type":10,"goods_price_min":"951.00","goods_price_max":"951.00","line_price_min":"0.00","line_price_max":"0.00","stock_total":74,"delivery_id":10001,"is_points_gift":0,"is_points_discount":0,"is_alone_points_discount":0,"points_discount_config":"","is_enable_grade":0,"is_alone_grade":0,"alone_grade_equity":[],"status":10,"is_enable_auction":1,"start_time":"2024/03/01 13:33:06","end_time":"2024/03/29 20:18:15","evaluate_value":"500","ensure_price":"0.01","buyer_permium":"","qipai_price":"951.00","auction_num":22,"auction_step_price":"1.00","auction_status":1,"auction_title":"哈尔滨中央大街","meet_id":6,"seckill_time_id":1,"index_status":10,"goods_images":[{"file_id":10091,"group_id":0,"channel":10,"storage":"local","domain":"","file_type":10,"file_name":"001微信截图_20240326152943.png","file_path":"10001/20240326/6559eb560394729d019c3989614b7361.png","file_size":110718,"file_ext":"png","cover":"","uploader_id":0,"is_recycle":0,"is_delete":0,"update_time":"2024-03-26 15:30:08","preview_url":"https://paimai.love11.com/uploads/10001/20240326/6559eb560394729d019c3989614b7361.png","external_url":"https://paimai.love11.com/uploads/10001/20240326/6559eb560394729d019c3989614b7361.png"}],"goods_image":"https://paimai.love11.com/uploads/10001/20240326/6559eb560394729d019c3989614b7361.png","is_user_grade":"false","serviceList":[{"service_id":10001,"name":"7天无理由","summary":"满足相应条件时，消费者可申请7天无理由退货","create_time":"2021-03-01 08:00:00"},{"service_id":10003,"name":"48小时发货","summary":"下单后48小时之内发货","create_time":"2021-03-01 08:00:00"},{"service_id":10005,"name":"新品上架","summary":"","create_time":"2023-06-02 11:24:23"}]}}},{"dataList":{"goods":{"goods_sales":0,"goods_id":10006,"goods_name":"光绪元宝广东省造","goods_no":"","video_id":0,"video_cover_id":0,"selling_point":"不容错过","spec_type":10,"goods_price_min":"1.00","goods_price_max":"1.00","line_price_min":"2.00","line_price_max":"2.00","stock_total":1000,"delivery_id":10001,"is_points_gift":0,"is_points_discount":0,"is_alone_points_discount":0,"points_discount_config":"","is_enable_grade":0,"is_alone_grade":0,"alone_grade_equity":[],"status":10,"is_enable_auction":1,"start_time":"2024/03/01 13:33:06","end_time":"2024/03/29 20:18:15","evaluate_value":"23","ensure_price":"0.00","buyer_permium":"3233","qipai_price":"33.00","auction_num":2,"auction_step_price":"34.00","auction_status":1,"auction_title":"哈尔滨中央大街","meet_id":6,"seckill_time_id":11,"index_status":20,"goods_images":[{"file_id":10051,"group_id":0,"channel":10,"storage":"local","domain":"","file_type":10,"file_name":"WX20230625-121806.png","file_path":"10001/20230625/b6c381483b69160f4a935221134b2c13.png","file_size":1054564,"file_ext":"png","cover":"","uploader_id":0,"is_recycle":0,"is_delete":0,"update_time":"2023-06-25 12:18:45","preview_url":"https://paimai.love11.com/uploads/10001/20230625/b6c381483b69160f4a935221134b2c13.png","external_url":"https://paimai.love11.com/uploads/10001/20230625/b6c381483b69160f4a935221134b2c13.png"},{"file_id":10050,"group_id":0,"channel":10,"storage":"local","domain":"","file_type":10,"file_name":"WX20230625-121801.png","file_path":"10001/20230625/60be7e7255ec6c8f937546d482128f63.png","file_size":1167395,"file_ext":"png","cover":"","uploader_id":0,"is_recycle":0,"is_delete":0,"update_time":"2023-06-25 12:18:43","preview_url":"https://paimai.love11.com/uploads/10001/20230625/60be7e7255ec6c8f937546d482128f63.png","external_url":"https://paimai.love11.com/uploads/10001/20230625/60be7e7255ec6c8f937546d482128f63.png"}],"goods_image":"https://paimai.love11.com/uploads/10001/20230625/b6c381483b69160f4a935221134b2c13.png","is_user_grade":"false","serviceList":[{"service_id":10001,"name":"7天无理由","summary":"满足相应条件时，消费者可申请7天无理由退货","create_time":"2021-03-01 08:00:00"},{"service_id":10003,"name":"48小时发货","summary":"下单后48小时之内发货","create_time":"2021-03-01 08:00:00"},{"service_id":10005,"name":"新品上架","summary":"","create_time":"2023-06-02 11:24:23"}]}}},{"dataList":{"goods":{"goods_sales":0,"goods_id":10005,"goods_name":"开国纪念双旗铜币","goods_no":"","video_id":0,"video_cover_id":0,"selling_point":"","spec_type":10,"goods_price_min":"100.00","goods_price_max":"100.00","line_price_min":"200.00","line_price_max":"200.00","stock_total":1200,"delivery_id":10001,"is_points_gift":1,"is_points_discount":1,"is_alone_points_discount":0,"points_discount_config":"","is_enable_grade":1,"is_alone_grade":0,"alone_grade_equity":[],"status":10,"is_enable_auction":1,"start_time":"2024/03/01 13:33:06","end_time":"2024/03/29 20:18:15","evaluate_value":"210","ensure_price":"0.00","buyer_permium":"勿用","qipai_price":"100.00","auction_num":1,"auction_step_price":"20.00","auction_status":1,"auction_title":"哈尔滨中央大街","meet_id":6,"seckill_time_id":11,"index_status":20,"goods_images":[{"file_id":10044,"group_id":0,"channel":10,"storage":"local","domain":"","file_type":10,"file_name":"WX20230625-121221.png","file_path":"10001/20230625/8aae20de442042cb0a8291a93d818668.png","file_size":465344,"file_ext":"png","cover":"","uploader_id":0,"is_recycle":0,"is_delete":0,"update_time":"2023-06-25 12:13:08","preview_url":"https://paimai.love11.com/uploads/10001/20230625/8aae20de442042cb0a8291a93d818668.png","external_url":"https://paimai.love11.com/uploads/10001/20230625/8aae20de442042cb0a8291a93d818668.png"},{"file_id":10045,"group_id":0,"channel":10,"storage":"local","domain":"","file_type":10,"file_name":"WX20230625-121243.png","file_path":"10001/20230625/4baef5308fa6fb0bd66e86eb7c41a076.png","file_size":468375,"file_ext":"png","cover":"","uploader_id":0,"is_recycle":0,"is_delete":0,"update_time":"2023-06-25 12:13:09","preview_url":"https://paimai.love11.com/uploads/10001/20230625/4baef5308fa6fb0bd66e86eb7c41a076.png","external_url":"https://paimai.love11.com/uploads/10001/20230625/4baef5308fa6fb0bd66e86eb7c41a076.png"},{"file_id":10046,"group_id":0,"channel":10,"storage":"local","domain":"","file_type":10,"file_name":"WX20230625-121232.png","file_path":"10001/20230625/ada4a3b64d790fe8dfb10ed716939597.png","file_size":505101,"file_ext":"png","cover":"","uploader_id":0,"is_recycle":0,"is_delete":0,"update_time":"2023-06-25 12:13:09","preview_url":"https://paimai.love11.com/uploads/10001/20230625/ada4a3b64d790fe8dfb10ed716939597.png","external_url":"https://paimai.love11.com/uploads/10001/20230625/ada4a3b64d790fe8dfb10ed716939597.png"}],"goods_image":"https://paimai.love11.com/uploads/10001/20230625/8aae20de442042cb0a8291a93d818668.png","is_user_grade":"false","serviceList":[{"service_id":10001,"name":"7天无理由","summary":"满足相应条件时，消费者可申请7天无理由退货","create_time":"2021-03-01 08:00:00"},{"service_id":10003,"name":"48小时发货","summary":"下单后48小时之内发货","create_time":"2021-03-01 08:00:00"},{"service_id":10005,"name":"新品上架","summary":"","create_time":"2023-06-02 11:24:23"}]}}},{"dataList":{"goods":{"goods_sales":14,"goods_id":10003,"goods_name":"明11弘治莲花纹碗3SLTFSI甄 迭致雅型","goods_no":"goods003","video_id":0,"video_cover_id":0,"selling_point":"性价比较高","spec_type":10,"goods_price_min":"0.01","goods_price_max":"0.01","line_price_min":"3.00","line_price_max":"3.00","stock_total":51,"delivery_id":10001,"is_points_gift":1,"is_points_discount":1,"is_alone_points_discount":0,"points_discount_config":"","is_enable_grade":1,"is_alone_grade":0,"alone_grade_equity":[],"status":10,"is_enable_auction":1,"start_time":"2024/03/01 13:33:06","end_time":"2024/03/29 20:18:15","evaluate_value":"0.02","ensure_price":"0.00","buyer_permium":"55","qipai_price":"0.00","auction_num":11,"auction_step_price":"0.00","auction_status":1,"auction_title":"哈尔滨中央大街","meet_id":6,"seckill_time_id":{},"index_status":20,"goods_images":[{"file_id":10027,"group_id":0,"channel":10,"storage":"local","domain":"","file_type":10,"file_name":"WX20230602-112156@2x.png","file_path":"10001/20230602/6c79ab144f4ff511ec4ecc8680ca447d.png","file_size":334809,"file_ext":"png","cover":"","uploader_id":0,"is_recycle":0,"is_delete":0,"update_time":"2023-06-02 11:22:44","preview_url":"https://paimai.love11.com/uploads/10001/20230602/6c79ab144f4ff511ec4ecc8680ca447d.png","external_url":"https://paimai.love11.com/uploads/10001/20230602/6c79ab144f4ff511ec4ecc8680ca447d.png"},{"file_id":10022,"group_id":0,"channel":10,"storage":"local","domain":"","file_type":10,"file_name":"6151685672223_.pic.jpg","file_path":"10001/20230602/4f9450342f7733950e1bcbbe52aab294.jpg","file_size":3474,"file_ext":"jpg","cover":"","uploader_id":0,"is_recycle":0,"is_delete":0,"update_time":"2023-06-02 11:02:51","preview_url":"https://paimai.love11.com/uploads/10001/20230602/4f9450342f7733950e1bcbbe52aab294.jpg","external_url":"https://paimai.love11.com/uploads/10001/20230602/4f9450342f7733950e1bcbbe52aab294.jpg"},{"file_id":10027,"group_id":0,"channel":10,"storage":"local","domain":"","file_type":10,"file_name":"WX20230602-112156@2x.png","file_path":"10001/20230602/6c79ab144f4ff511ec4ecc8680ca447d.png","file_size":334809,"file_ext":"png","cover":"","uploader_id":0,"is_recycle":0,"is_delete":0,"update_time":"2023-06-02 11:22:44","preview_url":"https://paimai.love11.com/uploads/10001/20230602/6c79ab144f4ff511ec4ecc8680ca447d.png","external_url":"https://paimai.love11.com/uploads/10001/20230602/6c79ab144f4ff511ec4ecc8680ca447d.png"}],"goods_image":"https://paimai.love11.com/uploads/10001/20230602/6c79ab144f4ff511ec4ecc8680ca447d.png","is_user_grade":"false","serviceList":[{"service_id":10001,"name":"7天无理由","summary":"满足相应条件时，消费者可申请7天无理由退货","create_time":"2021-03-01 08:00:00"},{"service_id":10003,"name":"48小时发货","summary":"下单后48小时之内发货","create_time":"2021-03-01 08:00:00"},{"service_id":10005,"name":"新品上架","summary":"","create_time":"2023-06-02 11:24:23"}]}}}]
+				this.collectList =
+				[{"goods":{"":"","goods_sales":0,"goods_id":10012,"goods_name":"竞拍商品001","goods_no":"","video_id":0,"video_cover_id":0,"selling_point":"很好得首饰品","spec_type":10,"goods_price_min":"951.00","goods_price_max":"951.00","line_price_min":"0.00","line_price_max":"0.00","stock_total":74,"delivery_id":10001,"is_points_gift":0,"is_points_discount":0,"is_alone_points_discount":0,"points_discount_config":"","is_enable_grade":0,"is_alone_grade":0,"alone_grade_equity":[],"status":10,"is_enable_auction":1,"start_time":"2024/03/01 13:33:06","end_time":"2024/03/29 20:18:15","evaluate_value":"500","ensure_price":"0.01","buyer_permium":"","qipai_price":"951.00","auction_num":22,"auction_step_price":"1.00","auction_status":1,"auction_title":"哈尔滨中央大街","meet_id":6,"seckill_time_id":1,"index_status":10,"goods_images":[{"file_id":10091,"group_id":0,"channel":10,"storage":"local","domain":"","file_type":10,"file_name":"001微信截图_20240326152943.png","file_path":"10001/20240326/6559eb560394729d019c3989614b7361.png","file_size":110718,"file_ext":"png","cover":"","uploader_id":0,"is_recycle":0,"is_delete":0,"update_time":"2024-03-26 15:30:08","preview_url":"https://paimai.love11.com/uploads/10001/20240326/6559eb560394729d019c3989614b7361.png","external_url":"https://paimai.love11.com/uploads/10001/20240326/6559eb560394729d019c3989614b7361.png"}],"goods_image":"https://paimai.love11.com/uploads/10001/20240326/6559eb560394729d019c3989614b7361.png","is_user_grade":"false","serviceList":[{"service_id":10001,"name":"7天无理由","summary":"满足相应条件时，消费者可申请7天无理由退货","create_time":"2021-03-01 08:00:00"},{"service_id":10003,"name":"48小时发货","summary":"下单后48小时之内发货","create_time":"2021-03-01 08:00:00"},{"service_id":10005,"name":"新品上架","summary":"","create_time":"2023-06-02 11:24:23"}]}},{"goods":{"goods_sales":0,"goods_id":10006,"goods_name":"光绪元宝广东省造","goods_no":"","video_id":0,"video_cover_id":0,"selling_point":"不容错过","spec_type":10,"goods_price_min":"1.00","goods_price_max":"1.00","line_price_min":"2.00","line_price_max":"2.00","stock_total":1000,"delivery_id":10001,"is_points_gift":0,"is_points_discount":0,"is_alone_points_discount":0,"points_discount_config":"","is_enable_grade":0,"is_alone_grade":0,"alone_grade_equity":[],"status":10,"is_enable_auction":1,"start_time":"2024/03/01 13:33:06","end_time":"2024/03/29 20:18:15","evaluate_value":"23","ensure_price":"0.00","buyer_permium":"3233","qipai_price":"33.00","auction_num":2,"auction_step_price":"34.00","auction_status":1,"auction_title":"哈尔滨中央大街","meet_id":6,"seckill_time_id":11,"index_status":20,"goods_images":[{"file_id":10051,"group_id":0,"channel":10,"storage":"local","domain":"","file_type":10,"file_name":"WX20230625-121806.png","file_path":"10001/20230625/b6c381483b69160f4a935221134b2c13.png","file_size":1054564,"file_ext":"png","cover":"","uploader_id":0,"is_recycle":0,"is_delete":0,"update_time":"2023-06-25 12:18:45","preview_url":"https://paimai.love11.com/uploads/10001/20230625/b6c381483b69160f4a935221134b2c13.png","external_url":"https://paimai.love11.com/uploads/10001/20230625/b6c381483b69160f4a935221134b2c13.png"},{"file_id":10050,"group_id":0,"channel":10,"storage":"local","domain":"","file_type":10,"file_name":"WX20230625-121801.png","file_path":"10001/20230625/60be7e7255ec6c8f937546d482128f63.png","file_size":1167395,"file_ext":"png","cover":"","uploader_id":0,"is_recycle":0,"is_delete":0,"update_time":"2023-06-25 12:18:43","preview_url":"https://paimai.love11.com/uploads/10001/20230625/60be7e7255ec6c8f937546d482128f63.png","external_url":"https://paimai.love11.com/uploads/10001/20230625/60be7e7255ec6c8f937546d482128f63.png"}],"goods_image":"https://paimai.love11.com/uploads/10001/20230625/b6c381483b69160f4a935221134b2c13.png","is_user_grade":"false","serviceList":[{"service_id":10001,"name":"7天无理由","summary":"满足相应条件时，消费者可申请7天无理由退货","create_time":"2021-03-01 08:00:00"},{"service_id":10003,"name":"48小时发货","summary":"下单后48小时之内发货","create_time":"2021-03-01 08:00:00"},{"service_id":10005,"name":"新品上架","summary":"","create_time":"2023-06-02 11:24:23"}]}},{"goods":{"goods_sales":0,"goods_id":10005,"goods_name":"开国纪念双旗铜币","goods_no":"","video_id":0,"video_cover_id":0,"selling_point":"","spec_type":10,"goods_price_min":"100.00","goods_price_max":"100.00","line_price_min":"200.00","line_price_max":"200.00","stock_total":1200,"delivery_id":10001,"is_points_gift":1,"is_points_discount":1,"is_alone_points_discount":0,"points_discount_config":"","is_enable_grade":1,"is_alone_grade":0,"alone_grade_equity":[],"status":10,"is_enable_auction":1,"start_time":"2024/03/01 13:33:06","end_time":"2024/03/29 20:18:15","evaluate_value":"210","ensure_price":"0.00","buyer_permium":"勿用","qipai_price":"100.00","auction_num":1,"auction_step_price":"20.00","auction_status":1,"auction_title":"哈尔滨中央大街","meet_id":6,"seckill_time_id":11,"index_status":20,"goods_images":[{"file_id":10044,"group_id":0,"channel":10,"storage":"local","domain":"","file_type":10,"file_name":"WX20230625-121221.png","file_path":"10001/20230625/8aae20de442042cb0a8291a93d818668.png","file_size":465344,"file_ext":"png","cover":"","uploader_id":0,"is_recycle":0,"is_delete":0,"update_time":"2023-06-25 12:13:08","preview_url":"https://paimai.love11.com/uploads/10001/20230625/8aae20de442042cb0a8291a93d818668.png","external_url":"https://paimai.love11.com/uploads/10001/20230625/8aae20de442042cb0a8291a93d818668.png"},{"file_id":10045,"group_id":0,"channel":10,"storage":"local","domain":"","file_type":10,"file_name":"WX20230625-121243.png","file_path":"10001/20230625/4baef5308fa6fb0bd66e86eb7c41a076.png","file_size":468375,"file_ext":"png","cover":"","uploader_id":0,"is_recycle":0,"is_delete":0,"update_time":"2023-06-25 12:13:09","preview_url":"https://paimai.love11.com/uploads/10001/20230625/4baef5308fa6fb0bd66e86eb7c41a076.png","external_url":"https://paimai.love11.com/uploads/10001/20230625/4baef5308fa6fb0bd66e86eb7c41a076.png"},{"file_id":10046,"group_id":0,"channel":10,"storage":"local","domain":"","file_type":10,"file_name":"WX20230625-121232.png","file_path":"10001/20230625/ada4a3b64d790fe8dfb10ed716939597.png","file_size":505101,"file_ext":"png","cover":"","uploader_id":0,"is_recycle":0,"is_delete":0,"update_time":"2023-06-25 12:13:09","preview_url":"https://paimai.love11.com/uploads/10001/20230625/ada4a3b64d790fe8dfb10ed716939597.png","external_url":"https://paimai.love11.com/uploads/10001/20230625/ada4a3b64d790fe8dfb10ed716939597.png"}],"goods_image":"https://paimai.love11.com/uploads/10001/20230625/8aae20de442042cb0a8291a93d818668.png","is_user_grade":"false","serviceList":[{"service_id":10001,"name":"7天无理由","summary":"满足相应条件时，消费者可申请7天无理由退货","create_time":"2021-03-01 08:00:00"},{"service_id":10003,"name":"48小时发货","summary":"下单后48小时之内发货","create_time":"2021-03-01 08:00:00"},{"service_id":10005,"name":"新品上架","summary":"","create_time":"2023-06-02 11:24:23"}]}},{"goods":{"goods_sales":14,"goods_id":10003,"goods_name":"明11弘治莲花纹碗3SLTFSI甄 迭致雅型","goods_no":"goods003","video_id":0,"video_cover_id":0,"selling_point":"性价比较高","spec_type":10,"goods_price_min":"0.01","goods_price_max":"0.01","line_price_min":"3.00","line_price_max":"3.00","stock_total":51,"delivery_id":10001,"is_points_gift":1,"is_points_discount":1,"is_alone_points_discount":0,"points_discount_config":"","is_enable_grade":1,"is_alone_grade":0,"alone_grade_equity":[],"status":10,"is_enable_auction":1,"start_time":"2024/03/01 13:33:06","end_time":"2024/03/29 20:18:15","evaluate_value":"0.02","ensure_price":"0.00","buyer_permium":"55","qipai_price":"0.00","auction_num":11,"auction_step_price":"0.00","auction_status":1,"auction_title":"哈尔滨中央大街","meet_id":6,"seckill_time_id":{},"index_status":20,"goods_images":[{"file_id":10027,"group_id":0,"channel":10,"storage":"local","domain":"","file_type":10,"file_name":"WX20230602-112156@2x.png","file_path":"10001/20230602/6c79ab144f4ff511ec4ecc8680ca447d.png","file_size":334809,"file_ext":"png","cover":"","uploader_id":0,"is_recycle":0,"is_delete":0,"update_time":"2023-06-02 11:22:44","preview_url":"https://paimai.love11.com/uploads/10001/20230602/6c79ab144f4ff511ec4ecc8680ca447d.png","external_url":"https://paimai.love11.com/uploads/10001/20230602/6c79ab144f4ff511ec4ecc8680ca447d.png"},{"file_id":10022,"group_id":0,"channel":10,"storage":"local","domain":"","file_type":10,"file_name":"6151685672223_.pic.jpg","file_path":"10001/20230602/4f9450342f7733950e1bcbbe52aab294.jpg","file_size":3474,"file_ext":"jpg","cover":"","uploader_id":0,"is_recycle":0,"is_delete":0,"update_time":"2023-06-02 11:02:51","preview_url":"https://paimai.love11.com/uploads/10001/20230602/4f9450342f7733950e1bcbbe52aab294.jpg","external_url":"https://paimai.love11.com/uploads/10001/20230602/4f9450342f7733950e1bcbbe52aab294.jpg"},{"file_id":10027,"group_id":0,"channel":10,"storage":"local","domain":"","file_type":10,"file_name":"WX20230602-112156@2x.png","file_path":"10001/20230602/6c79ab144f4ff511ec4ecc8680ca447d.png","file_size":334809,"file_ext":"png","cover":"","uploader_id":0,"is_recycle":0,"is_delete":0,"update_time":"2023-06-02 11:22:44","preview_url":"https://paimai.love11.com/uploads/10001/20230602/6c79ab144f4ff511ec4ecc8680ca447d.png","external_url":"https://paimai.love11.com/uploads/10001/20230602/6c79ab144f4ff511ec4ecc8680ca447d.png"}],"goods_image":"https://paimai.love11.com/uploads/10001/20230602/6c79ab144f4ff511ec4ecc8680ca447d.png","is_user_grade":"false","serviceList":[{"service_id":10001,"name":"7天无理由","summary":"满足相应条件时，消费者可申请7天无理由退货","create_time":"2021-03-01 08:00:00"},{"service_id":10003,"name":"48小时发货","summary":"下单后48小时之内发货","create_time":"2021-03-01 08:00:00"},{"service_id":10005,"name":"新品上架","summary":"","create_time":"2023-06-02 11:24:23"}]}}]
+				
+				for( var i=0;i<this.collectList.length;i++ )
+				{
+					var dst = this.collectList[i];
+					console.log(dst)
+				}
+				return;
+			}
+			
+			
+			this.get_collectList()
+		},
+		methods:{
+			get_collectList(){
+				let data={
+					auction_type:this.type, //竞拍传1
+				}
+				collectList(data).then(res=>{
+					this.collectList = res.data.data.list.data
+					this.subNum = res.data.data.list.total
+				})
+			},
+			indexClick(index){
+				this.indexID = index
+				this.type = this.list[index].id
+				this.get_collectList()
+			},
+			// 页面跳转
+			jump(id){
+				console.log('id:',id)
+				if(this.type === 0){
+					uni.navigateTo({
+						url:'/pages/shoppingMall/index/details?id='+id
+					})
+				}else if(this.type === 1){
+					uni.navigateTo({
+						url:'/pages/auction/auctionList/auctionList?id='+id
+					})
+				}
+			}
+		}
+	}
+</script>
+
+<style scoped>
+	.products {
+		padding: 18rpx 32rpx;
+		display: grid;
+		justify-content: space-between;
+		grid-template-columns: repeat(auto-fill, 329rpx);
+		grid-gap: 10px;
+	}
+	.edit_interest{
+		width: 100%;
+		height: 65rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		padding: 0 31rpx;
+		justify-content: space-between;
+		font-size: 21rpx;
+	}
+	.title{
+		width: 50%;
+		height: 75rpx;
+		color:#dc0004 ;
+		font-size: 25rpx;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+	.no_title{
+		width: 50%;
+		height: 75rpx;
+		color:#000000 ;
+		font-size: 25rpx;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+	.top_interest {
+		width: 100%;
+		height: 75rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		background-color: #ffffff;
+	}
+</style>

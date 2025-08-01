@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "商品详情",
+  "usingComponents": {
+    "parameter": "/page_shoppingMall/components/parameter",
+    "modal": "/components/Modal"
+  }
+}

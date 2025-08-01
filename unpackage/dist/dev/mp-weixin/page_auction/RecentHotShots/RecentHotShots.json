@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "近期热拍",
+  "usingComponents": {
+    "auction-collection": "/page_auction/components/AuctionCollection",
+    "commodity": "/page_auction/components/Commodity_Shots"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "u-radio-group": "/uview-ui/components/u-radio-group/u-radio-group"
+  },
+  "component": true
+}

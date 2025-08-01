@@ -1,0 +1,155 @@
+<template>
+	<view class="sh_content">
+		<u-checkbox-group v-model="checkboxValue1" placement="column" @change="checkboxChange">
+			<view class="sh_buttom">
+				<view class="sh_checkbox">
+					<u-checkbox shape="circle"  :customStyle="{marginBottom: '8px'}" >
+					</u-checkbox>
+				</view>
+				<view class="sh_bt_right">
+					<view style="width: 200rpx;height: 200rpx;">
+						<image style="width: 199rpx;height: 199rpx;" src="../../../../static/index/R-C.jpg" mode=""></image>
+					</view>
+					<view class="rifht_ri">
+						
+						<u--text :lines="2" size="23rpx" text="最础最重要的组件，故取名uView，表达源于uni-app和Vue之意，同时在此也对它示感谢。"></u--text>
+			
+						<view class="open_between">
+							<view class="en_left">
+								<view class="open">
+									<view style="font-size: 18rpx;color: #F02810;">￥</view>
+									<view style="font-size: 22rpx;color: #F02810;">1499</view>
+								</view>
+								<view class="open">
+									<view style="font-size: 22rpx;color: #F02810;">预估到手价</view>
+									<view style="font-size: 22rpx;color: #F02810;">￥</view>
+									<view style="font-size: 22rpx;color: #F02810;">2300</view>
+								</view>
+							</view>
+							<view class="open">
+								<view>-</view>
+								<view class="sh_block">12</view>
+								<view>+</view>
+							</view>
+						</view>
+					</view>
+				</view>
+			</view>
+		</u-checkbox-group>
+	</view>
+</template>
+
+<script>
+	export default {
+		data(){
+			return{
+				checkboxValue1:[]
+			}
+		},
+		methods:{
+			checkboxChange(n){
+				console.log('change', n);
+			}
+		}
+	}
+</script>
+
+<style scoped>
+	.sh_checkbox{
+		
+	}
+	.sh_text{
+		width: 200px;
+		    word-break: break-all;
+		    text-overflow: ellipsis;
+		    display: -webkit-box;
+		    -webkit-box-orient: vertical;
+		    -webkit-line-clamp: 2; /* 这里是超出几行省略 */
+		    overflow: hidden;
+		font-size: 23rpx;
+		
+	}
+	.en_left {
+		width: 254rpx;
+		height: 70rpx;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+	}
+
+	.sub {
+		width: 16rpx;
+		height: 16rpx;
+	}
+
+	.sh_block {
+		width: 72rpx;
+		height: 35rpx;
+		background: #F2F2F2;
+		border-radius: 2rpx;
+		font-size: 22rpx;
+	}
+
+	.open_between {
+		width: 100%;
+		height: 80rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		margin-top: 39rpx;
+	}
+
+	.rifht_ri {
+		margin-top: 10rpx;
+		margin-left: 23rpx;
+		width: 380rpx;
+		height: 213rpx;
+	}
+
+	.sh_bt_right {
+		width: 318rpx;
+		height: 213rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		margin-left: 30rpx;
+		/* justify-content: space-between; */
+	}
+
+	.sh_buttom {
+		width: 100%;
+		height: 213rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		/* justify-content: space-between; */
+		padding: 0 30rpx;
+		
+	}
+
+	.open {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+	}
+
+	.sh_top {
+		width: 100%;
+		height: 100rpx;
+		display: flex;
+		flex-direction: row;
+		padding: 0 30rpx;
+		align-items: center;
+	}
+
+	.sh_content {
+		height: 300rpx;
+		width: 100%;
+		display: flex;
+		flex-direction: row;
+		background-color: #ffffff;
+		align-items: center;
+		margin-top: 20rpx;
+	}
+</style>

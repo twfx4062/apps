@@ -1,0 +1,112 @@
+<template>
+	<view class="com_content">
+		<view class="com_block">
+			<view class="com_top_title">
+				<view style="display: flex;flex-direction: row;align-items: center;">
+					<image style="width: 40rpx;height: 40rpx;" src="/static/tabbar/orders_1_2.png" mode=""></image>
+					<span>传世通</span>
+					<image style="width: 20rpx;height: 20rpx;margin-left: 10rpx;" src="/static/index/right_arrow.png"
+						mode=""></image>
+				</view>
+				<view style="font-size: 20rpx;">完成</view>
+			</view>
+			<view style="width: 100%;display: flex;flex-direction: row;justify-content: space-between;">
+				<image style="width: 140rpx;height: 140rpx;" src="/static/index/R-C.jpg" mode=""></image>
+				<view class="com_tow">
+					<view class="com_one1">
+						<view>啊实打实大苏打</view>
+						<view>¥3499.00</view>
+					</view>
+					<view class="com_one" style="margin-top: 10rpx;">
+						<view>外：2.6cm 内1.8cm</view>
+						<view>x1</view>
+					</view>
+				</view>
+			</view>
+			<view class="com_but_sty">
+				<view class="com_but">删除订单</view>
+				<view class="com_but">退还/售后</view>
+				<view class="com_but">再次购买</view>
+			</view>
+		</view>
+	</view>
+</template>
+
+<script>
+	export default {
+		data() {
+			return {
+
+			}
+		}
+	}
+</script>
+
+<style scoped>
+	.com_tow {
+		width: 77%;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.com_one1 {
+		width: 100%;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		font-weight: 600;
+	}
+
+	.com_one {
+		width: 100%;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		font-size: 22rpx;
+	}
+
+	.com_top_title {
+		width: 100%;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		margin-bottom: 20rpx;
+	}
+
+	.com_but_sty {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: flex-end;
+		margin-top: 20rpx;
+	}
+
+	.com_but {
+		width: 150rpx;
+		height: 50rpx;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border: 1rpx solid #000000;
+		border-radius: 50rpx;
+		font-size: 25rpx;
+		margin-left: 20rpx;
+	}
+
+	.com_block {
+		padding: 20rpx 17rpx;
+
+	}
+
+	.com_content {
+		width: 711rpx;
+		height: 312rpx;
+		margin: 0 17rpx;
+		background-color: #fff;
+		border-radius: 15rpx;
+		margin-top: 20rpx;
+	}
+</style>

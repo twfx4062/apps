@@ -1,0 +1,177 @@
+
+<template>
+	<view class="com_content">
+		<view class="com_block">
+			<view class="com_top_title">
+				<view class="flex_1">
+					<image style="width: 31rpx;height: 31rpx;margin-right: 10rpx;" src="/static/orders/sharpicons_school-2.png" />
+					<span>传世通</span>
+					<image style="width: 21rpx;height: 23rpx;margin-left: 10rpx;" src="/static/index/right_arrow.png" />
+				</view>
+				<view style="font-size: 20rpx;color:#EF1500">待发货</view>
+			</view>
+			
+			<view style="width: 100%;display: flex;flex-direction: row;justify-content: space-between;">
+				<image style="width: 140rpx;height: 140rpx;" :src="item.goods[0].goods_image" mode=""></image>
+				<view class="com_tow">
+					<view class="com_one1">
+						<view>精品推荐!</view>
+						<u--text :lines="1" size="23rpx" :text="item.goods[0].goods_name"></u--text>
+					</view>
+					<view class="com_one" style="margin-top: 10rpx;">
+						<view></view>
+						<view class="open">
+							<view style="font-size: 20rpx;color: #908F8F;">成交金额:</view>
+							<!-- <u--text mode="price"  size="12" text="728732.32" bold="true"></u--text> -->
+							<view class="opens" style="font-size: 29rpx;">
+								<view>￥</view>
+								<view>{{item.goods[0].goods_price}}</view>
+							</view>
+						</view>
+					</view>
+				</view>
+			</view>
+			
+			<view class="com_but_sty">
+				<view class="com_but" @click="getInvoice">提醒发货</view>
+				<view class="com_but">修改地址</view>
+			</view>
+			<u-modal :show="show" title="提醒发货" @confirm="confirm">
+				<view class="slot-content">
+					<view>已提醒</view>
+				</view>
+			</u-modal>
+		</view>
+	</view>
+</template>
+
+<script>
+	export default {
+		props:{
+			item:Object
+		},
+		data() {
+			return {
+				show: false
+			}
+		},
+		methods: {
+			getInvoice() {
+				this.show = true
+			},
+			confirm() {
+				this.show = false
+			}
+		}
+	}
+</script>
+<style scoped>
+	.opens{
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		font-weight: 600;
+	}
+	.open{
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+	}
+	.com_tow {
+		width: 77%;
+		height: 130rpx;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		margin-top: 5rpx;
+	}
+
+	.com_one1 {
+		width: 100%;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		font-weight: 600;
+		font-size: 23rpx;
+	}
+
+	.com_one {
+		width: 100%;
+		height: 83rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		font-size: 22rpx;
+	}
+
+	.com_top_title {
+		width: 100%;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		margin-bottom: 20rpx;
+	}
+
+	.com_but_sty {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: flex-end;
+		margin-top: 20rpx;
+	}
+
+	.com_but {
+		width: 133rpx;
+		height: 52rpx;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border: 1rpx solid #000000;
+		border-radius: 52rpx;
+		font-size: 23rpx;
+		margin-left: 20rpx;
+	}
+
+	.com_block {
+		padding: 20rpx 17rpx;
+
+	}
+
+	.com_content {
+		width: 711rpx;
+		height: 312rpx;
+		margin: 0 17rpx;
+		background-color: #fff;
+		border-radius: 15rpx;
+		margin-top: 20rpx;
+	}
+
+	.flex_1 {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		font-size: 25rpx;
+	}
+
+	.flex_2 {
+		width: 677rpx;
+		height: 137rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		background-color: #f7f5f8;
+		border-radius: 5rpx;
+		margin-bottom: 20rpx;
+	}
+
+	.flex_3 {
+		height: 90%;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-evenly;
+		margin-left: 15rpx;
+	}
+</style>

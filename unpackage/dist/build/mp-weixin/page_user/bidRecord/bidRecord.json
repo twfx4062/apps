@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "出价记录",
+  "usingComponents": {
+    "u--text": "/uview-ui/components/u--text/u--text"
+  }
+}

@@ -1,0 +1,226 @@
+<template>
+	<view>
+		<uni-popup ref="popup" background-color="#fff">
+			<view class="content_bottom" v-if="false">
+				<view class="guize">
+					根据保证金规则,本次出价需支付保证金。如违约违规,将按保证金规则进行赔付和处理。
+				</view>
+				<view class="line"></view>
+				<view class="payment" @click="payment">支付保证金</view>
+				<view class="heng"></view>
+				<view class="know" @click="close">我知道了</view>
+			</view>
+			<view class="Payment_of" v-if="true">
+				<view class="Payment_one">支付保证金</view>
+				<view class="add_Payment">
+					<view class="reduce">-</view>
+					<view class="opens">
+						<view style="font-size: 38rpx;font-weight: 600;margin-top: 10rpx;">¥</view>
+						<view style="font-size: 60rpx;font-weight: 600;">2000</view>
+					</view>
+					
+					<view class="add">+</view>
+				</view>
+				<view class="text_Payment">
+					<view>缴纳保证金可竞拍同意专场多件牌品,为保证你的竞拍出价顺畅,建议您缴纳对应保证金获取充足金牌额度</view>
+					<view>保证金比例10% | 当前可竞拍额度 0</view>
+					<view>缴纳保证金后可竞拍额度 20000 </view>
+				</view>
+				<view class="payment_confirmation">确认支付</view>
+			</view>
+			<view class="Payment_bottom" v-if="false">
+				<view class="Payment_one">支付保证金</view>
+				<view class="open">
+					<view style="font-size: 38rpx;font-weight: 600;margin-top: 10rpx;">¥</view>
+					<view class="money">2000000</view>
+				</view>
+				
+				<view class="line"></view>
+				<view class="text_rule">
+					根据保证金规则,竞拍结束后,若为竞得或竞得且付款成功,则保证金将退回。若违约规则,将按保证金规则进行扣除。
+				</view>
+				<view style="margin-top: 150rpx;margin-bottom: 50rpx;">
+					<view class="payment_confirmation">安全支付</view>
+				</view>
+			</view>
+		</uni-popup>
+	</view>
+</template>
+
+<script>
+	export default {
+		data() {
+			return {
+
+			}
+		},
+		onLoad() {
+			this.$refs.popup.open('bottom')
+		},
+		methods: {
+			payment(){
+				
+			},
+			close(){
+				this.$refs.popup.close()
+			},
+			// this.$refs.popup.close()
+			open() {
+				// 通过组件定义的ref调用uni-popup方法 ,如果传入参数 ，type 属性将失效 ，仅支持 ['top','left','bottom','right','center']
+				this.$refs.popup.open('bottom')
+			}
+		}
+	}
+</script>
+
+<style scoped>
+	.opens{
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+	}
+	.open{
+		width: 100%;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+	}
+	.text_rule{
+		width: 100%;
+		height: 150rpx;
+		font-size: 27rpx;
+		color: #c8c8c8;
+		margin: 30rpx 0;
+	}
+	.money{
+		/* width: 100%; */
+		height: 250rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		font-size: 60rpx;
+		font-weight: 600;
+	}
+	.Payment_bottom{
+		width: 100%;
+		height: 900rpx;
+		display: flex;
+		flex-direction: column;
+		padding:  0 20rpx;
+	}
+	.payment_confirmation{
+		width: 100%;
+		height: 90rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		font-size: 24rpx;
+		background-color: red;
+		color: #fff;
+		margin: 60rpx 0;
+		border-radius: 90rpx;
+	}
+	.text_Payment{
+		width: 100%;
+		height: 120rpx;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		font-size: 19rpx;
+		color: #c8c8c8;
+	}
+	.reduce{
+		width: 60rpx;
+		height: 60rpx;
+		border-radius: 60rpx;
+		text-align: center;
+		line-height: 50rpx;
+		background-color: #c8c8c8;
+	}
+	.add{
+		width: 60rpx;
+		height: 60rpx;
+		border-radius: 60rpx;
+		text-align: center;
+		line-height: 60rpx;
+		background-color: #c8c8c8;
+	}
+	.add_Payment{
+		width: 100%;
+		height: 200rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0 20rpx;
+	}
+	.Payment_one{
+		width: 100%;
+		height: 100rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		font-size: 32rpx;
+		font-weight: 600;
+	}
+	.Payment_of{
+		width: 100%;
+		height: 600rpx;
+		display: flex;
+		flex-direction: column;
+		padding: 0 20rpx;
+	}
+	.heng{
+		width: 100%;
+		height: 10rpx;
+		background-color: #c8c8c8;
+	}
+	.payment{
+		width: 100%;
+		height: 100rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		font-size: 28rpx;
+		font-weight: 600;
+	}
+	.know{
+		margin-top: 20rpx;
+		width: 100%;
+		height: 100rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		font-size: 28rpx;
+		color: #c8c8c8;
+	}
+	.line{
+		width: 100%;
+		height: 1rpx;
+		background-color: #c8c8c8;
+	}
+	.guize{
+		width: 100%;
+		height: 120rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		padding: 0 20rpx;
+		font-size: 19rpx;
+	}
+	.content_bottom{
+		width: 100%;
+		height: 350rpx;
+		display: flex;
+		flex-direction: column;
+		
+	}
+	
+</style>

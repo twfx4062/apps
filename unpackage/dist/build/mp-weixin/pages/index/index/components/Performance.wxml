@@ -1,0 +1,1 @@
+<view class="content data-v-f7bc2024"><image class="scr_image data-v-f7bc2024" src="{{auctionperformance.imgUrl}}" mode></image><view class="start_shooting data-v-f7bc2024"><view class="start_shooting_left data-v-f7bc2024">开拍场次</view><view class="start_shooting_right data-v-f7bc2024">{{auctionperformance.open_num+"场"}}</view></view></view>

@@ -1,0 +1,210 @@
+<template>
+	<view class="center">
+		<view style="height: 50rpx;"></view>
+		<view class="innes">
+			<view>个人信息管理</view>
+			<image  style="width: 30rpx;height: 30rpx;margin-left: 25rpx;" src="/static/orders/tishi.png" />
+		</view>
+		<view class="user">
+			<view class="opentop">
+				<image style="width: 104rpx;height: 137rpx;border-radius: 10rpx;" src="/static/index/R-C.jpg" />
+				<view class="block">
+					<view style="font-size: 35rpx;font-weight: 600;">小鬼</view>
+					<view style="font-size: 20rpx;">邮箱：745140500@qq.com</view>
+				</view>
+				<image style="width: 20rpx;height: 35rpx;" src="/static/orders/right.png" />
+			</view>
+			<view class="line"></view>
+			<view class="open" @click="setAddress">
+				<view>地址管理</view>
+				<image style="height: 25rpx;width: 20rpx;" src="/static/orders/right.png" />
+			</view>
+		</view>
+		<view class="innes">
+			<view>提醒类型管理</view>
+			<image  style="width: 30rpx;height: 30rpx;margin-left: 25rpx;" src="/static/orders/tishi.png" />
+		</view>
+		
+		<view class="sub_type">
+			<view class="type_top">
+				<view class="top_top">
+					<view style="font-size: 28rpx;font-weight: 600;">竞拍提醒</view>
+					<view style="font-size: 24rpx;color: #949494;">开价、竞价结束等消息提醒</view>
+				</view>
+				<u-switch v-model="values" @change="change" size="15" activeColor="#FE3E59"></u-switch>
+			</view>
+			<view class="line"></view>
+			<view class="type_top">
+				<view class="top_top">
+					<view style="font-size: 28rpx;font-weight: 600;">活动提醒</view>
+					<view style="font-size: 24rpx;color: #949494;">拍品再次处置等消息提醒</view>
+				</view>
+				<u-switch v-model="values" @change="change" size="15" activeColor="#FE3E59"></u-switch>
+			</view>
+		</view>
+		
+		<view style="font-size: 30rpx;color:#8F8F8F;letter-spacing: 2rpx;margin-left: 8rpx;">提醒触达方式管理</view>
+		
+		<view class="message">
+			<view class="opend">
+				<view>手机短信</view>
+				<view style="color: #797979;font-weight: 400;margin-left: 34rpx;font-size: 30rpx;">130****2222</view>
+				<view style="color:#0407d9;font-weight: 500;margin-left: 37rpx;font-size: 24rpx;">修改手机号</view>
+			</view>
+			<u-switch v-model="value" @change="change" size="15" activeColor="#FE3E59"></u-switch>
+		</view>
+		
+		<view class="message">
+			<view class="opend">
+				<view>消息提醒</view>
+				<image style="width: 30rpx;height: 30rpx;margin-left: 33rpx;" src="/static/orders/tishi.png" />
+			</view>
+			<u-switch v-model="value" @change="change" size="15" activeColor="#FE3E59"></u-switch>
+		</view>
+		<view style="height: 140rpx;"></view>
+		<view class="set_but">
+			<u-button type="error" shape="circle"  customStyle="width:400rpx;height:80rpx;background-color: #FA3028;">确定修改</u-button>
+		</view>
+		<view class="set_but">
+			<u-button  shape="circle"  customStyle="width:400rpx;height:80rpx;">退出登录</u-button>
+		</view>
+		
+	</view>
+</template>
+
+<script>
+	export default {
+		data(){
+			return{
+				value:true,
+				values:false
+			}
+		},
+		methods:{
+			change(e){
+				
+			},
+			setAddress(){
+				uni.navigateTo({
+					url:'/pages/address/index/address'
+				})
+			}
+		}
+	}
+</script>
+
+<style scoped>
+	.innes{
+		width: 100%;
+		font-size: 28rpx;
+		color:#8F8F8F;
+		letter-spacing: 2rpx;
+		/* margin-top: 50rpx; */
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		margin-left: 8rpx;
+	}
+	.block{
+		width: 60%;
+		height: 90rpx;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		margin-right: 80rpx;
+	}
+	.opentop{
+		width: 100%;
+		height: 170rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		font-size: 25rpx;
+	}
+	.open{
+		width: 100%;
+		height: 80rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		font-size: 27rpx;
+		margin-bottom: 10rpx;
+	}
+	.line{
+		width: 100%;
+		height: 1rpx;
+		background-color: #d9d9d9;
+	}
+	.top_top{
+		width: 60%;
+		height: 100rpx;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+	}
+	.type_top{
+		width: 100%;
+		height: 158rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+	}
+	.user{
+		width: 700rpx;
+		height: 280rpx;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		padding: 0 26rpx;
+		background-color: #ffffff;
+		border-radius: 15rpx;
+		margin: 20rpx 0;
+	}
+	.sub_type{
+		width: 700rpx;
+		height: 320rpx;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		padding: 0 26rpx;
+		background-color: #ffffff;
+		border-radius: 15rpx;
+		margin: 20rpx 0;
+	}
+	.center{
+		margin: 0 25rpx;
+	}
+	.opend{
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		font-size: 28rpx;
+		
+	}
+	.message{
+		margin: 20rpx 0;
+		width: 700rpx;
+		height: 106rpx;
+		background-color: #ffffff;
+		border-radius: 15rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0 26rpx;
+		font-size: 30rpx;
+		font-weight: 600;
+	}
+.set_but{
+	width: 100%;
+	height: 85rpx;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin-top: 13rpx;
+	
+}
+</style>

@@ -1,0 +1,32 @@
+
+.orders_conter.data-v-fb16ff86{
+	width: 100%;
+	height: 206rpx;
+	background: #FFFFFF;
+	border-radius: 20rpx;
+	margin-top: 24rpx;
+}
+.orders_h.data-v-fb16ff86{
+	width: 640rpx;
+	height: 81rpx;
+	margin: 0 25rpx;
+}
+.orders_b.data-v-fb16ff86{
+	width: 620rpx;
+	height: 200rpx;
+	margin: 0 30rpx;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: start;
+}
+.orders_b_s.data-v-fb16ff86{
+	height: 100rpx;
+	width: 110rpx;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: space-between;
+	color: #5C5C5C;
+}
+

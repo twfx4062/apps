@@ -1,0 +1,78 @@
+<template>
+	<view class="HotBeat">
+		<view>
+			<view v-if="topTitle" class="topTitle">{{topTitle}}</view>
+			<view v-if="bottomTitle" class="bottomTitle">{{bottomTitle}}</view>
+		</view>
+		<view>
+			<view class="beat">
+				<span class="browseTitle">{{browseTitle}}</span>
+				<image class="srcIma" src="/static/user/user_yjt.png" />
+			</view>
+		</view>
+	</view>
+</template>
+
+<script>
+	export default {
+		props: {
+			topTitle: {
+				type: String,
+				default: ''
+			},
+			bottomTitle: {
+				type: String,
+				default: ''
+			},
+			browseTitle: {
+				type: String,
+				default: ''
+			},
+		},
+		data() {
+			return {
+
+			}
+		}
+	}
+</script>
+
+<style scoped>
+	.beat {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+	}
+
+	.srcIma {
+		width: 20rpx;
+		height: 20rpx;
+		margin-left: 5rpx;
+	}
+
+	.browseTitle {
+		font-size: 25rpx;
+		color: #575757;
+		margin-right: 10rpx;
+	}
+
+	.bottomTitle {
+		color: #5C5D5C;
+		font-size: 23rpx;
+	}
+
+	.topTitle {
+		font-weight: 600;
+		font-size: 37rpx;
+	}
+
+	.HotBeat {
+		width: 100%;
+		height: 100rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		bottom: 10rpx;
+	}
+</style>

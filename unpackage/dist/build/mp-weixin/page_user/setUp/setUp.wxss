@@ -1,0 +1,12 @@
+view,
+label,
+swiper-item,
+scroll-view{display:flex;flex-direction:column;flex-shrink:0;flex-grow:0;flex-basis:auto;align-items:stretch;align-content:flex-start}view,
+image,
+input,
+scroll-view,
+swiper,
+swiper-item,
+text,
+textarea,
+video{position:relative;border:0 solid #000;box-sizing:border-box}swiper-item{position:absolute}button{margin:0}.innes.data-v-6cbfa8de{width:100%;font-size:28rpx;color:#8f8f8f;letter-spacing:2rpx;display:flex;flex-direction:row;align-items:center;margin-left:8rpx}.block.data-v-6cbfa8de{width:60%;height:90rpx;display:flex;flex-direction:column;justify-content:space-between;margin-right:80rpx}.opentop.data-v-6cbfa8de{width:100%;height:170rpx;display:flex;flex-direction:row;align-items:center;justify-content:space-between;font-size:25rpx}.open.data-v-6cbfa8de{width:100%;height:80rpx;display:flex;flex-direction:row;align-items:center;justify-content:space-between;font-size:27rpx;margin-bottom:10rpx}.line.data-v-6cbfa8de{width:100%;height:1rpx;background-color:#d9d9d9}.top_top.data-v-6cbfa8de{width:60%;height:100rpx;display:flex;flex-direction:column;justify-content:space-between}.type_top.data-v-6cbfa8de{width:100%;height:158rpx;display:flex;flex-direction:row;align-items:center;justify-content:space-between}.user.data-v-6cbfa8de{width:700rpx;height:280rpx;display:flex;flex-direction:column;justify-content:space-between;padding:0 26rpx;background-color:#fff;border-radius:15rpx;margin:20rpx 0}.sub_type.data-v-6cbfa8de{width:700rpx;height:320rpx;display:flex;flex-direction:column;justify-content:space-between;padding:0 26rpx;background-color:#fff;border-radius:15rpx;margin:20rpx 0}.center.data-v-6cbfa8de{margin:0 25rpx}.opend.data-v-6cbfa8de{display:flex;flex-direction:row;align-items:center;font-size:28rpx}.message.data-v-6cbfa8de{margin:20rpx 0;width:700rpx;height:106rpx;background-color:#fff;border-radius:15rpx;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:0 26rpx;font-size:30rpx;font-weight:600}.set_but.data-v-6cbfa8de{width:100%;height:85rpx;display:flex;align-items:center;justify-content:center;margin-top:13rpx}

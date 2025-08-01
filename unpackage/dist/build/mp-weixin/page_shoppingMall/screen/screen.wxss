@@ -1,0 +1,12 @@
+view,
+label,
+swiper-item,
+scroll-view{display:flex;flex-direction:column;flex-shrink:0;flex-grow:0;flex-basis:auto;align-items:stretch;align-content:flex-start}view,
+image,
+input,
+scroll-view,
+swiper,
+swiper-item,
+text,
+textarea,
+video{position:relative;border:0 solid #000;box-sizing:border-box}swiper-item{position:absolute}button{margin:0}.header{width:100%;height:150rpx;background-color:red;text-align:center;line-height:150rpx}.footer{width:100%;height:100rpx;background-color:red;text-align:center}.page-body{display:flex;flex-direction:row;background:#fff;overflow:hidden}.nav{display:flex;width:100%}.nav-left{width:25%;background:#fafafa}.nav-left-item{height:100rpx;font-size:30rpx;display:flex;align-items:center;justify-content:center}.nav-right{width:75%}.box{display:block;overflow:hidden;border-bottom:20rpx solid #f3f3f3}.box:last-child{border:none;min-height:85vh}.nav-right-item{width:33%;height:250rpx;float:left;text-align:center;padding:11rpx;font-size:28rpx;background:#fff}.nav-right-item image{width:150rpx;height:150rpx}.active{color:#ff80ab;background:#fff;border-right:0}::-webkit-scrollbar{width:0;height:0;color:transparent}

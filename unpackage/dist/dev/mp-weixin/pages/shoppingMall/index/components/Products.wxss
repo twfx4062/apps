@@ -1,0 +1,56 @@
+
+.Affiliation.data-v-ac529490 {
+	border: 2rpx solid #D79C9C;
+	padding: 6rpx;
+	font-size: 18rpx;
+	color: #D79C9C;
+	border-radius: 5rpx;
+	margin-right: 9rpx;
+	margin-top: 9rpx;
+}
+.content_t_Affiliation.data-v-ac529490 {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	margin-top: 23rpx;
+	flex-wrap: wrap;
+}
+.content_t_money.data-v-ac529490 {
+	font-size: 26rpx;
+	font-weight: 600;
+	color: #B00000;
+	margin-top: 22rpx;
+}
+.content_t_introduce.data-v-ac529490 {
+	font-size: 20rpx;
+	color: #6D6D6D;
+	margin-top: 12rpx;
+}
+.content_t_title.data-v-ac529490 {
+	width: 100%;
+	font-size: 24rpx;
+	font-weight: 600;
+	word-break: break-all;
+	overflow: hidden;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+}
+.content_t.data-v-ac529490 {
+	padding: 18rpx;
+}
+.image_sty.data-v-ac529490 {
+	width: 335rpx;
+	height: 264rpx;
+	border-top-left-radius: 15rpx;
+	border-top-right-radius: 15rpx;
+}
+.content.data-v-ac529490 {
+	width: 335rpx;
+	/* height: 473rpx; */
+	background: #FFFFFF;
+	border-radius: 15rpx;
+	display: flex;
+	flex-direction: column;
+}
+

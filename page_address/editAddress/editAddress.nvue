@@ -1,0 +1,268 @@
+<template>
+	<view>
+		<view class="new_content">
+			<u--form labelPosition="left" :model="model" :rules="rules" ref="uForm">
+				<u-form-item labelWidth="200rpx" label="姓名" prop="name" borderBottom>
+					<u--input clearable v-model="model.name" border="none" placeholder="请填写收货人姓名"></u--input>
+				</u-form-item>
+				<u-form-item labelWidth="200rpx" label="联系方式" prop="phone" borderBottom>
+					<u--input clearable v-model="model.phone" maxlength="11" border="none" placeholder="请填写收货人手机号"></u--input>
+				</u-form-item>
+				<u-form-item labelWidth="200rpx" label="所在地区"  borderBottom>
+					<cityPicker  :defaultRegion="defaultRegion" @getRegion="handleGetRegion">
+						<view>{{regionName?regionName:'点击选择省市区'}}</view>
+					</cityPicker>
+				</u-form-item>
+				<u-form-item labelWidth="200rpx" label="详细地址" prop="detail" borderBottom>
+					<u--input clearable v-model="model.detail" border="none" placeholder="街道/楼牌号等"></u--input>
+				</u-form-item>
+			</u--form>
+		</view>
+		<view class="new_label">
+			<view>标签</view>
+			<view class="new_label_list">
+				<view 
+				v-for="(item,index) in list" 
+				:key="index" 
+				:class="index===indexID?'new_item':'no_new_item'" @click="changeIndex(index)">{{item}}</view>
+			</view>
+		</view>
+		<view class="new_label" style="display: none;">
+			<view>设为默认地址</view>
+			<switch :checked="is_default" @change="change_address_default" />
+		</view>
+		<view class="new_but">
+			<u-button customStyle="width:690rpx;height:75rpx;font-size:28rpx;" shape="circle" type="error"
+				@click="onSave">保存</u-button>
+			<!-- <u-button customStyle="width:690rpx;height:75rpx;font-size:28rpx;" shape="circle">删除</u-button> -->
+		</view>
+		
+	</view>
+</template>
+
+<script>
+	import cityPicker from '../components/pick-regions/pick-regions.vue'
+	import {
+		addressDetail,
+		editAddress,
+		setDefault
+	} from '../../api/address.js'
+	export default {
+		components: {
+			cityPicker,
+		},
+		data() {
+			return {
+				id:'',
+				indexID:0,
+				region: [],
+				defaultRegion: ['北京市', '市辖区', '东'],
+				defaultRegionCode: '111101110101',
+				is_default:false,
+				list: ['学校', '家', '公司'],
+				model: {
+					name: '',
+					phone: '',
+					region: [],
+					detail: '',
+					mark_name:'',
+					
+				},
+				rules: {
+					name: [{
+						required: true,
+						message: '请输入姓名',
+						trigger: ['blur', 'change']
+					}],
+					phone: [{
+						required: true,
+						message: '请填写联系方式',
+						trigger: ['blur', 'change']
+					}],
+					
+					detail: [{
+						required: true,
+						message: '请填写详细地址',
+						trigger: ['blur', 'change']
+					}]
+				},
+
+			}
+		},
+		computed: {
+			regionName() {
+				// 转为字符串
+				return this.region.map(item => item.name).join(' ')
+			}
+		},
+		onLoad(open) {
+			this.id = open.id
+			console.log('open:',open.id)
+			this.detailID(open.id)
+			//page_address/address/address
+			//page_address/address/address
+		},//page_address/editAddress/editAddress
+		methods: {
+			detailID(id){
+				console.log('id:',id)
+				let data={
+					addressId:id
+				}
+				addressDetail(data).then(res=>{
+					if( !res || !res.data || !res.data.data ) return
+					 console.log('获取详情----',res)
+					 if( !res.data.data.detail) return;
+					var detail = res.data.data.detail
+					
+					this.is_default = (detail.is_default || (detail.is_default==1)); 
+					console.log("is_default:   " + this.is_default)
+					this.model = res.data.data.detail||""
+					let obj = res.data.data.detail.region||{}
+					
+					this.region = res.data.data.detail.regioncode.map((item)=>{
+						return{
+							code:item.code,
+							name:item.name,
+							
+						}
+					})
+					this.model.region = this.region
+					this.defaultRegion =  res.data.data.detail.regioncode.map(item=>{
+						return item.name
+					})
+				})
+			},
+			// 获取选择的地区
+			handleGetRegion(region) {
+				this.region = region
+				this.model.region = region.map((item)=>{
+					return{
+						value: item.code, 
+						label: item.name 
+					}
+				})
+				
+			},
+			// 保存
+			onSave() {
+				this.model.region = this.region.map(item=>{
+					return{
+						value: item.code, 
+						label: item.name 
+					}
+				})
+				this.$refs.uForm.validate().then(res => {
+					this.model.crossIdAction=1
+					console.log('save----this.is_default: ' + this.is_default)
+					let form={
+						addressId:this.id,
+						form:this.model,
+						is_default:(this.is_default?1:0 )
+					}
+					editAddress(form).then(res=>{
+						if(res.data.status===200){
+							uni.showToast({
+								title: '操作成功',
+								duration: 2000
+							})
+							setTimeout(()=>{
+								uni.navigateBack({
+									delta:1
+								})
+							},1000)
+						}
+						
+						
+					})
+				}).catch(errpr => {
+					console.log('err')
+				})
+			},
+			// 选择标签
+			changeIndex(index){
+				this.indexID = index
+				this.model.mark_name = this.list[index]
+			},
+			change_address_default()
+			{
+				this.is_default = !this.is_default
+				console.log("this.is_default:   " + this.is_default)
+				if(this.id   &&this.is_default)
+				{
+					setDefault(this.id)
+				}
+				
+			},
+		},
+		onReady() {
+			//如果需要兼容微信小程序，并且校验规则中含有方法等，只能通过setRules方法设置规则。
+			this.$refs.uForm.setRules(this.rules)
+		},
+	}
+</script>
+
+<style scoped>
+	.new_but {
+		width: 100%;
+		height: 170rpx;
+		padding: 0 30rpx;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		margin-top: 20rpx;
+	}
+
+	.new_item {
+		width: 119rpx;
+		height: 49rpx;
+		background: #EA1212;
+		border: 1px solid #E2E2E2;
+		border-radius: 25rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		font-size: 28rpx;
+		margin: 9rpx 9rpx;
+		color: #ffffff;
+	}
+	.no_new_item {
+		width: 119rpx;
+		height: 49rpx;
+		background: #FFFFFF;
+		border: 1px solid #E2E2E2;
+		border-radius: 25rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		font-size: 28rpx;
+		margin: 9rpx 9rpx;
+	}
+
+	.new_label_list {
+		width: 550rpx;
+		display: flex;
+		flex-direction: row;
+		flex-wrap: wrap;
+	}
+
+	.new_label {
+		padding: 0 31rpx;
+		width: 100%;
+		/* height: 108rpx; */
+		min-height: 108rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		margin-top: 30rpx;
+		border-radius: 20rpx;
+		background-color: #ffffff;
+	}
+
+	.new_content {
+		padding: 0 31rpx;
+		background-color: #ffffff;
+	}
+</style>

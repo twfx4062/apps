@@ -1,0 +1,536 @@
+<!-- 拍卖列表 auctionXzone -->
+<template>
+	<view>
+		<view class="screen">
+			<view class="scr_blo">
+				<view>时间</view>
+				<view class="Lifting">
+					<image style="width: 15rpx;height: 15rpx;" src="/static/auction/top.png" mode=""></image>
+					<image style="width: 15rpx;height: 15rpx;" src="/static/auction/bottom.png" mode=""></image>
+				</view>
+			</view>
+			<view class="scr_blo">
+				<view>价格</view>
+				<view class="Lifting">
+					<image style="width: 15rpx;height: 15rpx;" src="/static/auction/top.png" mode=""></image>
+					<image style="width: 15rpx;height: 15rpx;" src="/static/auction/bottom.png" mode=""></image>
+				</view>
+			</view>
+		</view>
+		<view class="opens">
+			<view style="font-size: 34rpx;font-weight: 600;">拍卖中</view>
+			<view style="font-size: 21rpx;color: #5D5D5D;margin-left: 18rpx;"> 共{{totals}}件拍品</view>
+		</view>
+		<view style="padding: 0 30rpx;">
+			<view class="au_bluck" v-for="(item,index) in list" :key="index" @click="getGoods(item)">
+				<image style="width: 260rpx;height: 260rpx;border-radius: 15rpx;" :src="item.goods_image"
+					mode=""></image>
+				<view class="bluck_right">
+					<u--text :lines="2" size="26rpx" bold="true" :text="item.goods_name"></u--text>
+					<view style="font-size: 19rpx;color:#8A8A8A ;">其他鉴定机构</view>
+					<view class="open" style="margin-top: 18rpx;">
+						<view class="spj">升价拍</view>
+						<view class="jpg">珍品馆</view>
+					</view>
+					<view class="open">
+						<view style="font-size: 19rpx;color:#8D8D8D ;">当前价</view>
+						<view style="font-size: 24rpx;color: #CB342B;">￥</view>
+						<view style="font-size: 35rpx;color: #CB342B;">{{item.line_price_min}}</view>
+					</view>
+					<view style="font-size: 19rpx;color: #8D8D8D;">{{item.auction_num}}次出价|预计{{item.end_time}}结束</view>
+				</view>
+		
+			</view>
+		</view>
+		<view class="opens">
+			<view style="font-size: 34rpx;font-weight: 600;">往期拍卖</view>
+			<view style="font-size: 21rpx;color: #5D5D5D;margin-left: 18rpx;"> 共{{totals}}件拍品</view>
+		</view>
+		
+		<view style="padding: 0 30rpx;">
+			<view class="au_bluck" v-for="(item,index) in list" :key="index" @click="getGoods(item)">
+				<image style="width: 260rpx;height: 260rpx;border-radius: 15rpx;" :src="item.goods_image"
+					mode=""></image>
+				<view class="bluck_right">
+					<u--text :lines="2" size="26rpx" bold="true" :text="item.goods_name"></u--text>
+					<view style="font-size: 19rpx;color:#8A8A8A ;">其他鉴定机构</view>
+					<view class="open" style="margin-top: 18rpx;">
+						<view class="spj">升价拍</view>
+						<view class="jpg">珍品馆</view>
+					</view>
+					<view class="open">
+						<view style="font-size: 19rpx;color:#8D8D8D ;">当前价</view>
+						<view style="font-size: 24rpx;color: #CB342B;">￥</view>
+						<view style="font-size: 35rpx;color: #CB342B;">{{item.line_price_min}}</view>
+					</view>
+					<view style="font-size: 19rpx;color: #8D8D8D;">{{item.auction_num}}次出价|预计{{item.end_time}}结束</view>
+				</view>
+		
+			</view>
+		</view>
+		
+	</view>
+</template>
+
+<script>
+	import goods from '../components/goods'
+	import datetimepicker from '../components/datetimepicker'
+	import {
+		serviceList
+	} from '../../api/user.js'
+	import {goodsList} from '../../api/commodity.js'
+	export default {
+		components: {
+			goods,
+			datetimepicker
+		},
+		data() {
+				return {
+					id:'10001',
+					title:'',
+					stateIndex: '',
+					// characteristicIndex: '',
+					timeIndex: '',
+					timetype: '',
+					startTime: {
+						num: 0,
+						time: ''
+					}, //开始时间
+					endTime: {
+						num: 0,
+						time: ''
+					}, //结束时间
+					time: [],
+					tall: 500, //高
+					low: '', //低
+					bidding_mode: ['竞拍价', '降价拍', '降价拍'],
+					bidding_type: [],
+					characteristic: [],
+					isShow: false,
+					scrollTop: 0,
+					list: [],
+					page:1,
+					totals:0,
+					allIndex:[]
+				}
+		},
+		onLoad(open) {
+			this.title = open.title
+			this.id = open.id
+			this.getDataList()
+			//this.getData()
+		},
+		onPageScroll(e) {
+				this.scrollTop = e.scrollTop;
+		},
+		onReachBottom(){
+				if(this.list.length !== this.totals){
+					this.page++
+					this.getDataList()
+				}
+		},
+		methods: {
+			getGoods(item){
+				uni.navigateTo({
+						url:'/page_auction/auctionList/auctionList?id='+item.goods_id
+				})
+			},
+				// 获取列表数据
+			getDataList(){
+				let data={
+					page:this.page,
+					categoryId:this.id,//// 分类 ID
+					auction_type:1
+				}
+				goodsList(data).then(res=>{
+					if( !res || !res.data || !res.data.data ) return;
+					
+					console.log("res.data.data.list ")
+					console.log(  JSON.stringify( res.data.data.list)   ) 
+						if(this.totals===0){
+							const {total,data} = res.data.data.list
+							this.totals = total
+							this.list = data
+						}else{
+							const {total,data} = res.data.data.list
+							this.totals = total
+							this.list = [...this.list,...data]
+						}
+						
+				})
+			},
+				// 获取数据
+			getData() {
+				serviceList().then(res => {
+						const {
+							auction_end_time_list,
+							service_list,
+							status_send_list
+						} = res.data.data.list
+						this.time = auction_end_time_list
+						this.characteristic = service_list
+						this.bidding_type = status_send_list
+				})
+			},
+				// 控制时间窗口弹出
+				setTime(e) {
+					this.timetype = e
+					this.$refs.dateTime.show();
+				},
+				// 选择时间
+				onConfirm(e) {
+					let time = e.selectArr[0] + '/' + e.selectArr[1] + '/' + e.selectArr[2] + '/' + e.selectArr[3] + ':' + e
+						.selectArr[4]
+					let num = e.selectArr[0] + e.selectArr[1] + e.selectArr[2] + e.selectArr[3] + e.selectArr[4]
+					
+					if (this.timetype === 'start') {
+						this.startTime.time = time
+						this.startTime.num = num
+					} else {
+						this.endTime.time = time
+						this.endTime.num = num
+					}
+					// 开始时间
+					if (this.startTime.num !== 0 && this.endTime.num !== 0) {
+						if (this.startTime.num * 1 > this.endTime.num * 1) {
+							 this.endTime.time = this.startTime.time
+						}
+					}
+					// 结束时间
+					if (this.endTime.num !== 0 && this.startTime.num !== 0) {
+						if (this.endTime.num * 1 < this.startTime.num * 1) {
+							this.startTime.time = this.endTime.time
+						}
+					}
+				},
+				// 打开弹窗
+			opens() {
+				this.isShow = true
+			},
+				// 关闭弹窗
+			close() {
+					this.isShow = false
+			},
+				
+			confirm(){
+					this.isShow = false
+					
+			},
+				// 状态选项
+			stateClick(item, index) {
+					this.stateIndex = index
+			},
+				// 特色选项
+			characteristicClixk(item) {
+				// this.characteristicIndex = index
+				if(this.allIndex.includes(item.service_id)){
+					this.allIndex.splice(this.allIndex.indexOf(item.service_id),1)
+				}else{
+					this.allIndex.push(item.service_id)
+				}
+					
+			},
+				//  三天 一周 一月 选项
+			itemClick(item, index) {
+				this.timeIndex = index
+			},
+				// 重置
+			resetting(){
+				this.stateIndex=''
+				this.characteristicIndex=''
+				this.timeIndex=''
+				this.startTime.num = 0
+				this.startTime.time = ''
+					
+				this.endTime.num = 0
+				this.endTime.time = ''
+				
+				this.tall= '' //高
+				this.low= '' //低
+			}
+		}
+	}
+</script>
+
+
+<style scoped>
+	.scr_blo {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+	}
+
+	.Lifting {
+		width: 20rpx;
+		height: 20rpx;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+	}
+
+	.bid_input {
+		width: 274rpx;
+		height: 64rpx;
+		background: #F6F6F6;
+		border-radius: 30rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.bid_title {
+		width: 600rpx;
+		height: 80rpx;
+		line-height: 80rpx;
+		font-size: 25rpx;
+		margin-top: 10rpx;
+	}
+
+	.bid_title_ts {
+		width: 600rpx;
+		height: 80rpx;
+		line-height: 80rpx;
+		font-size: 25rpx;
+	}
+
+	.an-salary {
+		width: 600rpx;
+		height: 65rpx;
+		display: flex;
+		flex-wrap: wrap;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.an-fors_three {
+		width: 600rpx;
+		height: 65rpx;
+		display: flex;
+		flex-wrap: wrap;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		margin-top: 20rpx;
+	}
+
+	.an-for {
+		/* width: 600rpx;
+		height: 65rpx;
+		display: flex;
+		flex-wrap: wrap;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between; */
+		/* padding: 18rpx 32rpx; */
+		display: grid;
+		justify-content: space-between;
+		grid-template-columns: repeat(auto-fill, 182rpx);
+		grid-gap: 10px;
+
+	}
+
+	.an-fors {
+		/* 	width: 600rpx;
+		height: 65rpx;
+		display: flex;
+		flex-wrap: wrap;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		margin-top: 20rpx; */
+		/* padding: 18rpx 32rpx; */
+		display: grid;
+		justify-content: space-between;
+		grid-template-columns: repeat(auto-fill, 182rpx);
+		grid-gap: 10px;
+	}
+
+	.au_item {
+		width: 182rpx;
+		height: 64rpx;
+		background: #F6F6F6;
+		border-radius: 30rpx;
+		text-align: center;
+		line-height: 64rpx;
+		font-size: 24rpx;
+	}
+
+	.no_au_item {
+		width: 182rpx;
+		height: 64rpx;
+		background: #FB3129;
+		border-radius: 30rpx;
+		text-align: center;
+		line-height: 64rpx;
+		font-size: 24rpx;
+		color: #ffffff;
+	}
+
+	.au_items {
+		width: 182rpx;
+		height: 64rpx;
+		background: #F6F6F6;
+		border-radius: 30rpx;
+		text-align: center;
+		line-height: 64rpx;
+		font-size: 24rpx;
+	}
+
+	.no_au_items {
+		width: 182rpx;
+		height: 64rpx;
+		background: #FB3129;
+		border-radius: 30rpx;
+		text-align: center;
+		line-height: 64rpx;
+		font-size: 24rpx;
+		color: #ffffff;
+	}
+
+	.an_cz {
+		width: 283rpx;
+		height: 74rpx;
+		border: 1px solid #DFDFDF;
+		border-radius: 37rpx;
+		font-size: 29rpx;
+		text-align: center;
+		line-height: 74rpx;
+	}
+
+	.au_qd {
+		width: 283rpx;
+		height: 74rpx;
+		background: linear-gradient(93deg, #FA2D1A 0%, #FF446D 100%);
+		border-radius: 37rpx;
+		font-size: 29rpx;
+		color: #ffffff;
+		text-align: center;
+		line-height: 74rpx;
+	}
+
+	.au_butt {
+		width: 100%;
+		height: 149rpx;
+		background-color: #FFFFFF;
+		border-radius: 30rpx 30rpx 0rpx 0rpx;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-around;
+		position: absolute;
+		bottom: 0;
+	}
+
+	.Bidding_stage {
+		width: 650rpx;
+		height: 265rpx;
+		background: #FFFFFF;
+		border-radius: 30rpx;
+		margin-bottom: 22rpx;
+		padding: 0 31rpx;
+	}
+
+	.characteristic {
+		width: 650rpx;
+		/* height: 267rpx; */
+		background: #FFFFFF;
+		border-radius: 30rpx;
+		margin-bottom: 22rpx;
+		padding: 20rpx 31rpx;
+	}
+
+	.bidding_mode {
+		width: 650rpx;
+		height: 355rpx;
+		background: #FFFFFF;
+		border-radius: 30rpx;
+		margin-bottom: 22rpx;
+		padding: 0 31rpx;
+	}
+
+	.au_pop {
+		width: 650rpx;
+		height: 100vh;
+		overflow-y: auto;
+
+	}
+
+	.spj {
+		width: 65rpx;
+		height: 24rpx;
+		background: #E33A26;
+		border-radius: 4rpx;
+		font-size: 19rpx;
+		color: #fff;
+		text-align: center;
+		line-height: 24rpx;
+	}
+
+	.jpg {
+		width: 65rpx;
+		height: 24rpx;
+		/* background: #E33A26; */
+		border-radius: 4rpx;
+		border: 1rpx solid #E33A26;
+		font-size: 19rpx;
+		color: #E33A26;
+		text-align: center;
+		line-height: 24rpx;
+		margin-left: 10rpx;
+	}
+
+	.opens {
+		height: 100rpx;
+		width: 100%;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		padding: 0 30rpx;
+	}
+
+	.open {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+	}
+
+	.bluck_right {
+		width: 410rpx;
+		height: 224rpx;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		margin-left: 20rpx;
+	}
+
+	.au_bluck {
+		width: 100%;
+		height: 262rpx;
+		display: flex;
+		flex-direction: row;
+		/* background-color: #E33A26; */
+		margin-bottom: 67rpx;
+
+	}
+
+	.screen {
+		height: 93rpx;
+		width: 100%;
+		background-color: #fff;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-around;
+		font-size: 26rpx;
+	}
+
+	.products {
+		padding: 18rpx 32rpx;
+		display: grid;
+		justify-content: space-between;
+		grid-template-columns: repeat(auto-fill, 335rpx);
+		grid-gap: 10px;
+	}
+</style>
